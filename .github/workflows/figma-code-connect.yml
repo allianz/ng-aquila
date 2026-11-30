@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: self-hosted
+    runs-on: adp-runner-medium
     environment: figma-publish
     permissions:
       contents: read
