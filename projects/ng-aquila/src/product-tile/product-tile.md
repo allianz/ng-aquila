@@ -25,7 +25,7 @@ A product tile presents one product or plan. Content comes from slots rather tha
 
 A group puts one, two or three tiles side by side depending on the room it has, so a tile never gets too narrow for its title. Add more than fit and the track scrolls: a tile peeks in from either end, the tiles outside fade, and a progress bar appears. It stays a scroll container with snap points, so touch, trackpad and keyboard scrolling keep working - the arrows only shortcut that scroll and show on hover or focus.
 
-Tiles on a track share their rows, so headers, prices and actions line up across the group. A promotion bar is one of those rows, so tiles without one show an empty strip.
+Tiles on a track share their rows, so headers, prices and actions line up across the group. A promotion bar is one of those rows: tiles without one start at the header, below the promotions of the others.
 
 The track opens on the tile selected before the first render, centred where there is room.
 

@@ -30,7 +30,7 @@
 :host::before {
   content: '';
   grid-column: 1;
-  grid-row: 2 / -1;
+  grid-row: rows.$nx-product-tile-row-header / -1;
   z-index: 2;
   border: v(product-tile-border-width) solid transparent;
   border-radius: inherit;

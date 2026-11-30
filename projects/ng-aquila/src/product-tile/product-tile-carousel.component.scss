@@ -231,6 +231,12 @@ $nx-product-tile-carousel-tab-focus-reach: 6px;
   grid-template-rows: subgrid;
 }
 
+// A tile without a promotion starts at the header, so the promotion row the others share stays
+// outside it instead of showing as an empty strip of its background above the header.
+:host ::ng-deep .nx-product-tile-carousel__viewport > nx-product-tile:not(.has-promotion) {
+  grid-row-start: rows.$nx-product-tile-row-header;
+}
+
 :host ::ng-deep .nx-product-tile-carousel__viewport > .nx-product-tile-carousel__item--outside {
   opacity: v(product-tile-carousel-inactive-opacity);
 }

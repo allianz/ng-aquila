@@ -108,7 +108,7 @@ class CustomHeaderProductTileComponent {
   selector: 'test-product-tile-group',
   template: `<nx-product-tile-group aria-label="Pick a product" [(value)]="value">
     @for (product of products(); track product) {
-      <nx-product-tile [value]="product">
+      <nx-product-tile [value]="product" [promotion]="product === promoted() ? 'Bestseller' : null">
         <span nxProductTileTitle>{{ product }}</span>
         <button nxProductTileSelectButton type="button"></button>
       </nx-product-tile>
@@ -120,6 +120,7 @@ class CustomHeaderProductTileComponent {
 class ProductTileGroupTestComponent {
   group = viewChild.required(NxProductTileGroupComponent);
   products = signal(['basic', 'comfort', 'premium']);
+  promoted = signal<string | null>(null);
   value = signal<string | null>(null);
 }
 
@@ -737,6 +738,27 @@ describe('NxProductTileComponent', () => {
 
       expect(carousel().classList).toContain('can-scroll-forward');
       expect(track().scrollWidth).toBeGreaterThan(track().clientWidth);
+    });
+
+    it('starts tiles without a promotion at the header of the promoted one', async () => {
+      viewport.set('desktop');
+      host.promoted.set('comfort');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await waitForTilesInView(3);
+
+      const [basic, comfort, premium] = tileElements();
+      const top = (element: Element) => Math.round(element.getBoundingClientRect().top);
+      const headerTop = top(comfort.querySelector('.nx-product-tile__header')!);
+
+      expect(top(comfort)).toBeLessThan(headerTop);
+      for (const tile of [basic, premium]) {
+        expect(top(tile)).toBe(headerTop);
+        expect(top(tile.querySelector('.nx-product-tile__header')!)).toBe(headerTop);
+        expect(Math.round(tile.getBoundingClientRect().bottom)).toBe(
+          Math.round(comfort.getBoundingClientRect().bottom),
+        );
+      }
     });
 
     it('gives every tile the same height and the same header height', async () => {
