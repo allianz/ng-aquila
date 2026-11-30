@@ -18,19 +18,24 @@
 <h3 id="virtual-scrolling" tabindex="-1" class="docs-markdown--h3">Virtual Scrolling</h3>
 <p class="docs-markdown--p">For large lists you can enable virtual-scrolling by using the <code>options</code> array instead of content-projection and setting the <code>virtualScroll</code> property. Please note: that means the items are only eventually rendered in the DOM, especially for testing you might need to scroll manually to an index or a value, before you can query the DOM for it. The dropdown exposes <code>scrollToIndex(index)</code> and <code>scrollToValue(value)</code> methods for that purpose.</p>
 <div nx-docs-example="dropdown-virtual-viewport" config="{}">exampleID: dropdown-virtual-viewport</div>
+<h4 id="options-of-any-shape" tabindex="-1" class="docs-markdown--h4">Options of any shape</h4>
+<p class="docs-markdown--p">By default, the <code>options</code> array contains <code>NxDropdownOption</code> objects with a <code>value</code>, an optional <code>label</code> and an optional <code>disabled</code>. For other shapes, set <code>selectValue</code>, <code>selectLabel</code> and <code>selectDisabled</code> to read the value, the label and the disabled state of an option. Like in the multi select, they accept a property name or a function. An empty <code>selectValue</code> uses the whole option as value. Options without a label display their formatted value.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">nx-dropdown</span> [<span class="hljs-attr">options</span>]=<span class="hljs-string">&quot;countries&quot;</span> <span class="hljs-attr">selectValue</span>=<span class="hljs-string">&quot;code&quot;</span> <span class="hljs-attr">selectLabel</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">nx-dropdown</span>&gt;</span>
+</code></pre>
 <h4 id="custom-item-template" tabindex="-1" class="docs-markdown--h4">Custom Item Template</h4>
 <p class="docs-markdown--p">When using the <code>options</code> array (with or without virtual scroll), you can customize how each item renders by providing a template with the <code>#nxDropdownItemTemplate</code> reference. The template context provides:</p>
 <ul class="docs-markdown--ul">
 <li class="docs-markdown--li"><code>$implicit</code> - The option value (use <code>let-{name}</code> to access it)</li>
 <li class="docs-markdown--li"><code>index</code> - The index in the filtered options array</li>
 <li class="docs-markdown--li"><code>selected</code> - Whether the item is currently selected</li>
+<li class="docs-markdown--li"><code>option</code> - The option as passed to <code>options</code></li>
 </ul>
 <div nx-docs-example="dropdown-item-template" config="{}">exampleID: dropdown-item-template</div>
 <h3 id="data-driven-(lazy-rendering)" tabindex="-1" class="docs-markdown--h3">Data-driven (lazy rendering)</h3>
 <div class="docs-deprecation-warning">
   This approach is not recommend anymore. If you have a large dataset use <a href="./documentation/dropdown/overview#virtual-scrolling">virtual scrolling</a> instead.
 </div>
-<p class="docs-markdown--p">The options can also be passed to the dropdown using the <code>options</code> input. Dropdowns with many options benefit from this approach, as they will only be rendered when the dropdown is open. Grouping of options is currently not supported.</p>
+<p class="docs-markdown--p">The options can also be passed to the dropdown using the <code>options</code> input. Dropdowns with many options benefit from this approach, as they will only be rendered when the dropdown is open.</p>
 <div nx-docs-example="dropdown-lazy" config="{}">exampleID: dropdown-lazy</div>
 <h3 id="placeholder" tabindex="-1" class="docs-markdown--h3">Placeholder</h3>
 <p class="docs-markdown--p">It is possible to show a placeholder instead of the floating label. The placeholder will only be shown if no option is selected.</p>
@@ -61,6 +66,11 @@ With <code>panelGrow</code> set to <code>false</code> the overlay is the size of
 <p class="docs-markdown--p">It might be necessary for your use case to group the items inside of a dropdown. This is how it's done:</p>
 <p class="docs-markdown--p">⚠️ Every item should have a unique value, regardless of which group it belongs to.</p>
 <div nx-docs-example="dropdown-group" config="{}">exampleID: dropdown-group</div>
+<p class="docs-markdown--p">When filtering, the default filter matches the item label or the group label, so a matching group label shows the whole group. Groups without any matching item are hidden. A custom <code>filterFn</code> receives the group label as third argument.</p>
+<h4 id="groups-via-options" tabindex="-1" class="docs-markdown--h4">Groups via <code>options</code></h4>
+<p class="docs-markdown--p">Groups can also be passed to the <code>options</code> input, with or without virtual scrolling. Set <code>grouped</code> to pass a list of groups instead of a list of options. <code>selectGroupLabel</code> and <code>selectGroupOptions</code> define how to read the label and the options of a group. Like the other selectors, they accept a property name or a function, and default to <code>label</code> and <code>options</code>.</p>
+<p class="docs-markdown--p">In grouped mode the type of <code>options</code> is inferred from your groups, not from the options inside them. Prefer property names for <code>selectLabel</code>, <code>selectValue</code> and <code>selectDisabled</code>; if you need a selector function, type its parameter as <code>any</code>. Selector functions for <code>selectGroupLabel</code> and <code>selectGroupOptions</code> can be typed with your group type.</p>
+<div nx-docs-example="dropdown-group-options" config="{}">exampleID: dropdown-group-options</div>
 <h3 id="multi-select-dropdown" tabindex="-1" class="docs-markdown--h3">Multi select dropdown</h3>
 <p class="docs-markdown--p">The multi select is a separate component from the dropdown. It supports selection on multiple items as well as filtering. Instead of a single value the model is an array of options. Options are passed into the component via the <code>options</code> input. In the simplest case you can pass in a list of strings. That way the selected values and the displayed labels are the same. If you need labels that are different to the values you can also pass in arbitrary complex objects as options. In that case it is recommended to set <code>selectValue</code> to specify a unique identifier for each option and <code>selectLabel</code> to select the option's label. If <code>selectValue</code> is empty, the whole object is used for selection, which may cause issues if object references change. The optional filter can be enabled via the <code>filter</code> input.</p>
 <div nx-docs-example="dropdown-multi-select" config="{}">exampleID: dropdown-multi-select</div>
@@ -69,6 +79,10 @@ With <code>panelGrow</code> set to <code>false</code> the overlay is the size of
 <p class="docs-markdown--p">While the panel is open, selected options move to the top of their group. The default filter matches the option label or the group label, so a matching group label shows the whole group. Groups without any matching option are hidden. A custom <code>filterFn</code> receives the group label as third argument.</p>
 <p class="docs-markdown--p">In grouped mode the type of <code>options</code> is inferred from your groups, not from the options inside them. Prefer property names for <code>selectLabel</code>, <code>selectValue</code> and <code>selectDisabled</code>; if you need a selector function, type its parameter as <code>any</code>. Selector functions for <code>selectGroupLabel</code> and <code>selectGroupOptions</code> can be typed with your group type.</p>
 <div nx-docs-example="multi-select-group" config="{}">exampleID: multi-select-group</div>
+<h3 id="multi-select-with-virtual-scrolling" tabindex="-1" class="docs-markdown--h3">Multi select with virtual scrolling</h3>
+<p class="docs-markdown--p">For large lists, set <code>virtualScroll</code> to only render the options in view. It works with and without <code>grouped</code>; each group is still exposed as a named group to assistive technology. Options outside the visible area are not in the DOM. To bring one into view, e.g. before querying it in a test, call <code>scrollToIndex(index)</code> or <code>scrollToValue(value)</code> after the panel has opened. The option is rendered asynchronously, so wait for it to appear rather than querying it right after the call. The index counts the options in the order they are currently displayed.</p>
+<p class="docs-markdown--p">Like the dropdown, the multi select can have virtual scrolling enabled globally via <code>DROPDOWN_DEFAULT_OPTIONS</code>, see <a href="./documentation/dropdown/overview#default-options">Default Options</a>.</p>
+<div nx-docs-example="multi-select-virtual-scroll" config="{}">exampleID: multi-select-virtual-scroll</div>
 <h3 id="disabling-items" tabindex="-1" class="docs-markdown--h3">Disabling items</h3>
 <p class="docs-markdown--p">You can disable the whole dropdown as well as single dropdown items by setting their <code>disabled</code> property as shown in the example below:</p>
 <div nx-docs-example="dropdown-disabled-items" config="{}">exampleID: dropdown-disabled-items</div>
@@ -92,7 +106,7 @@ With <code>panelGrow</code> set to <code>false</code> the overlay is the size of
 <div nx-docs-example="dropdown-scroll-strategy-provider" config="{}">exampleID: dropdown-scroll-strategy-provider</div>
 <p class="docs-markdown--p">Alternatively, the <code>NX_DROPDOWN_SCROLL_STRATEGY</code> injection token can be provided by importing <code>NxScrollStrategyModule.withConfig({ ... })</code> into your application or feature module, after your other aquila imports.</p>
 <h4 id="default-options" tabindex="-1" class="docs-markdown--h4">Default Options</h4>
-<p class="docs-markdown--p">You can configure default options for all dropdowns using the <code>DROPDOWN_DEFAULT_OPTIONS</code> injection token. This is useful for enabling virtual scrolling globally.</p>
+<p class="docs-markdown--p">You can configure default options for all dropdowns and multi selects using the <code>DROPDOWN_DEFAULT_OPTIONS</code> injection token. This is useful for enabling virtual scrolling globally. Setting the <code>virtualScroll</code> input on a single component still takes precedence.</p>
 <div nx-docs-example="dropdown-default-options" config="{}">exampleID: dropdown-default-options</div>
 <h4 id="internationalization" tabindex="-1" class="docs-markdown--h4">Internationalization</h4>
 <p class="docs-markdown--p">The provider <code>NxDropdownIntl</code> contains various strings to provide labels for display and screen readers. You have to provide a proper translation for each of your locales.</p>

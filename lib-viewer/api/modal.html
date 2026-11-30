@@ -624,6 +624,24 @@ which should trigger opening the modal on click.</p>
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxModalConfig.bindings">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                bindings?: 
+                </span>
+                 
+                <span class="docs-api-property__type">Binding[]</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p><code>inputBinding</code> / <code>outputBinding</code> / <code>twoWayBinding</code> applied when the content component is
+created. Ignored for template modals.
+Only per <code>open()</code> call: ignored in <code>NX_MODAL_DEFAULT_OPTIONS</code>.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxModalConfig.closeIconButtonLabel">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -772,6 +790,24 @@ the <code>HashLocationStrategy</code>).</p>
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxModalConfig.injector">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                injector?: 
+                </span>
+                 
+                <span class="docs-api-property__type">Injector</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Parent injector of the modal and its content, for component and template modals.
+Takes precedence over <code>viewContainerRef.injector</code>.
+Only per <code>open()</code> call: ignored in <code>NX_MODAL_DEFAULT_OPTIONS</code>.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxModalConfig.maxHeight">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -865,6 +901,29 @@ the <code>HashLocationStrategy</code>).</p>
     </td>
     <td class="docs-api-property-description">
         <p>Position overrides.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxModalConfig.providers">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                providers?: 
+                </span>
+                 
+                <span class="docs-api-property__type">StaticProvider[] | ((modalRef: NxModalRef&lt;any, any&gt;, config: NxModalConfig&lt;D&gt;, container: NxModalContainer) =&gt; StaticProvider[])</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Providers added to the injector of the modal content, as an array or a factory.
+Apply to component and template modals. In a template modal, they can't depend on other
+services unless <code>injector</code> is passed.
+Override <code>NxModalRef</code>, <code>NX_MODAL_DATA</code>, <code>NxModalContainer</code> and <code>NX_SURFACE</code> if they provide them.
+When the modal closes, <code>ngOnDestroy</code> runs on every value they hand out. Don't hand in an
+existing service (<code>useValue</code>, <code>useExisting</code>), as its cleanup would run while it's still in
+use. Share it through <code>injector</code> instead.
+Only per <code>open()</code> call: ignored in <code>NX_MODAL_DEFAULT_OPTIONS</code>.</p>
 </td>
 </tr>
   
@@ -1027,6 +1086,23 @@ content will be rendered.</p>
     </td>
     <td class="docs-api-property-description">
         <p>The instance of component opened into the modal.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxModalRef.componentRef">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                componentRef: 
+                </span>
+                 
+                <span class="docs-api-property__type">ComponentRef&lt;T&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p><code>ComponentRef</code> of the modal content, e.g. for <code>setInput()</code>. <code>null</code> for template modals and
+after close.</p>
 </td>
 </tr>
   

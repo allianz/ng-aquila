@@ -479,10 +479,10 @@ follows the surface the group is placed on (see <code>nxSurface</code>).</p>
   
 <tr class="docs-api-properties-row" id="NxTileGroupComponent.readonly">
     <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
-                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>readonly</strong> }</span></div><p class="docs-api-property">
             <code>
                 <span class="docs-api-property__name">
-                readonly: 
+                readonlyInput: 
                 </span>
                  
                 <span class="docs-api-property__type">InputSignal&lt;boolean&gt;</span>
@@ -681,6 +681,21 @@ follows the surface the group is placed on (see <code>nxSurface</code>).</p>
         </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxTileGroupComponent.readonly">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                readonly: 
+                </span>
+                 
+                <span class="docs-api-property__type">Signal&lt;boolean&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxTileGroupComponent.tiles">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -717,6 +732,28 @@ Since the tiles can change dynamically, the effect takes care of unsubscribing a
 
 <h5 class="docs-api-method-header">Methods</h5>
  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">setReadonly(
+                            value:  
+                                <span class="docs-api-property__type">
+                                    boolean
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                value:
+                <span class="docs-api-method-parameter-type">boolean</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
     <div class="docs-api-method-card-header">
         <code>
             <span class="docs-api-method-name">touch()</span>

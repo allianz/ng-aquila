@@ -61,6 +61,32 @@
 </code></pre>
 <pre><code class="language-typescript">trackByFn = <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">index</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">item</span>: <span class="hljs-title class_">MyItem</span></span>) =&gt;</span> item.<span class="hljs-property">id</span>;
 </code></pre>
+<h3 id="groups" tabindex="-1" class="docs-markdown--h3">Groups</h3>
+<p class="docs-markdown--p">To wrap items in a container per group, e.g. a <code>role=&quot;group&quot;</code> for assistive technology, pass a <code>groupBy</code> function and a <code>groupTemplate</code>. Mark the place of the items in the template with <code>nxVirtualGroupOutlet</code>. <code>groupBy</code> returns the group of an item, or <code>null</code> for items without one. The items of each group share one container.</p>
+<p class="docs-markdown--p"><code>nxVirtualFor</code> doesn't reorder the data, so pass it in display order, with the items of each group next to each other. If your data comes unsorted, e.g. as a flat list from a backend, sort it by group first. In development mode, a warning is logged for a group that appears more than once. All indices, e.g. for <code>scrollToIndex()</code>, the visible range and <code>index</code> in the template context, refer to the list you pass in.</p>
+<p class="docs-markdown--p">Groups are compared by identity. If your groups are objects that are recreated with the data, e.g. a copy per item after parsing a response, pass <code>groupTrackBy</code> with a property name or function that identifies a group. Then a group's container and items are kept, and the template gets the new group object.</p>
+<p class="docs-markdown--p">Only the groups of the rendered items are in the DOM, and each one only contains its rendered items. Give the container an accessible name that doesn't depend on an element that might not be rendered, e.g. with <code>aria-label</code>.</p>
+<p class="docs-markdown--p">The items are positioned absolutely within the viewport, so the root element of the group template must only contain the outlet and must not create a containing block: no <code>position</code> other than <code>static</code>, and no <code>transform</code>, <code>perspective</code>, <code>filter</code>, <code>contain</code> or <code>will-change</code>. In development mode, a warning is logged otherwise.</p>
+<p class="docs-markdown--p">The outlet may be inside control flow, but every group always needs one. To hide the items of a group, remove them from the data.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">nx-virtual-viewport</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ng-template</span> #<span class="hljs-attr">groupTemplate</span> <span class="hljs-attr">let-group</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">role</span>=<span class="hljs-string">&quot;group&quot;</span> [<span class="hljs-attr">attr.aria-label</span>]=<span class="hljs-string">&quot;group.name&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ng-container</span> <span class="hljs-attr">nxVirtualGroupOutlet</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ng-template</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>
+    *<span class="hljs-attr">nxVirtualFor</span>=<span class="hljs-string">&quot;
+      let item of items();
+      trackBy: &#x27;id&#x27;;
+      groupBy: groupOf;
+      groupTrackBy: &#x27;id&#x27;;
+      groupTemplate: groupTemplate
+    &quot;</span>
+  &gt;</span>
+    {{ item.name }}
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nx-virtual-viewport</span>&gt;</span>
+</code></pre>
 <h3 id="item-height-and-performance" tabindex="-1" class="docs-markdown--h3">Item Height and Performance</h3>
 <p class="docs-markdown--p">The component uses a hybrid approach for item heights:</p>
 <ol>

@@ -1,0 +1,137 @@
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxButtonComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/button&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxCopytextComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/copytext&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxFormfieldComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/formfield&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxHeadlineComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/headline&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxInputDirective</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/input&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">NxDialogService</span>,
+  <span class="hljs-title class_">NxModalActionsDirective</span>,
+  <span class="hljs-title class_">NxModalCloseDirective</span>,
+  <span class="hljs-title class_">NxModalContentDirective</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/modal&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">Component</span>,
+  inject,
+  <span class="hljs-title class_">InjectionToken</span>,
+  <span class="hljs-title class_">Injector</span>,
+  input,
+  inputBinding,
+  model,
+  output,
+  outputBinding,
+  signal,
+  <span class="hljs-title class_">TemplateRef</span>,
+  twoWayBinding,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/core&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">FormsModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/forms&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">COVERAGE</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InjectionToken</span>&lt;<span class="hljs-built_in">string</span>&gt;(<span class="hljs-string">&#x27;COVERAGE&#x27;</span>);
+
+<span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;modal-component-bindings-content&#x27;</span>,
+  <span class="hljs-attr">template</span>: <span class="hljs-string">`
+    &lt;h3 nxHeadline=&quot;subsection-medium&quot; class=&quot;nx-modal-margin-bottom&quot;&gt;
+      {{ coverage }} policy {{ policyNumber() }}
+    &lt;/h3&gt;
+    &lt;div nxModalContent&gt;
+      &lt;nx-formfield label=&quot;Policy holder&quot;&gt;
+        &lt;input nxInput [(ngModel)]=&quot;holder&quot; /&gt;
+      &lt;/nx-formfield&gt;
+    &lt;/div&gt;
+    &lt;div nxModalActions&gt;
+      &lt;button
+        nxButton=&quot;secondary&quot;
+        nxModalClose
+        type=&quot;button&quot;
+        class=&quot;nx-margin-right-s&quot;
+      &gt;
+        Cancel
+      &lt;/button&gt;
+      &lt;button
+        nxButton
+        nxModalClose
+        type=&quot;button&quot;
+        [disabled]=&quot;!holder()&quot;
+        (click)=&quot;confirmed.emit(policyNumber())&quot;
+      &gt;
+        Confirm
+      &lt;/button&gt;
+    &lt;/div&gt;
+  `</span>,
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">NxButtonComponent</span>,
+    <span class="hljs-title class_">FormsModule</span>,
+    <span class="hljs-title class_">NxFormfieldComponent</span>,
+    <span class="hljs-title class_">NxInputDirective</span>,
+    <span class="hljs-title class_">NxHeadlineComponent</span>,
+    <span class="hljs-title class_">NxModalContentDirective</span>,
+    <span class="hljs-title class_">NxModalActionsDirective</span>,
+    <span class="hljs-title class_">NxModalCloseDirective</span>,
+  ],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ModalComponentBindingsContentComponent</span> {
+  <span class="hljs-keyword">readonly</span> policyNumber = input.<span class="hljs-property">required</span>&lt;<span class="hljs-built_in">string</span>&gt;();
+  <span class="hljs-keyword">readonly</span> holder = <span class="hljs-title function_">model</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+  <span class="hljs-keyword">readonly</span> confirmed = output&lt;<span class="hljs-built_in">string</span>&gt;();
+
+  <span class="hljs-keyword">protected</span> <span class="hljs-keyword">readonly</span> coverage = <span class="hljs-title function_">inject</span>(<span class="hljs-variable constant_">COVERAGE</span>);
+}
+
+<span class="hljs-comment">/**
+ * <span class="hljs-doctag">@title</span> Injector, providers and component bindings example
+ */</span>
+<span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;modal-component-bindings-example&#x27;</span>,
+  <span class="hljs-attr">templateUrl</span>: <span class="hljs-string">&#x27;./modal-component-bindings-example.html&#x27;</span>,
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">NxButtonComponent</span>,
+    <span class="hljs-title class_">NxCopytextComponent</span>,
+    <span class="hljs-title class_">ModalComponentBindingsContentComponent</span>,
+  ],
+  <span class="hljs-attr">providers</span>: [{ <span class="hljs-attr">provide</span>: <span class="hljs-variable constant_">COVERAGE</span>, <span class="hljs-attr">useValue</span>: <span class="hljs-string">&#x27;Basic&#x27;</span> }],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ModalComponentBindingsExampleComponent</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> dialogService = <span class="hljs-title function_">inject</span>(<span class="hljs-title class_">NxDialogService</span>);
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> injector = <span class="hljs-title function_">inject</span>(<span class="hljs-title class_">Injector</span>);
+
+  <span class="hljs-keyword">readonly</span> policyNumber = <span class="hljs-title function_">signal</span>(<span class="hljs-string">&#x27;AZ-12345&#x27;</span>);
+  <span class="hljs-keyword">readonly</span> holder = <span class="hljs-title function_">signal</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+  <span class="hljs-keyword">readonly</span> confirmedPolicy = signal&lt;<span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span>&gt;(<span class="hljs-literal">null</span>);
+
+  <span class="hljs-title function_">open</span>(): <span class="hljs-built_in">void</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">dialogService</span>.<span class="hljs-title function_">open</span>(<span class="hljs-title class_">ModalComponentBindingsContentComponent</span>, {
+      <span class="hljs-attr">injector</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">injector</span>,
+      <span class="hljs-comment">// Takes precedence over the COVERAGE from `injector`.</span>
+      <span class="hljs-attr">providers</span>: [{ <span class="hljs-attr">provide</span>: <span class="hljs-variable constant_">COVERAGE</span>, <span class="hljs-attr">useValue</span>: <span class="hljs-string">&#x27;Premium&#x27;</span> }],
+      <span class="hljs-attr">bindings</span>: [
+        <span class="hljs-title function_">inputBinding</span>(<span class="hljs-string">&#x27;policyNumber&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">policyNumber</span>),
+        <span class="hljs-title function_">twoWayBinding</span>(<span class="hljs-string">&#x27;holder&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">holder</span>),
+        outputBinding&lt;<span class="hljs-built_in">string</span>&gt;(<span class="hljs-string">&#x27;confirmed&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">policy</span>) =&gt;</span>
+          <span class="hljs-variable language_">this</span>.<span class="hljs-property">confirmedPolicy</span>.<span class="hljs-title function_">set</span>(policy),
+        ),
+      ],
+    });
+  }
+
+  <span class="hljs-title function_">openWithComponentRef</span>(): <span class="hljs-built_in">void</span> {
+    <span class="hljs-keyword">const</span> modalRef = <span class="hljs-variable language_">this</span>.<span class="hljs-property">dialogService</span>.<span class="hljs-title function_">open</span>(
+      <span class="hljs-title class_">ModalComponentBindingsContentComponent</span>,
+      {
+        <span class="hljs-attr">injector</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">injector</span>,
+      },
+    );
+    <span class="hljs-comment">// Not combinable with inputBinding / twoWayBinding on the same modal.</span>
+    modalRef.<span class="hljs-property">componentRef</span>!.<span class="hljs-title function_">setInput</span>(<span class="hljs-string">&#x27;policyNumber&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">policyNumber</span>());
+    modalRef.<span class="hljs-property">componentRef</span>!.<span class="hljs-title function_">setInput</span>(<span class="hljs-string">&#x27;holder&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">holder</span>());
+    modalRef.<span class="hljs-property">componentInstance</span>.<span class="hljs-property">confirmed</span>.<span class="hljs-title function_">subscribe</span>(<span class="hljs-function">(<span class="hljs-params">policy</span>) =&gt;</span>
+      <span class="hljs-variable language_">this</span>.<span class="hljs-property">confirmedPolicy</span>.<span class="hljs-title function_">set</span>(policy),
+    );
+  }
+
+  <span class="hljs-title function_">openTemplate</span>(<span class="hljs-attr">template</span>: <span class="hljs-title class_">TemplateRef</span>&lt;<span class="hljs-built_in">unknown</span>&gt;): <span class="hljs-built_in">void</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">dialogService</span>.<span class="hljs-title function_">open</span>(template, {
+      <span class="hljs-attr">providers</span>: [{ <span class="hljs-attr">provide</span>: <span class="hljs-variable constant_">COVERAGE</span>, <span class="hljs-attr">useValue</span>: <span class="hljs-string">&#x27;Premium&#x27;</span> }],
+      <span class="hljs-comment">// injector: undefined</span>
+    });
+  }
+}

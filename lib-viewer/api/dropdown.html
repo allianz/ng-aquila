@@ -95,9 +95,10 @@ should be returned.</p>
     </td>
     <td class="docs-api-property-description">
         <p>Function to be used when the user types into the search filter. The first argument is the user input,
-the second argument is the dropdown item value as displayed. The dropdown items will use this function
-to set their visibility state. A boolean should be returned.</p>
-<p>Defaults to lower case inclusion.</p>
+the second argument is the dropdown item value as displayed. For items in a group, the third argument
+is the group label. The dropdown items will use this function to set their visibility state.
+A boolean should be returned.</p>
+<p>Defaults to lower case inclusion, matching either the item label or the group label.</p>
 </td>
 </tr>
   
@@ -136,6 +137,24 @@ to set their visibility state. A boolean should be returned.</p>
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxDropdownComponent.grouped">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                grouped: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;boolean, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Whether <code>options</code> contains groups instead of options.
+Use <code>selectGroupLabel</code> and <code>selectGroupOptions</code> to define how to read a group.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxDropdownComponent.options">
     <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
                 <span class="docs-api-input__badge">Input</span>
@@ -145,12 +164,13 @@ to set their visibility state. A boolean should be returned.</p>
                 options: 
                 </span>
                  
-                <span class="docs-api-property__type">NxDropdownOption[]</span>
+                <span class="docs-api-property__type">S[]</span>
             </code>
         </p>
     </td>
     <td class="docs-api-property-description">
-        <p>Array of options for the dropdown.</p>
+        <p>Array of options for the dropdown, or array of groups when <code>grouped</code> is set.
+Use <code>selectValue</code> and <code>selectLabel</code> for options that are not an <code>NxDropdownOption</code>.</p>
 </td>
 </tr>
   
@@ -162,7 +182,7 @@ to set their visibility state. A boolean should be returned.</p>
                 overlayFallbackOrigin: 
                 </span>
                  
-                <span class="docs-api-property__type">InputSignal&lt;NxDropdownComponent&gt;</span>
+                <span class="docs-api-property__type">InputSignal&lt;NxDropdownComponent&lt;any&gt;&gt;</span>
             </code>
         </p>
     </td>
@@ -277,6 +297,96 @@ panelGrow: false means the overlay is the size of the trigger</p>
     </td>
     <td class="docs-api-property-description">
         <p>Whether the component is required. This adds an aria-required label to the component.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxDropdownComponent.selectDisabled">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                selectDisabled: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((option: S) =&gt; boolean)&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Selector to get the disabled state of an option. Can be either a property name or a selector function.
+An empty string disables no option.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxDropdownComponent.selectGroupLabel">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                selectGroupLabel: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((group: S) =&gt; string)&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Selector to get the label of a group. Only used when <code>grouped</code> is set.
+Can be either a property name or a selector function.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxDropdownComponent.selectGroupOptions">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                selectGroupOptions: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((group: S) =&gt; unknown[])&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Selector to get the options of a group. Only used when <code>grouped</code> is set.
+Can be either a property name or a selector function.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxDropdownComponent.selectLabel">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                selectLabel: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((option: S) =&gt; string)&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Selector to get the label of an option. Can be either a property name or a selector function.
+Options without a label display their formatted value.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxDropdownComponent.selectValue">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                selectValue: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((option: S) =&gt; any)&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Selector to get the value of an option. Can be either a property name or a selector function.
+An empty string uses the whole option as value.</p>
 </td>
 </tr>
   
@@ -1488,6 +1598,23 @@ When providing objects as options, it is recommended to set selectValue to speci
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxMultiSelectComponent.virtualScroll">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                virtualScroll: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;boolean, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Enable virtual scrolling. Only the visible options are rendered, which keeps long lists fast.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxMultiSelectComponent.filterInput">
     <td class="docs-api-properties-name-cell"><div class="docs-api-output-marker">
                 <span class="docs-api-output__badge">Output{ alias:  <strong>filterInput</strong> }</span><span class="docs-api-output__keyword">
@@ -1777,6 +1904,77 @@ When providing objects as options, it is recommended to set selectValue to speci
   <div class="docs-api-method-card">
     <div class="docs-api-method-card-header">
         <code>
+            <span class="docs-api-method-name">scrollToIndex(
+                            index:  
+                                <span class="docs-api-property__type">
+                                    number
+                                </span>,
+                        
+                            behavior:  
+                                <span class="docs-api-property__type">
+                                    ScrollBehavior = &#39;auto&#39;
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"><p>Scrolls to the option at the given index, counted in the order the options are currently displayed.
+Only has an effect after the panel has opened. With virtual scrolling, the option is rendered asynchronously.</p>
+</div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                index:
+                <span class="docs-api-method-parameter-type">number</span>
+            </code>
+        </div>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                behavior:
+                <span class="docs-api-method-parameter-type">ScrollBehavior = &#39;auto&#39;</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">scrollToValue(
+                            value:  
+                                <span class="docs-api-property__type">
+                                    T
+                                </span>,
+                        
+                            behavior:  
+                                <span class="docs-api-property__type">
+                                    ScrollBehavior = &#39;auto&#39;
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"><p>Scrolls to the option with the given value.</p>
+</div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                value:
+                <span class="docs-api-method-parameter-type">T</span>
+            </code>
+        </div>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                behavior:
+                <span class="docs-api-method-parameter-type">ScrollBehavior = &#39;auto&#39;</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
             <span class="docs-api-method-name">updateErrorState()</span>
         </code>
     </div>
@@ -1920,6 +2118,11 @@ When providing objects as options, it is recommended to set selectValue to speci
                             itemValue:  
                                 <span class="docs-api-property__type">
                                     string
+                                </span>,
+                        
+                            groupLabel?:  
+                                <span class="docs-api-property__type">
+                                    string
                                 </span>
                         ): <span class="docs-api-method-returns-type">boolean</span></span>
         </code>
@@ -1937,6 +2140,13 @@ When providing objects as options, it is recommended to set selectValue to speci
         <div class="docs-api-parameter-container">
             <code class="docs-api-parameter-name">
                 itemValue:
+                <span class="docs-api-method-parameter-type">string</span>
+            </code>
+        </div>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                groupLabel<span class="docs-api-method-parameter-optional-marker">?</span>:
                 <span class="docs-api-method-parameter-type">string</span>
             </code>
         </div>
@@ -2068,7 +2278,7 @@ components if the labels have changed after initialization.</p>
                 source: 
                 </span>
                  
-                <span class="docs-api-property__type">NxDropdownComponent</span>
+                <span class="docs-api-property__type">NxDropdownComponent&lt;any&gt;</span>
             </code>
         </p>
     </td>
@@ -2157,6 +2367,21 @@ If no label is specified, the value will be displayed instead.</p>
         <th class="docs-api-properties-th">Description</th>
     </tr>
      
+<tr class="docs-api-properties-row" id="NxDropdownOption.disabled">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                disabled?: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxDropdownOption.label">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -2232,6 +2457,22 @@ Use with <code>#nxDropdownItemTemplate</code> template reference.</p>
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxDropdownItemTemplateContext.option">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                option: 
+                </span>
+                 
+                <span class="docs-api-property__type">unknown</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The option as passed to <code>options</code></p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxDropdownItemTemplateContext.selected">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -2272,7 +2513,7 @@ Use with <code>#nxDropdownItemTemplate</code> template reference.</p>
         </p>
     </td>
     <td class="docs-api-property-description">
-        <p>Enable virtual scrolling for all dropdowns (default: false)</p>
+        <p>Enable virtual scrolling for all dropdowns and multi selects (default: false)</p>
 </td>
 </tr>
  
@@ -2306,9 +2547,10 @@ Use with <code>#nxDropdownItemTemplate</code> template reference.</p>
   <h4 id="NxDropdownFilterFn" class="docs-header-link docs-api-h4 docs-api-type-alias-name">
     <span header-link="NxDropdownFilterFn"></span>
     <code>NxDropdownFilterFn</code>
-</h4><p class="docs-api-type-alias-value">
+</h4><p class="docs-api-type-alias-description"><p><code>groupLabel</code> is only passed for items inside a group.</p>
+</p><p class="docs-api-type-alias-value">
     <span class="docs-api-type-alias-value-label">Type:</span>
-    <code class="docs-api-type-alias-value">(query: string, label: string) =&gt; boolean</code>
+    <code class="docs-api-type-alias-value">(query: string, label: string, groupLabel?: string) =&gt; boolean</code>
 </p>
   <h4 id="NxDropdownCompareWithFn" class="docs-header-link docs-api-h4 docs-api-type-alias-name">
     <span header-link="NxDropdownCompareWithFn"></span>

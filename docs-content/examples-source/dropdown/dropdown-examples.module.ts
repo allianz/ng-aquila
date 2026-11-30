@@ -12,6 +12,7 @@ import { DropdownFilterExampleComponent } from './dropdown-filter/dropdown-filte
 import { DropdownFilterCustomExampleComponent } from './dropdown-filter-custom/dropdown-filter-custom-example';
 import { DropdownFocusOutExampleComponent } from './dropdown-focus-out/dropdown-focus-out-example';
 import { DropdownGroupExampleComponent } from './dropdown-group/dropdown-group-example';
+import { DropdownGroupOptionsExampleComponent } from './dropdown-group-options/dropdown-group-options-example';
 import { DropdownItemTemplateExampleComponent } from './dropdown-item-template/dropdown-item-template-example';
 import { DropdownLazyExampleComponent } from './dropdown-lazy/dropdown-lazy-example';
 import { DropdownMultiSelectExampleComponent } from './dropdown-multi-select/dropdown-multi-select-example';
@@ -30,6 +31,7 @@ import { DropdownVirtualViewportExampleComponent } from './dropdown-virtual-view
 import { MultiSelectExampleComponent } from './multi-select/multi-select-example';
 import { MultiSelectGroupExampleComponent } from './multi-select-group/multi-select-group-example';
 import { MultiSelectIntlExampleComponent } from './multi-select-intl/multi-select-intl-example';
+import { MultiSelectVirtualScrollExampleComponent } from './multi-select-virtual-scroll/multi-select-virtual-scroll-example';
 
 const EXAMPLES = [
   DropdownCustomLabelExampleComponent,
@@ -38,6 +40,7 @@ const EXAMPLES = [
   DropdownFilterExampleComponent,
   DropdownFilterCustomExampleComponent,
   DropdownGroupExampleComponent,
+  DropdownGroupOptionsExampleComponent,
   DropdownItemTemplateExampleComponent,
   DropdownMultiSelectExampleComponent,
   DropdownNegativeExampleComponent,
@@ -54,6 +57,7 @@ const EXAMPLES = [
   MultiSelectExampleComponent,
   MultiSelectGroupExampleComponent,
   MultiSelectIntlExampleComponent,
+  MultiSelectVirtualScrollExampleComponent,
   DropdownPanelgrowExampleComponent,
   DropdownSelectOnFocusExampleComponent,
   DropdownVirtualViewportExampleComponent,
@@ -79,6 +83,7 @@ export class DropdownExamplesModule {
       'dropdown-filter': DropdownFilterExampleComponent,
       'dropdown-filter-custom': DropdownFilterCustomExampleComponent,
       'dropdown-group': DropdownGroupExampleComponent,
+      'dropdown-group-options': DropdownGroupOptionsExampleComponent,
       'dropdown-item-template': DropdownItemTemplateExampleComponent,
       'dropdown-multi-select': DropdownMultiSelectExampleComponent,
       'dropdown-negative': DropdownNegativeExampleComponent,
@@ -96,6 +101,7 @@ export class DropdownExamplesModule {
       'multi-select': MultiSelectExampleComponent,
       'multi-select-group': MultiSelectGroupExampleComponent,
       'multi-select-intl': MultiSelectIntlExampleComponent,
+      'multi-select-virtual-scroll': MultiSelectVirtualScrollExampleComponent,
       'dropdown-panelgrow': DropdownPanelgrowExampleComponent,
       'dropdown-select-on-focus': DropdownSelectOnFocusExampleComponent,
       'dropdown-virtual-viewport': DropdownVirtualViewportExampleComponent,

@@ -1,0 +1,40 @@
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">nxLayout</span>=<span class="hljs-string">&quot;grid&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">nxRow</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">nxCol</span>=<span class="hljs-string">&quot;12, 12, 6&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nx-formfield</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;Country&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nx-dropdown</span>
+          <span class="hljs-attr">grouped</span>
+          [<span class="hljs-attr">showFilter</span>]=<span class="hljs-string">&quot;true&quot;</span>
+          <span class="hljs-attr">filterPlaceholder</span>=<span class="hljs-string">&quot;Type to search countries&quot;</span>
+          [(<span class="hljs-attr">ngModel</span>)]=<span class="hljs-string">&quot;country&quot;</span>
+          [<span class="hljs-attr">options</span>]=<span class="hljs-string">&quot;continents&quot;</span>
+          <span class="hljs-attr">selectGroupLabel</span>=<span class="hljs-string">&quot;name&quot;</span>
+          <span class="hljs-attr">selectGroupOptions</span>=<span class="hljs-string">&quot;countries&quot;</span>
+          <span class="hljs-attr">selectValue</span>=<span class="hljs-string">&quot;code&quot;</span>
+          <span class="hljs-attr">selectLabel</span>=<span class="hljs-string">&quot;name&quot;</span>
+        &gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">nx-dropdown</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">nx-formfield</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+        Selected country:
+        <span class="hljs-tag">&lt;<span class="hljs-name">pre</span>&gt;</span>{{ country }}<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">nxCol</span>=<span class="hljs-string">&quot;12, 12, 6&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nx-formfield</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;Year of construction&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nx-dropdown</span>
+          <span class="hljs-attr">grouped</span>
+          <span class="hljs-attr">virtualScroll</span>
+          [<span class="hljs-attr">showFilter</span>]=<span class="hljs-string">&quot;true&quot;</span>
+          <span class="hljs-attr">filterPlaceholder</span>=<span class="hljs-string">&quot;Type to search years&quot;</span>
+          [(<span class="hljs-attr">ngModel</span>)]=<span class="hljs-string">&quot;year&quot;</span>
+          [<span class="hljs-attr">options</span>]=<span class="hljs-string">&quot;decades&quot;</span>
+        &gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">nx-dropdown</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">nx-formfield</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+        Selected year:
+        <span class="hljs-tag">&lt;<span class="hljs-name">pre</span>&gt;</span>{{ year }}<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>

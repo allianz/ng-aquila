@@ -283,7 +283,20 @@ ensuring the browser has the correct scrollHeight before scrolling.</p>
         <span header-link="directives"></span>
         Directives
     </h3>
-     <h4 id="NxVirtualFor" class="docs-header-link docs-api-h4 docs-api-class-name">
+     <h4 id="NxVirtualGroupOutlet" class="docs-header-link docs-api-h4 docs-api-class-name">
+    <span header-link="NxVirtualGroupOutlet"></span>
+    <code>NxVirtualGroupOutlet</code></h4><p class="docs-api-class-description"><p>Marks where the items of a group are rendered inside the group template of <code>nxVirtualFor</code>.</p>
+</p><p class="docs-api-directive-selectors">
+    <span class="docs-api-class-selector-label ">Selector:</span>
+    
+        <code class="docs-api__selector-container nx-margin-left-2xs">
+            <span class="docs-api-class-selector-name">[nxVirtualGroupOutlet]</span>
+        </code>
+    
+</p>
+
+
+  <h4 id="NxVirtualFor" class="docs-header-link docs-api-h4 docs-api-class-name">
     <span header-link="NxVirtualFor"></span>
     <code>NxVirtualFor</code></h4><p class="docs-api-class-description"><p>Structural directive for rendering items in a virtual scroll viewport.</p>
 </p><p class="docs-api-directive-selectors">
@@ -300,6 +313,62 @@ ensuring the browser has the correct scrollHeight before scrolling.</p>
         <th class="docs-api-properties-th">Description</th>
     </tr>
      
+<tr class="docs-api-properties-row" id="NxVirtualFor.nxVirtualForGroupBy">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                nxVirtualForGroupBy: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;(item: T) =&gt; G&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Returns the group of an item, or <code>null</code> for items without a group.
+The rendered items of each group (compared by <code>groupTrackBy</code>) are placed in one instance of
+<code>groupTemplate</code>. The items of a group must be next to each other, the data isn't reordered.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxVirtualFor.nxVirtualForGroupTemplate">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                nxVirtualForGroupTemplate: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;TemplateRef&lt;NxVirtualForGroupContext&lt;G&gt;&gt;&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Template that wraps the rendered items of each group, e.g. to give them a <code>role=&quot;group&quot;</code>.
+Mark the place of the items with <code>nxVirtualGroupOutlet</code>. The wrapper must only contain the
+outlet and must not create a containing block, so the items are still positioned in the viewport.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxVirtualFor.nxVirtualForGroupTrackBy">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                nxVirtualForGroupTrackBy: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string | ((group: G) =&gt; unknown)&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Property name or function that identifies a group. Defaults to the group itself.
+A group that is replaced by an object with the same key keeps its container and items.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxVirtualFor.nxVirtualForOf">
     <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
                 <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
@@ -576,6 +645,34 @@ Directly updates visible range and renders items.</p>
     </td>
     <td class="docs-api-property-description">
         <p>Whether the index is odd</p>
+</td>
+</tr>
+ 
+</table> 
+  <h4 id="NxVirtualForGroupContext" class="docs-header-link docs-api-h4 docs-api-interface-name">
+    <span header-link="NxVirtualForGroupContext"></span>
+    <code>NxVirtualForGroupContext</code>
+</h4><p class="docs-api-interface-description"><p>Context provided to the group template of NxVirtualFor</p>
+</p><h5 class="docs-api-method-header">Properties</h5>
+<table class="docs-api-properties-table">
+    <tr class="docs-api-properties-header-row">
+        <th class="docs-api-properties-th">Name</th>
+        <th class="docs-api-properties-th">Description</th>
+    </tr>
+     
+<tr class="docs-api-properties-row" id="NxVirtualForGroupContext.$implicit">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                $implicit: 
+                </span>
+                 
+                <span class="docs-api-property__type">G</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The group as returned by <code>groupBy</code></p>
 </td>
 </tr>
  

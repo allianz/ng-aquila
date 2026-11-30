@@ -1,6 +1,9 @@
 <p class="docs-markdown--p">The signal button can be used to open a popover with a message. With use of <code>popoverDirection</code> the popover can be opened in the direction <code>top</code>, <code>bottom</code>, <code>left</code> and <code>right</code>. The popover <code>scrollStrategy</code> can be set to <code>close</code> or <code>reposition</code>.</p>
 <h3 id="context" tabindex="-1" class="docs-markdown--h3">Context</h3>
-<p class="docs-markdown--p">The <code>context</code> is set to <code>success</code> per default, but the signal button can also be used with context <code>error</code>, <code>warning</code> or <code>info</code>.</p>
+<p class="docs-markdown--p">The <code>context</code> is set to <code>positive</code> per default, but the signal button can also be used with context <code>critical</code>, <code>warning</code> or <code>info</code>.</p>
+<div class="docs-deprecation-warning">
+<code>error</code> and <code>success</code> are deprecated aliases of <code>critical</code> and <code>positive</code>. They still work, but use the new names for new code.
+</div>
 <div nx-docs-example="signal-button-context" config="{}">exampleID: signal-button-context</div>
 <h3 id="size" tabindex="-1" class="docs-markdown--h3">Size</h3>
 <p class="docs-markdown--p">With <code>size</code> the signal button can be rendered as <code>m</code> (default) or <code>s</code>. Use <code>s</code> for dense contexts, for example inside a <a href="/documentation/formfield/overview">formfield</a> that uses <code>size=&quot;s&quot;</code>.</p>

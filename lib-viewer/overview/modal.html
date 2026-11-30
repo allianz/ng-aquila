@@ -75,6 +75,16 @@ myDialogRef.<span class="hljs-title function_">close</span>(<span class="hljs-st
 </code></pre>
 <p class="docs-markdown--p">If you are using a template for the content of your dialog the data object will be available implicitly in your template as shown in the example below:</p>
 <div nx-docs-example="modal-data-injection" config="{}">exampleID: modal-data-injection</div>
+<h3 id="injector%2C-providers-and-component-bindings" tabindex="-1" class="docs-markdown--h3">Injector, providers and component bindings</h3>
+<p class="docs-markdown--p">Use <code>injector</code> to set the parent injector of the modal and its content. It takes precedence over <code>viewContainerRef.injector</code>.</p>
+<p class="docs-markdown--p">Use <code>providers</code> to add providers to the injector of the modal content without creating a child injector. They can override <code>NxModalRef</code>, <code>NX_MODAL_DATA</code>, <code>NxModalContainer</code>. In a template modal, providers can't depend on other services (<code>deps</code>, <code>inject()</code>) unless <code>injector</code> is passed.</p>
+<div class="docs-info">
+  <strong>Note: </strong>
+  When the modal closes, <code>ngOnDestroy</code> runs on everything the providers hand out, including an existing service passed with <code>useValue</code> or <code>useExisting</code>. To share an existing service with the modal, pass <code>injector</code> instead.
+</div>
+<p class="docs-markdown--p">Use <code>bindings</code> to apply <code>inputBinding</code>, <code>outputBinding</code> and <code>twoWayBinding</code> when the content component is created.</p>
+<p class="docs-markdown--p">Alternatively, set inputs after opening with <code>setInput()</code> on <code>NxModalRef.componentRef</code>, Don't combine the two: <code>setInput()</code> and <code>inputBinding</code> or <code>twoWayBinding</code>.</p>
+<div nx-docs-example="modal-component-bindings" config="{}">exampleID: modal-component-bindings</div>
 <h3 id="global-settings" tabindex="-1" class="docs-markdown--h3">Global Settings</h3>
 <p class="docs-markdown--p">You can also overwrite the default dialog configuration by using the <code>NX_MODAL_DEFAULT_OPTIONS</code> injection token as shown in the code snippet below. Only the options you set are overridden; all other <code>NxModalConfig</code> defaults (such as <code>role</code> or <code>hasBackdrop</code>) are preserved.</p>
 <pre><code class="language-ts"><span class="hljs-meta">@NgModule</span>({
