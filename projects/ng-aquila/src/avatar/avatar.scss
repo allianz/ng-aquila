@@ -9,7 +9,8 @@
   width: v(avatar-#{$size}-size);
   min-width: v(avatar-#{$size}-size);
   @include type-style(avatar-#{$size});
-  ::ng-deep nx-icon {
+  // Scoped to the content wrapper so an icon in the projected indicator keeps its own size.
+  .nx-avatar__content-wrapper ::ng-deep nx-icon {
     font-size: v(avatar-#{$size}-icon-size);
   }
 }

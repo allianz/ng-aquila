@@ -42,6 +42,7 @@ describe('NxAvatarComponent', () => {
         DisabledAvatarWithAccent,
         ConfigurableAvatarWithIndicator,
         AvatarWithSizedIndicator,
+        AvatarWithIconIndicator,
       ],
     }).compileComponents();
   }));
@@ -263,6 +264,17 @@ describe('NxAvatarComponent', () => {
       expect(indicator).not.toHaveClass('nx-indicator--s');
     });
 
+    it('does not apply the avatar icon size to an icon inside the indicator', () => {
+      createTestComponent(AvatarWithIconIndicator);
+      const avatarIcon = avatarElement.querySelector('.nx-avatar__content-wrapper nx-icon')!;
+      const indicatorIcon = avatarElement.querySelector('nx-indicator nx-icon')!;
+
+      const avatarIconSize = parseFloat(getComputedStyle(avatarIcon).fontSize);
+      const indicatorIconSize = parseFloat(getComputedStyle(indicatorIcon).fontSize);
+      expect(getComputedStyle(avatarIcon).fontSize).toBe('96px');
+      expect(indicatorIconSize).toBeLessThan(avatarIconSize);
+    });
+
     it('resizes the projected indicator when the avatar size changes', () => {
       createTestComponent(ConfigurableAvatarWithIndicator);
       const indicator = avatarElement.querySelector('nx-indicator');
@@ -430,3 +442,18 @@ class AvatarWithSizedIndicator extends AvatarTest {}
   imports: [NxAvatarModule, NxIconModule, NxIndicatorModule],
 })
 class AvatarWithCustomPositionIndicator extends AvatarTest {}
+
+@Component({
+  selector: 'test-avatar-with-icon-indicator',
+  // The leading indicator registers its styles before the avatar's, which is the order that broke.
+  template: `<nx-indicator></nx-indicator>
+    <div nxAvatar size="xlarge">
+      <nx-icon name="user-o"></nx-icon>
+      <nx-indicator nxAvatarIndicator>
+        <nx-icon name="chevron-left"></nx-icon>
+      </nx-indicator>
+    </div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxAvatarModule, NxIconModule, NxIndicatorModule],
+})
+class AvatarWithIconIndicator extends AvatarTest {}
