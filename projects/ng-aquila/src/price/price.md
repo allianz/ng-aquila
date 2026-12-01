@@ -14,9 +14,18 @@ The Price component displays formatted prices with proper localization and curre
 
 ### Localization
 
-The component automatically formats prices according to the specified locale (defaults to the application's `LOCALE_ID`) and currency (defaults to `USD`).
+The component automatically formats prices according to the specified locale and currency. Without a `locale` input it uses the application's `LOCALE_ID`. Without a `currency` input it uses the currency of `NX_CURRENCY_DEFAULT_OPTIONS`, which is `USD` by default.
+
+Provide `NX_CURRENCY_DEFAULT_OPTIONS` from `@allianz/ng-aquila/utils` to set the currency for the whole application:
+
+```ts
+providers: [{ provide: NX_CURRENCY_DEFAULT_OPTIONS, useValue: { currency: 'EUR' } }];
+```
+
+To read the default currency in your own code, use `inject(NX_CURRENCY_DEFAULT_OPTIONS).currency`.
 
 **Examples:**
+
 - `en-US` with `USD`: $99.99
 - `de-DE` with `EUR`: 99,99€
 - `en-GB` with `GBP`: £99.99
@@ -24,6 +33,7 @@ The component automatically formats prices according to the specified locale (de
 **Currency Codes:** Use standard ISO 4217 currency codes (USD, EUR, GBP, JPY, etc.).
 
 **Locale Strings:** Use standard locale identifiers (en-US, de-DE, fr-FR, etc.). The locale affects:
+
 - Decimal separator (`.` vs `,`)
 - Thousand separator (`,` vs `.`)
 - Currency symbol position (before or after the value)
@@ -59,7 +69,7 @@ Project an `nx-info-icon` to show an info icon next to the price. It is placed a
 
 <!-- example(price-info-icon) -->
 
-### Inverse 
+### Inverse
 
 Use the `inverse` input to apply inverse styling, suitable for dark backgrounds.
 
@@ -67,17 +77,12 @@ Use the `inverse` input to apply inverse styling, suitable for dark backgrounds.
 
 ### Color scheme
 
-The price supports the `colorScheme` input, which takes `default` or
-`on-accent-attention` for use on an accent-colored surface. When not set, it follows
-the surface the price is placed on (see `nxSurface`).
+The price supports the `colorScheme` input, which takes `default` or `on-accent-attention` for use on an accent-colored surface. When not set, it follows the surface the price is placed on (see `nxSurface`).
 
 <!-- example(price-accent-attention) -->
 
 ### Imposing size from a wrapper
 
-A wrapping component (e.g. a card grid or a comparison table header) can provide
-`NX_PRICE_CONTEXT` to own the size of every `nx-price` rendered beneath it, overriding
-the consumer's `size` input. This keeps prices visually consistent across all usages of
-that wrapper, even if each usage sets a different `size`.
+A wrapping component (e.g. a card grid or a comparison table header) can provide `NX_PRICE_CONTEXT` to own the size of every `nx-price` rendered beneath it, overriding the consumer's `size` input. This keeps prices visually consistent across all usages of that wrapper, even if each usage sets a different `size`.
 
 <!-- example(price-context) -->

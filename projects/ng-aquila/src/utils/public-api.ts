@@ -1,4 +1,5 @@
 export * from './coercion.functions';
+export * from './currency';
 export * from './error-state-matcher';
 export * from './id-generation.service';
 export * from './testing';

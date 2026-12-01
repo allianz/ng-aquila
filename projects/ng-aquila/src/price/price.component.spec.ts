@@ -1,4 +1,5 @@
 import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';
+import { NX_CURRENCY_DEFAULT_OPTIONS } from '@allianz/ng-aquila/utils';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -146,6 +147,50 @@ describe('NxPriceComponent', () => {
       // French locale uses space as thousand separator
       expect(formatted.formatted).toContain('100');
       expect(formatted.currency).toBe('€');
+    });
+  });
+
+  describe('default options', () => {
+    function createWithProviders(component: Type<PriceTest>, providers: any[]) {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ imports: [NxPriceModule, component], providers });
+      createTestComponent(component);
+    }
+
+    it('should fall back to USD without a currency input and options', () => {
+      createWithProviders(PriceWithoutCurrencyComponent, [
+        { provide: LOCALE_ID, useValue: 'en-US' },
+      ]);
+
+      expect(priceInstance.currency()).toBe('USD');
+      expect(priceInstance.formattedPrice().currency).toBe('$');
+    });
+
+    it('should use the currency of NX_CURRENCY_DEFAULT_OPTIONS with LOCALE_ID', () => {
+      createWithProviders(PriceWithoutCurrencyComponent, [
+        { provide: LOCALE_ID, useValue: 'de-DE' },
+        { provide: NX_CURRENCY_DEFAULT_OPTIONS, useValue: { currency: 'EUR' } },
+      ]);
+
+      expect(priceInstance.currency()).toBe('EUR');
+      const formatted = priceInstance.formattedPrice();
+      expect(formatted.currency).toBe('€');
+      expect(formatted.currencyAfterValue).toBe(true);
+      expect(formatted.decimal).toBe(',99');
+    });
+
+    it('should prefer the currency input over NX_CURRENCY_DEFAULT_OPTIONS', () => {
+      createWithProviders(PriceWithLocaleComponent, [
+        { provide: NX_CURRENCY_DEFAULT_OPTIONS, useValue: { currency: 'EUR' } },
+      ]);
+      testInstance.currency = 'GBP';
+      testInstance.locale = 'en-GB';
+      fixture.detectChanges();
+
+      expect(priceInstance.currency()).toBe('GBP');
+      const formatted = priceInstance.formattedPrice();
+      expect(formatted.currency).toBe('£');
+      expect(formatted.decimal).toBe('.99');
     });
   });
 
@@ -710,6 +755,14 @@ class PriceWithDifferentCurrencyComponent extends PriceTest {
   override currency = 'USD';
   override locale = 'en-US';
 }
+
+@Component({
+  selector: 'test-price-without-currency',
+  template: `<nx-price [value]="value" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NxPriceModule],
+})
+class PriceWithoutCurrencyComponent extends PriceTest {}
 
 @Component({
   selector: 'test-price-with-locale-id',
