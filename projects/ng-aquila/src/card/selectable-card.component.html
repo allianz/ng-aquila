@@ -13,7 +13,9 @@
   [attr.aria-required]="required"
   [attr.tabindex]="tabindex"
   [attr.aria-invalid]="_errorState"
-  [attr.aria-describedby]="_errorListIds || null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-describedby]="_describedBy()"
 />
 <label [attr.for]="id">
   @if (highlight) {

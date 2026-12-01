@@ -5,6 +5,7 @@ import {
   DebugElement,
   Directive,
   QueryList,
+  signal,
   Type,
   ViewChild,
   ViewChildren,
@@ -74,6 +75,8 @@ describe('NxSelectableCardComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         NxErrorModule,
+        SelectableCardA11y,
+        SelectableCardA11yWithError,
         BasicSelectableCard,
         ReactiveSelectableCard,
         DynamicErrorSelectableCard,
@@ -237,8 +240,74 @@ describe('NxSelectableCardComponent', () => {
         expect(errorIds).toContain(errorId.id);
       });
     }));
+
+    it('should set aria-label, aria-labelledBy', () => {
+      createTestComponent(SelectableCardA11y);
+
+      expect(inputElement.getAttribute('aria-label')).toBeNull();
+      expect(inputElement.getAttribute('aria-labelledby')).toBeNull();
+
+      (testInstance as SelectableCardA11y).ariaLabel.set('label');
+      (testInstance as SelectableCardA11y).ariaLabelledBy.set('labelBy');
+      fixture.detectChanges();
+
+      expect(inputElement.getAttribute('aria-label')).toBe('label');
+      expect(inputElement.getAttribute('aria-labelledby')).toBe('labelBy');
+    });
+
+    it('should set aria-describedby from ariaDescribedBy input', () => {
+      createTestComponent(SelectableCardA11y);
+
+      expect(inputElement.getAttribute('aria-describedby')).toBeNull();
+
+      (testInstance as SelectableCardA11y).ariaDescribedBy.set('external-hint');
+      fixture.detectChanges();
+
+      expect(inputElement.getAttribute('aria-describedby')).toBe('external-hint');
+    });
+
+    it('should merge ariaDescribedBy input with projected error id', () => {
+      createTestComponent(SelectableCardA11yWithError);
+      (testInstance as SelectableCardA11yWithError).ariaDescribedBy.set('my-hint');
+      fixture.detectChanges();
+
+      expect(inputElement.getAttribute('aria-describedby')).toBe(`my-hint ${errors.first.id}`);
+    });
   });
 });
+
+@Component({
+  selector: 'test-selectable-card-a11y',
+  template: `
+    <nx-selectable-card
+      [ariaLabel]="ariaLabel()"
+      [ariaLabelledBy]="ariaLabelledBy()"
+      [ariaDescribedBy]="ariaDescribedBy()"
+    >
+      <p>Content</p>
+    </nx-selectable-card>
+  `,
+  imports: [NxCardModule],
+})
+class SelectableCardA11y extends SelectableCardTest {
+  ariaLabel = signal<string | null>(null);
+  ariaLabelledBy = signal<string | null>(null);
+  ariaDescribedBy = signal<string | null>(null);
+}
+
+@Component({
+  selector: 'test-selectable-card-a11y-with-error',
+  template: `
+    <nx-selectable-card [ariaDescribedBy]="ariaDescribedBy()">
+      <p>Content</p>
+      <nx-error>Required</nx-error>
+    </nx-selectable-card>
+  `,
+  imports: [NxCardModule, NxErrorModule],
+})
+class SelectableCardA11yWithError extends SelectableCardTest {
+  ariaDescribedBy = signal<string | null>(null);
+}
 
 @Component({
   selector: 'test-basic-selectable-card',

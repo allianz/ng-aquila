@@ -76,6 +76,12 @@ With `highlight` you can allow a highlight header to be shown on the card.
 
 <!-- example(selectable-card-dynamic) -->
 
+#### Accessibility
+
+By default, screen readers read the whole card content as the name of the selectable card.
+If the card contains a title and a description, use `ariaLabelledBy` to point to the title and `ariaDescribedBy` to point to the description.
+If the card has no label text, use `ariaLabel` instead.
+
 ### Clickable Card
 
  With `clickable="true"` and `nxCardMainLink` you can make the whole card clickable.

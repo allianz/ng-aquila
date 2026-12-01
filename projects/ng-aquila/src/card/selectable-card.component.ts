@@ -15,7 +15,9 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  computed,
   ContentChildren,
+  contentChildren,
   DoCheck,
   ElementRef,
   EventEmitter,
@@ -40,8 +42,6 @@ import {
   NgControl,
   NgForm,
 } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 
 import { NxSelectableCardChangeEvent } from './selectable-card-change-event';
 
@@ -198,11 +198,15 @@ export class NxSelectableCardGroupComponent
 export class NxSelectableCardComponent
   implements ControlValueAccessor, DoCheck, AfterContentInit, OnDestroy, AfterViewInit
 {
-  _errorListIds = '';
-
   inputType: 'checkbox' | 'radio' = 'checkbox';
 
-  @ContentChildren(NxErrorComponent) _errorList!: QueryList<NxErrorComponent>;
+  readonly _errorList = contentChildren(NxErrorComponent);
+
+  private readonly _errorListIds = computed(() =>
+    this._errorList()
+      .map((error) => error.id)
+      .join(' '),
+  );
 
   @ViewChild('input') _nativeInput!: ElementRef<HTMLElement>;
 
@@ -348,11 +352,21 @@ export class NxSelectableCardComponent
   /** Whether the selectable card uses the elevated style with a drop shadow instead of a border. */
   readonly elevated = input(false, { transform: booleanAttribute });
 
+  /** Sets the aria-label attribute on the native input element. Use it when the card has no visible label text. */
+  readonly ariaLabel = input<string | null>(null);
+  /** Sets the aria-labelledby attribute on the native input element. */
+  readonly ariaLabelledBy = input<string | null>(null);
+  /** Sets the aria-describedby attribute on the native input element, merged with any projected error id. */
+  readonly ariaDescribedBy = input<string | null>(null);
+
+  protected readonly _describedBy = computed(() => {
+    const ids = [this.ariaDescribedBy(), this._errorListIds()].filter(Boolean).join(' ');
+    return ids || null;
+  });
+
   @HostBinding('class.is-expert') get _isExpert() {
     return this.appearance === 'expert';
   }
-
-  private readonly _destroyed = new Subject<void>();
 
   constructor(
     private readonly _cdr: ChangeDetectorRef,
@@ -378,21 +392,12 @@ export class NxSelectableCardComponent
   }
 
   ngAfterContentInit(): void {
-    this._errorList.changes.pipe(takeUntil(this._destroyed)).subscribe(() => {
-      this._errorListIds = this._getErrorListIds();
-      this._cdr.markForCheck();
-    });
-
-    this._errorListIds = this._getErrorListIds();
-
     if (this.cardGroup) {
       this.inputType = 'radio';
     }
   }
 
   ngOnDestroy(): void {
-    this._destroyed.next();
-    this._destroyed.complete();
     this._focusMonitor.stopMonitoring(this._nativeInput);
   }
 
@@ -476,9 +481,5 @@ export class NxSelectableCardComponent
     this.selectionChange.emit(event);
     this.checkedChange.emit(this.checked);
     this.cardGroup?.change(this.value);
-  }
-
-  private _getErrorListIds(): string {
-    return this._errorList.map((errorItem: NxErrorComponent) => errorItem.id).join(' ');
   }
 }
