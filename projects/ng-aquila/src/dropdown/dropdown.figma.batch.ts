@@ -1,10 +1,12 @@
-// url=<A1_FILE>?node-id=5-4098
 // source=projects/ng-aquila/src/dropdown/dropdown.ts
 // component=NxDropdownComponent
 /// <reference types="@figma/code-connect/figma-types-no-require" />
 import type { InstanceHandle } from 'figma';
 import figma from 'figma';
 
+// One entry per Figma component in dropdown.figma.batch.json. Dropdown Inline has no Label, Hint or
+// Message, and draws a Signal Button instead of the message, because `inline` hides messages visually.
+const { id, inline } = figma.batch as { id: string; inline?: boolean };
 const instance = figma.selectedInstance;
 
 // `findInstance` misses parts inside container frames (Hint, Plain Message), `findLayers` does not.
@@ -50,17 +52,19 @@ const state = instance.getEnum('State', {
   Disabled: 'disabled',
   'Read-Only': 'readonly',
 });
+const opened = instance.getEnum('State', { Opened: true, 'Opened Signal': true }) ?? false;
 // Size M is the default.
 const size = instance.getEnum('Size', { S: 's', M: undefined });
 
 // `nx-formfield` has its own label inputs, so the Label instance is read here instead of
 // rendering its `nx-label` template.
-const showLabel = instance.getBoolean('Label');
-const showHint = instance.getBoolean('Hint');
-const showMessage = state === 'signal' && instance.getBoolean('Message');
+const showLabel = !inline && instance.getBoolean('Label');
+const showHint = !inline && instance.getBoolean('Hint');
+const showMessage = !inline && state === 'signal' && instance.getBoolean('Message');
 const labelPart = showLabel ? findPart(instance, 'Label') : undefined;
 const hintPart = showHint ? findPart(instance, 'Hint') : undefined;
 const messagePart = showMessage ? findPart(instance, 'Plain Message') : undefined;
+const signalButton = inline && state === 'signal' ? findPart(instance, 'Signal Button') : undefined;
 
 const label = labelPart?.getString('Text').trim();
 const optional = labelPart?.getBoolean('Optional')
@@ -73,9 +77,11 @@ const hasInfo = labelPart?.getBoolean('Info Button') ?? false;
 const hint = hintPart?.getString('Text').trim();
 const messageText = messagePart?.findText('Message');
 const message = messageText?.type === 'TEXT' ? messageText.textContent.trim() : undefined;
-// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
-const signalIcon = messagePart
-  ? findPart(messagePart, 'Functional Signal Filled Icon Presets ⚛️', true)
+// Neither Plain Message nor Signal Button has a type of its own; their icon's Signal Type follows
+// the Signal Type variable mode.
+const signalIconHost = messagePart ?? signalButton;
+const signalIcon = signalIconHost
+  ? findPart(signalIconHost, 'Functional Signal Filled Icon Presets ⚛️', true)
   : undefined;
 const signal = signalIcon?.getEnum('Signal Type', {
   Critical: 'error',
@@ -108,7 +114,9 @@ const missingParts = [
   ['Hint', showHint, hintPart],
   ['Plain Message', showMessage, messagePart],
   ['the Signal Type of Plain Message', messagePart !== undefined, signal],
-  ['Dropdown Menu', menuPart !== undefined, menu],
+  ['Signal Button', inline && state === 'signal', signalButton],
+  ['the Signal Type of Signal Button', signalButton !== undefined, signal],
+  ['Dropdown Menu', opened || menuPart !== undefined, menu],
 ]
   .filter(([, shown, part]) => shown && !part)
   .map(([name]) => name);
@@ -117,14 +125,18 @@ const missingNote = `${
     ? `<!-- Could not find ${missingParts.join(', ')} in Figma. This snippet may be incomplete. -->\n`
     : ''
 }${
-  !showLabel && multiSelect
+  !inline && !showLabel && multiSelect
     ? '<!-- nx-multi-select takes its accessible name from the formfield label only -->\n'
     : ''
 }`;
 
-const formfieldAttributes = `${label !== undefined ? ` label="${escape(label)}"` : ''}${
-  optional ? ` optionalLabel="${escape(optional)}"` : ''
-}${size ? ` size="${size}"` : ''}${status ? ` status="${status}"` : ''}`;
+// Figma draws no label on the inline field, but `inline` only hides it visually and the control
+// still needs it as its accessible name.
+const formfieldAttributes = `${
+  inline ? ' label="…" inline' : label !== undefined ? ` label="${escape(label)}"` : ''
+}${optional ? ` optionalLabel="${escape(optional)}"` : ''}${size ? ` size="${size}"` : ''}${
+  status ? ` status="${status}"` : ''
+}`;
 const controlAttributes = `${!multiSelect && selectedText ? ` value="${escape(selectedText)}"` : ''}${
   placeholder ? ` placeholder="${escape(placeholder)}"` : ''
 }${menu?.attributes ?? ''}${
@@ -135,7 +147,7 @@ const controlAttributes = `${!multiSelect && selectedText ? ` value="${escape(se
     : state === 'readonly'
       ? ' readonly'
       : ''
-}${showLabel || multiSelect ? '' : ' ariaLabelledBy="…"'}`;
+}${inline || showLabel || multiSelect ? '' : ' ariaLabelledBy="…"'}`;
 
 const optionsBinding = '\n    [options]="options"';
 const optionsNote = menu?.note
@@ -149,17 +161,29 @@ const info = hasInfo ? `\n  <nx-info-icon nxLabelInfo><!-- info text --></nx-inf
 const hintLine = showHint
   ? `\n  <span nxFormfieldHint>${hint ? escapeText(hint) : '…'}</span>`
   : '';
-const messageContent = message ? escapeText(message) : '…';
-const messageLine = !showMessage
+const signalButtonLine = signalButton
+  ? `\n  <nx-signal-button nxFormfieldSuffix${signal ? ` context="${signal === 'error' ? 'critical' : signal}"` : ''}${
+      size ? ` size="${size}"` : ''
+    } aria-label="…">\n    <!-- Popover content -->\n  </nx-signal-button>`
+  : '';
+const showSignalMessage = showMessage || signalButton !== undefined;
+const hiddenMessage = (when: string) =>
+  `\n    <!-- Message text. inline hides it visually, but the control still references it with aria-describedby${when} -->\n  `;
+const messageContent = (when: string) =>
+  inline ? hiddenMessage(when) : message ? escapeText(message) : '…';
+const messageLine = !showSignalMessage
   ? ''
-  : status
-    ? `\n  <span nxFormfieldStatusMessage>${messageContent}</span>`
-    : `\n  <nx-error nxFormfieldError>${messageContent}</nx-error>`;
-const showError = showMessage && !status;
+  : inline && !signal
+    ? `\n  <!-- Set context="positive | critical | warning | info" on the signal button. critical: <nx-error nxFormfieldError>…</nx-error>, otherwise status on nx-formfield and <span nxFormfieldStatusMessage>…</span> -->`
+    : status
+      ? `\n  <span nxFormfieldStatusMessage>${messageContent('')}</span>`
+      : `\n  <nx-error nxFormfieldError>${messageContent(' while it is invalid')}</nx-error>`;
+const showError = showSignalMessage && !status && !(inline && !signal);
 
 const formfieldImports = [
   'NxFormfieldComponent',
   ...(hintLine ? ['NxFormfieldHintDirective'] : []),
+  ...(signalButtonLine ? ['NxFormfieldSuffixDirective'] : []),
   ...(showError ? ['NxFormfieldErrorDirective'] : []),
 ];
 const baseImports = [
@@ -169,7 +193,7 @@ const baseImports = [
 
 export default {
   example: figma.html`${missingNote}${optionsNote}${menu?.note ?? ''}<nx-formfield${formfieldAttributes}>
-  ${control}${info}${hintLine}${messageLine}
+  ${control}${info}${hintLine}${signalButtonLine}${messageLine}
 </nx-formfield>`,
   imports: [
     `import { ${formfieldImports.join(', ')} } from '@allianz/ng-aquila/formfield';`,
@@ -181,7 +205,10 @@ export default {
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(hasInfo ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(signalButtonLine
+      ? ["import { NxSignalButtonComponent } from '@allianz/ng-aquila/signal-button';"]
+      : []),
   ],
-  id: 'nx-dropdown',
+  id,
   metadata: { nestable: true },
 };

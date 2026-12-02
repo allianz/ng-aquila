@@ -1,0 +1,14 @@
+{
+  "templateFile": "./dropdown.figma.batch.ts",
+  "components": [
+    {
+      "url": "<A1_FILE>?node-id=5-4098",
+      "id": "nx-dropdown"
+    },
+    {
+      "url": "<A1_FILE>?node-id=70824-30567",
+      "id": "nx-dropdown-inline",
+      "inline": true
+    }
+  ]
+}
