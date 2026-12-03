@@ -6,6 +6,7 @@ import {
   NxFormfieldErrorDirective,
   NxFormfieldModule,
 } from '@allianz/ng-aquila/formfield';
+import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { NX_SURFACE, NxSurface } from '@allianz/ng-aquila/surface';
 import { NxTooltipDirective } from '@allianz/ng-aquila/tooltip';
 import {
@@ -294,6 +295,48 @@ describe('NxMultiSelectComponent', () => {
       fixture.detectChanges();
       expect(multiSelectElement.getAttribute('tabindex')).toBe('-1');
     }));
+
+    describe('setReadonly via NxAbstractControl', () => {
+      let control: NxAbstractControl;
+
+      beforeEach(() => {
+        control = fixture.debugElement
+          .query(By.directive(NxMultiSelectComponent))
+          .injector.get(NxAbstractControl);
+      });
+
+      it('is provided by the multi select', () => {
+        expect(control).toBe(multiSelectInstance);
+      });
+
+      it('toggles the readonly state', () => {
+        const host: HTMLElement = fixture.nativeElement.querySelector('nx-multi-select');
+        const trigger: HTMLElement = fixture.nativeElement.querySelector('.value');
+
+        control.setReadonly(true);
+        fixture.detectChanges();
+        expect(multiSelectInstance.readonly).toBe(true);
+        expect(host).toHaveClass('is-readonly');
+        expect(host.getAttribute('readonly')).toBe('true');
+        expect(trigger.getAttribute('aria-disabled')).toBe('true');
+
+        control.setReadonly(false);
+        fixture.detectChanges();
+        expect(multiSelectInstance.readonly).toBe(false);
+        expect(host).not.toHaveClass('is-readonly');
+        expect(host.getAttribute('readonly')).toBeNull();
+        expect(trigger.getAttribute('aria-disabled')).toBe('false');
+      });
+
+      it('does not open the panel while readonly', async () => {
+        control.setReadonly(true);
+        fixture.detectChanges();
+
+        await multiSelectHarness.click();
+
+        expect(await multiSelectHarness.isOpen()).toBe(false);
+      });
+    });
 
     describe('when clicking the multi select', () => {
       beforeEach(async () => {

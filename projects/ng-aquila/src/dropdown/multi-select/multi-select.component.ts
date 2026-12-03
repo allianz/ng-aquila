@@ -8,6 +8,7 @@ import {
 } from '@allianz/ng-aquila/formfield';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxInputModule } from '@allianz/ng-aquila/input';
+import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { NX_SURFACE } from '@allianz/ng-aquila/surface';
 import { NxTooltipModule } from '@allianz/ng-aquila/tooltip';
 import { ErrorStateMatcher, IdGenerationService, parseCssTimeToMs } from '@allianz/ng-aquila/utils';
@@ -124,6 +125,7 @@ type NxMultiSelectVirtualRow<S> =
   styleUrls: ['./multi-select.component.scss'],
   providers: [
     { provide: NxFormfieldControl, useExisting: NxMultiSelectComponent },
+    { provide: NxAbstractControl, useExisting: NxMultiSelectComponent },
     { provide: NX_SURFACE, useValue: undefined },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -149,7 +151,13 @@ type NxMultiSelectVirtualRow<S> =
   ],
 })
 export class NxMultiSelectComponent<S, T>
-  implements ControlValueAccessor, NxFormfieldControl<T[]>, DoCheck, OnDestroy, AfterViewInit
+  implements
+    ControlValueAccessor,
+    NxFormfieldControl<T[]>,
+    NxAbstractControl,
+    DoCheck,
+    OnDestroy,
+    AfterViewInit
 {
   get value(): T[] {
     return this._flatOptions()
@@ -209,6 +217,12 @@ export class NxMultiSelectComponent<S, T>
     return this._readonly;
   }
   private _readonly = false;
+
+  /** Sets the readonly state programmatically. */
+  setReadonly(value: boolean): void {
+    this.readonly = value;
+    this._cdr.markForCheck();
+  }
 
   /** The placeholder shown in the multi select field. */
   @Input() set placeholder(value: string) {
