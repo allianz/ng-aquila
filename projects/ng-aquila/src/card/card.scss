@@ -22,12 +22,17 @@
   }
 
   &.is-elevated {
+    background: v(card-elevated-background-color);
     border-color: v(card-elevated-border-color);
     box-shadow: v(card-elevated-box-shadow);
 
     &.is-clickable:not(.is-disabled) {
-      &:hover,
+      &:hover {
+        background-color: v(card-elevated-hover-background-color);
+        border-color: v(card-elevated-border-color);
+      }
       &:active {
+        background-color: v(card-elevated-active-background-color);
         border-color: v(card-elevated-border-color);
       }
     }
@@ -61,8 +66,14 @@
   }
 
   &.is-disabled {
+    background-color: v(card-disabled-background-color);
     border-color: v(clickable-card-disabled-border-color);
     pointer-events: none;
+
+    &.is-elevated {
+      background-color: v(card-elevated-disabled-background-color);
+      border-color: v(card-elevated-disabled-border-color);
+    }
   }
 
   ::ng-deep {

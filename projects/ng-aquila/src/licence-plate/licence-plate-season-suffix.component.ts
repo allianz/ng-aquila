@@ -8,6 +8,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, input } from '@angular
   selector: 'nx-licence-plate-season-suffix',
   template: `
     <span>{{ _format(startMonth()) }}</span>
+    <div class="nx-licence-plate-season-suffix__divider"></div>
     <span>{{ _format(endMonth()) }}</span>
   `,
   styleUrls: ['licence-plate-season-suffix.component.scss'],

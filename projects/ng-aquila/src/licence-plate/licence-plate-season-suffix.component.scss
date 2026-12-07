@@ -4,13 +4,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: v(licence-plate-season-gap);
 
   @include type-style(licence-plate-season);
   color: v(text-01);
 }
 
-span:first-child {
-  border-bottom: v(licence-plate-season-divider-size) solid;
+.nx-licence-plate-season-suffix__divider {
+  height: v(licence-plate-season-divider-size);
+  background-color: currentColor;
 }
 
 :host(.has-outline) {
@@ -20,7 +22,7 @@ span:first-child {
 :host(.is-disabled) {
   color: v(formfield-disabled-text-color);
 
-  span {
-    border-color: v(formfield-disabled-border-color);
+  .nx-licence-plate-season-suffix__divider {
+    background-color: v(formfield-disabled-border-color);
   }
 }
