@@ -20,6 +20,7 @@ import {
   input,
   OnDestroy,
   Optional,
+  output,
   QueryList,
   Self,
   Signal,
@@ -83,6 +84,9 @@ export class NxRadioToggleComponent
   readonly inverse = input(false, { transform: booleanAttribute });
 
   protected readonly _sizeClass = computed(() => (this.size() === 's' ? MAPPING.small : ''));
+
+  /** An event is dispatched on each group value change. */
+  readonly groupValueChange = output<NxRadioToggleButtonChange>();
 
   private _selection: any;
 

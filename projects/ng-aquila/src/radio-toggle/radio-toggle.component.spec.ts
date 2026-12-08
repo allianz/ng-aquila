@@ -35,7 +35,10 @@ import {
   RESET_VALUES,
 } from './radio-toggle.component';
 import { NxRadioToggleModule } from './radio-toggle.module';
-import { NxRadioToggleButtonComponent } from './radio-toggle-button.component';
+import {
+  NxRadioToggleButtonChange,
+  NxRadioToggleButtonComponent,
+} from './radio-toggle-button.component';
 
 describe('NxRadioToggleComponent', () => {
   let fixture: ComponentFixture<RadioToggleTest>;
@@ -72,6 +75,7 @@ describe('NxRadioToggleComponent', () => {
         FocusRadioToggle,
         RadioToggleGroupErrorTest,
         SizeRadioToggle,
+        EventRadioToggle,
       ],
     }).compileComponents();
   }));
@@ -485,6 +489,62 @@ describe('NxRadioToggleComponent', () => {
     }));
   });
 
+  describe('groupValueChange', () => {
+    it('should emit the value and the source button when the user selects a button', () => {
+      createTestComponent(EventRadioToggle);
+
+      click(1);
+
+      const [change] = fixture.componentInstance.changes;
+      expect(fixture.componentInstance.changes).toHaveLength(1);
+      expect(change.value).toBe('B');
+      expect(change.source.value()).toBe('B');
+    });
+
+    it('should not emit when the value is written from code', () => {
+      createTestComponent(EventRadioToggle);
+
+      toggleComponent.writeValue('C');
+      fixture.detectChanges();
+
+      checkSelection(false, false, true);
+      expect(fixture.componentInstance.changes).toHaveLength(0);
+    });
+
+    it('should not emit when a button is selected through its selected input', () => {
+      createTestComponent(EventRadioToggle);
+
+      fixture.componentInstance.preselected = 'B';
+      fixture.detectChanges();
+
+      checkSelection(false, true, false);
+      expect(fixture.componentInstance.changes).toHaveLength(0);
+      expect(fixture.componentInstance.buttonChanges).toHaveLength(0);
+    });
+
+    it('should not emit when the selected button is clicked again', () => {
+      createTestComponent(EventRadioToggle);
+
+      click(0);
+      click(0);
+
+      expect(fixture.componentInstance.changes).toHaveLength(1);
+    });
+  });
+
+  describe('valueChange', () => {
+    it('should emit on the clicked button only', () => {
+      createTestComponent(EventRadioToggle);
+
+      click(0);
+      click(2);
+
+      const [change] = fixture.componentInstance.buttonChanges;
+      expect(fixture.componentInstance.buttonChanges).toHaveLength(1);
+      expect(change.value).toBe('C');
+    });
+  });
+
   describe('programmatic change', () => {
     it('should update aria-label on name change', () => {
       createTestComponent(NoSelectionRadioToggle);
@@ -730,6 +790,9 @@ describe('NxRadioToggleComponent', () => {
 @Directive({ standalone: true })
 abstract class RadioToggleTest {
   value: any;
+  changes: NxRadioToggleButtonChange[] = [];
+  buttonChanges: NxRadioToggleButtonChange[] = [];
+  preselected: string | null = null;
 
   @ViewChildren(NxRadioToggleComponent)
   radioToggles!: QueryList<NxRadioToggleComponent>;
@@ -746,6 +809,20 @@ abstract class RadioToggleTest {
   imports: [NxRadioToggleModule, FormsModule, ReactiveFormsModule],
 })
 class NoSelectionRadioToggle extends RadioToggleTest {}
+
+@Component({
+  selector: 'test-event-radio-toggle',
+  template: `<nx-radio-toggle (groupValueChange)="changes.push($event)">
+    <nx-radio-toggle-button value="A">A</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="B" [selected]="preselected === 'B'">B</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="C" (valueChange)="buttonChanges.push($event)">
+      C
+    </nx-radio-toggle-button>
+  </nx-radio-toggle>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxRadioToggleModule],
+})
+class EventRadioToggle extends RadioToggleTest {}
 
 @Component({
   selector: 'test-selection-radio-toggle',

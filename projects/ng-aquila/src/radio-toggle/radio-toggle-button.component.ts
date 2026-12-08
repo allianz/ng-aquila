@@ -16,6 +16,7 @@ import {
   Input,
   input,
   OnDestroy,
+  output,
   Renderer2,
 } from '@angular/core';
 import { Subject } from 'rxjs';
@@ -24,8 +25,9 @@ import { takeUntil } from 'rxjs/operators';
 import { NxRadioToggleComponent } from './radio-toggle.component';
 import { NxRadioToggleButtonBaseComponent } from './radio-toggle-button-base.component';
 
-/** @docs-private */
+/** The change event object emitted by the radio toggle and radio toggle button. */
 export class NxRadioToggleButtonChange {
+  /** The NxRadioToggleButtonComponent that emits the change event. NxRadioToggleButtonChange object can be instantiated with source radio toggle button component and a value. */
   constructor(
     readonly source: NxRadioToggleButtonComponent,
     readonly value: any,
@@ -62,6 +64,9 @@ export class NxRadioToggleButtonComponent
   /** @docs-private */
   // emits when the button is checked to notify the group
   readonly onChecked = new Subject<NxRadioToggleButtonChange>();
+
+  /** An event is dispatched when the user selects the button. */
+  readonly valueChange = output<NxRadioToggleButtonChange>();
 
   readonly disableMobile = input(false, { transform: booleanAttribute });
 
@@ -217,6 +222,14 @@ export class NxRadioToggleButtonComponent
       event.preventDefault();
       return;
     }
+
+    if (this.selected) {
+      return;
+    }
+
     this.selected = true;
+    const change = new NxRadioToggleButtonChange(this, this.value());
+    this.valueChange.emit(change);
+    this.radioToggle.groupValueChange.emit(change);
   }
 }
