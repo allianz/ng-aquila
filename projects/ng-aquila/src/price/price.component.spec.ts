@@ -380,7 +380,8 @@ describe('NxPriceComponent', () => {
 
       expect(iconParent()).toHaveClass('nx-price__info-icon');
       expect(iconParent()?.parentElement).toHaveClass('nx-price__value');
-      expect(getComputedStyle(iconParent()!).alignSelf).toBe('flex-start');
+      // Chrome 159+ serializes the flex-start alias as flow-start (CSS Box Alignment 3).
+      expect(['flex-start', 'flow-start']).toContain(getComputedStyle(iconParent()!).alignSelf);
     });
 
     it('should not render the icon wrapper when nothing is projected', () => {

@@ -15,7 +15,7 @@ The data display component resembles a HTML description list element. It consist
 <div class="docs-a1">
 
 ### Size variations
-The default size is `m`, configured through `DATA_DISPLAY_DEFAULT_OPTIONS`.
+The default size is `m`. It can be changed for the whole app with `DATA_DISPLAY_DEFAULT_OPTIONS`.
 
 For a more compact layout, set `size="s"`.
 

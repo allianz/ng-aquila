@@ -1,6 +1,8 @@
 export * from './col.component';
 export * from './grid.module';
-export * from './grid-styles-loader.component';
 export * from './layout.component';
-export * from './layout-appearance.model';
 export * from './row.component';
+/** @deprecated Import from `@allianz/ng-aquila/grid-type` instead. */
+export { GridStylesLoaderComponent } from '@allianz/ng-aquila/grid-type';
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+export { LAYOUT_DEFAULT_OPTIONS, type LayoutDefaultOptions } from '@allianz/ng-aquila/grid-type';

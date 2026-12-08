@@ -225,8 +225,11 @@ export class NxTimefieldComponent
   private readonly _textMeasurementService = inject(TextMeasurementService);
   ngControl: NgControl | null = null;
 
-  /* The appearance of the formfield. Should be mostly handled via dependency injection and not over this input. */
+  /* The appearance of the formfield. Should be mostly handled via dependency injection and not over this input. A1 enforces outline appearance. */
   readonly appearance = input<AppearanceType>(this._formfieldDefaultOptions?.appearance ?? 'auto');
+  protected readonly _appearance = computed<AppearanceType>(() =>
+    this.a1Options?.enabled?.() ? 'outline' : this.appearance(),
+  );
   /* The size of the formfield. Only supported under A1. */
   readonly size = input<NxFormfieldSize>('m');
   /* The hint to be shown below the field. */
@@ -837,7 +840,7 @@ export class NxTimefieldComponent
       return;
     }
     const text = event.clipboardData?.getData('text') ?? '';
-    const separated = /^\s*(\d{1,2})\s*[:.]\s*(\d{1,2})\s*$/.exec(text);
+    const separated = /^\s*(\d{1,2})\s*[.:]\s*(\d{1,2})\s*$/.exec(text);
     const digits = text.replace(/\D/g, '');
     const startsAtMinutes = event.target === this._inputMinutes()?.nativeElement;
 

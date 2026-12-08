@@ -1375,6 +1375,36 @@ describe('NxTimefieldComponent projected content under Allianz One', () => {
   });
 });
 
+describe('NxTimefieldComponent appearance under Allianz One', () => {
+  let fixture: ComponentFixture<ConfigurableTimefield>;
+  let overlayContainer: OverlayContainer;
+
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [NxTimefieldModule, ConfigurableTimefield],
+      providers: [{ provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } }],
+    }).compileComponents();
+    overlayContainer = TestBed.inject(OverlayContainer);
+  }));
+
+  it('applies the outline appearance without formfield default options', () => {
+    fixture = TestBed.createComponent(ConfigurableTimefield);
+    fixture.componentInstance.withTimepicker = true;
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.nx-timefield__wrapper')?.classList).toContain('has-outline');
+    expect(element.querySelector('nx-formfield')?.classList).toContain('has-outline');
+
+    (element.querySelector('.nx-timepicker-toggle-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(
+      overlayContainer.getContainerElement().querySelector('section[role="dialog"]')?.classList,
+    ).toContain('has-outline');
+  });
+});
+
 @Component({
   selector: 'test-simple-timefield',
   template: `<nx-timefield label="Time"></nx-timefield>`,

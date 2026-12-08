@@ -1,8 +1,8 @@
-<div class="nx-timefield__wrapper" [ngClass]="{ 'has-outline': appearance() === 'outline' }">
+<div class="nx-timefield__wrapper" [ngClass]="{ 'has-outline': _appearance() === 'outline' }">
   <nx-formfield
     [label]="label"
     [optionalLabel]="optionalLabel()"
-    [appearance]="appearance()"
+    [appearance]="_appearance()"
     [size]="size()"
     floatLabel="always"
     [negative]="negative ? 'negative' : ''"
@@ -165,7 +165,7 @@
     role="dialog"
     aria-modal="true"
     [ngClass]="{
-      'has-outline': appearance() === 'outline',
+      'has-outline': _appearance() === 'outline',
       'twelve-hour-format': twelveHourFormat,
     }"
   >

@@ -8,7 +8,6 @@ import {
   effect,
   EventEmitter,
   inject,
-  InputSignal,
   Output,
   Signal,
   signal,
@@ -59,7 +58,7 @@ export abstract class NxComparisonTableBase {
 
   protected readonly _viewportViewType: Signal<NxComparisonTableViewType>;
   protected abstract readonly _containerViewType: Signal<NxComparisonTableViewType>;
-  protected abstract readonly responsiveMode: InputSignal<'viewport' | 'container' | undefined>;
+  protected abstract readonly responsiveMode: Signal<'viewport' | 'container'>;
 
   private _previousViewType: NxComparisonTableViewType | undefined;
 

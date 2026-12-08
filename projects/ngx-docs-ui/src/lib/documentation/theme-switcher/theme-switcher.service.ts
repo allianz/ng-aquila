@@ -1,4 +1,3 @@
-import { LAYOUT_DEFAULT_OPTIONS, LayoutDefaultOptions } from '@allianz/ng-aquila/grid';
 import { inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -32,10 +31,6 @@ export class ThemeSwitcherService {
   readonly isThemeLoading = signal<boolean>(false);
   private readonly _hiddenThemesUnlocked = signal(false);
 
-  private readonly layoutOptions = inject<LayoutDefaultOptions>(LAYOUT_DEFAULT_OPTIONS, {
-    optional: true,
-  });
-
   initializeTheme(
     themeFromQuery: Theme | undefined,
     gridTypeFromQuery: GridType | undefined,
@@ -61,12 +56,10 @@ export class ThemeSwitcherService {
     if (gridTypeFromQuery) {
       this.selectedGridType.set(gridTypeFromQuery);
       this._saveGridTypeToStorage(gridTypeFromQuery);
-      this._setGridAppearance(gridTypeFromQuery);
     } else {
       const storedGridType = this._loadGridTypeFromStorage();
       if (storedGridType) {
         this.selectedGridType.set(storedGridType);
-        this._setGridAppearance(storedGridType);
       }
     }
 
@@ -85,13 +78,6 @@ export class ThemeSwitcherService {
     this.selectedGridType.set(newGridType);
     this._saveGridTypeToStorage(newGridType);
     this._updateUrlQueryParams(this.selectedTheme(), newGridType);
-    this._setGridAppearance(newGridType);
-  }
-
-  private _setGridAppearance(gridType: GridType) {
-    if (this.layoutOptions) {
-      this.layoutOptions.appearance.set(gridType === 'functional' ? 'functional' : 'default');
-    }
   }
 
   private _loadThemeCSS(newTheme: Theme, previousTheme?: Theme) {

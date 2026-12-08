@@ -1,5 +1,14 @@
+import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
 import { coerceNumberProperty, NumberInput } from '@angular/cdk/coercion';
-import { ChangeDetectionStrategy, Component, Inject, Input, input, Optional } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Inject,
+  inject,
+  Input,
+  input,
+  Optional,
+} from '@angular/core';
 
 import {
   DATA_DISPLAY_DEFAULT_OPTIONS,
@@ -60,9 +69,12 @@ export class NxDataDisplayComponent {
     this.#size = value;
   }
   get size(): NxDataDisplaySize {
-    return this.#size || this._defaultOptions?.size || 'large';
+    return (
+      this.#size || this._defaultOptions?.size || (this._allianzOne?.enabled?.() ? 'm' : 'large')
+    );
   }
   #size?: NxDataDisplaySize | null;
+  private readonly _allianzOne = inject<AllianzOneOptions | null>(ALLIANZ_ONE, { optional: true });
 
   /**
    * Layout orientation of the label and value.

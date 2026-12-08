@@ -1,3 +1,5 @@
+import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NX_GRID_TYPE } from '@allianz/ng-aquila/grid-type';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   booleanAttribute,
@@ -6,10 +8,12 @@ import {
   computed,
   HostBinding,
   Inject,
+  inject,
   InjectionToken,
   Input,
   input,
   Optional,
+  signal,
 } from '@angular/core';
 
 /**
@@ -47,32 +51,39 @@ export const SMALL_STAGE_DEFAULT_OPTIONS = new InjectionToken<SmallStageDefaultO
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   host: {
-    '[class.is-expert]': 'expertActive()',
+    '[class.is-expert]': '_expertActive()',
     '[class.max-width]': 'maxWidth()',
     '[class.is-emphasis]': 'colorScheme() === "emphasis"',
   },
 })
 export class NxSmallStageComponent {
+  private readonly _allianzOne = inject<AllianzOneOptions | null>(ALLIANZ_ONE, { optional: true });
+  private readonly _gridType = inject(NX_GRID_TYPE);
+
   /**
    * **Expert option**
    *
    * Sets the appearance of the small stage.
    *
-   * Default: `'default'`.
+   * Default: `'expert'` for A1, `'default'` for NDBX.
    */
   @Input() set appearance(value: NxSmallStageAppearance) {
-    if (this._appearance !== value) {
-      this._appearance = value;
-    }
+    this._appearance.set(value);
   }
   get appearance(): NxSmallStageAppearance {
-    return this._appearance || this._defaultOptions?.appearance || 'default';
+    return (
+      this._appearance() ||
+      this._defaultOptions?.appearance ||
+      (this._allianzOne?.enabled?.() ? 'expert' : 'default')
+    );
   }
-  private _appearance?: NxSmallStageAppearance;
-  protected readonly expertActive = computed(() => this.appearance === 'expert');
+  private readonly _appearance = signal<NxSmallStageAppearance | undefined>(undefined);
+  protected readonly _expertActive = computed(() => this.appearance === 'expert');
 
   /**
-   * Limits the width of the small stage content  on large screens. defaults to `true`.
+   * Limits the width of the small stage content on large screens.
+   *
+   * Default: `false` for the functional grid, otherwise `true`.
    */
   readonly maxWidthContentInput = input<boolean | null, boolean | string | null>(null, {
     transform: (v) => (v === null ? null : booleanAttribute(v)),
@@ -89,8 +100,7 @@ export class NxSmallStageComponent {
       return this._defaultOptions.maxWidthContent;
     }
 
-    // return true as default value
-    return true;
+    return this._gridType() !== 'functional';
   });
 
   readonly colorScheme = input<NxSmallStageColorScheme>('default');

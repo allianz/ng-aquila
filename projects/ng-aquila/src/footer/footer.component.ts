@@ -1,3 +1,5 @@
+import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NX_GRID_TYPE } from '@allianz/ng-aquila/grid-type';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
   AfterViewInit,
@@ -94,28 +96,34 @@ export class NxFooterLinkDirective implements OnDestroy, AfterViewInit {
 })
 export class NxFooterComponent {
   private readonly _defaultOptions = inject(FOOTER_DEFAULT_OPTIONS, { optional: true });
+  private readonly _allianzOne = inject<AllianzOneOptions | null>(ALLIANZ_ONE, { optional: true });
+  private readonly _gridType = inject(NX_GRID_TYPE);
+  private readonly _isAllianzOne = computed(() => this._allianzOne?.enabled?.() ?? false);
 
   readonly copyright = input<string | null>();
 
   /**
    * Shows a divider at the top of the footer.
-   * Defaults to `false`, or to the value set in `FOOTER_DEFAULT_OPTIONS` (`true` for A1).
+   * Defaults to the value set in `FOOTER_DEFAULT_OPTIONS`, otherwise `true` for A1 and `false` for NDBX.
    */
   readonly dividerInput = input(undefined, { transform: booleanAttribute, alias: 'divider' });
   protected readonly _divider = computed(
-    () => this.dividerInput() ?? this._defaultOptions?.divider ?? false,
+    () => this.dividerInput() ?? this._defaultOptions?.divider ?? this._isAllianzOne(),
   );
 
   /**
    * Limits the width of the footer content on large screens.
-   * Defaults to `false`, or to the value set in `FOOTER_DEFAULT_OPTIONS` (`true` for A1 with default grid).
+   * Defaults to the value set in `FOOTER_DEFAULT_OPTIONS`, otherwise `true` for A1 with the default grid and `false` for NDBX or the functional grid.
    */
   readonly maxWidthContentInput = input(undefined, {
     transform: booleanAttribute,
     alias: 'maxWidthContent',
   });
   protected readonly _maxWidthContent = computed(
-    () => this.maxWidthContentInput() ?? this._defaultOptions?.maxWidthContent ?? false,
+    () =>
+      this.maxWidthContentInput() ??
+      this._defaultOptions?.maxWidthContent ??
+      (this._isAllianzOne() && this._gridType() !== 'functional'),
   );
 
   readonly currentYear = new Date().getFullYear();

@@ -1,9 +1,21 @@
+import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
 import { ComponentHarness } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ChangeDetectionStrategy, Component, Directive, Type, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  signal,
+  Type,
+  ViewChild,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NxDataDisplayOrientation, NxDataDisplaySize } from '../data-display.models';
+import {
+  DATA_DISPLAY_DEFAULT_OPTIONS,
+  NxDataDisplayOrientation,
+  NxDataDisplaySize,
+} from '../data-display.models';
 import { NxDataDisplayModule } from '../data-display.module';
 import { NxDataDisplayComponent } from './data-display.component';
 
@@ -81,6 +93,41 @@ describe('DataDisplayComponent', () => {
 
     it('is large', async () => {
       expect(await dataDisplayHarness.hasSize('large')).toBe(true);
+    });
+  });
+
+  describe('with A1', () => {
+    it('is m by default', async () => {
+      TestBed.configureTestingModule({
+        providers: [{ provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } }],
+      });
+      await createComponent(BasicDataDisplayTestComponent);
+      expect(dataDisplay.size).toBe('m');
+      expect(await dataDisplayHarness.hasSize('medium')).toBe(true);
+    });
+
+    it('prefers the default options over the A1 default', async () => {
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } },
+          { provide: DATA_DISPLAY_DEFAULT_OPTIONS, useValue: { size: 'large' } },
+        ],
+      });
+      await createComponent(BasicDataDisplayTestComponent);
+      expect(await dataDisplayHarness.hasSize('large')).toBe(true);
+    });
+
+    it('follows A1 when it is toggled at runtime', async () => {
+      const enabled = signal(false);
+      TestBed.configureTestingModule({
+        providers: [{ provide: ALLIANZ_ONE, useValue: { enabled } }],
+      });
+      await createComponent(BasicDataDisplayTestComponent);
+      expect(await dataDisplayHarness.hasSize('large')).toBe(true);
+
+      enabled.set(true);
+      fixture.detectChanges();
+      expect(await dataDisplayHarness.hasSize('medium')).toBe(true);
     });
   });
 

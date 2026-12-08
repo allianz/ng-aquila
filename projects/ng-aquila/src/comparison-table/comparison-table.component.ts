@@ -153,9 +153,21 @@ export class NxComparisonTableComponent
   private readonly _injector = inject(Injector);
   private readonly _platform = inject(Platform);
 
-  /** Switches viewType detection between viewport-based and container-based. */
-  readonly responsiveMode = input<'viewport' | 'container' | undefined>(
-    this._defaultOptions?.responsiveMode ?? 'viewport',
+  /**
+   * Switches viewType detection between viewport-based and container-based.
+   *
+   * Default: `'container'` for A1, `'viewport'` for NDBX.
+   */
+  readonly responsiveModeInput = input<'viewport' | 'container' | undefined>(undefined, {
+    alias: 'responsiveMode',
+  });
+
+  /** The viewType detection mode in use. */
+  readonly responsiveMode = computed(
+    () =>
+      this.responsiveModeInput() ??
+      this._defaultOptions?.responsiveMode ??
+      (this._isA1() ? 'container' : 'viewport'),
   );
 
   /** Breakpoint configuration for container-based responsive behavior. */

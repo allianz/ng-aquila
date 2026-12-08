@@ -318,7 +318,8 @@ describe('NxComparisonTableCell', () => {
 
       const price = getComputedStyle(headerCell.querySelector('nx-comparison-table-header-price')!);
       expect(price.display).toBe('block');
-      expect(price.alignSelf).toBe('flex-end');
+      // Chrome 159+ serializes the flex-end alias as flow-end (CSS Box Alignment 3).
+      expect(['flex-end', 'flow-end']).toContain(price.alignSelf);
     });
 
     it('renders a select button in a footer cell', () => {

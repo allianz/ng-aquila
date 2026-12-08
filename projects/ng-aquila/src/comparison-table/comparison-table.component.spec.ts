@@ -78,6 +78,11 @@ function inlineStartClip(cell: Element): number {
 // injector — importing the module would hoist ALLIANZ_ONE into the shared TestBed and enable A1
 // for every other host, flipping their mobile views to tablet (the A1 mobile→tablet promotion).
 const A1_PROVIDERS = [{ provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } }];
+// A1 defaults to container-based detection; for fixtures that drive the view type via the viewport.
+const A1_VIEWPORT_PROVIDERS = [
+  ...A1_PROVIDERS,
+  { provide: COMPARISON_TABLE_DEFAULT_OPTIONS, useValue: { responsiveMode: 'viewport' } },
+];
 
 @Directive({ standalone: true })
 abstract class TableTest {
@@ -2566,7 +2571,7 @@ class ToggleSectionOverlayComponent extends TableTest {
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxComparisonTableModule],
-  providers: A1_PROVIDERS,
+  providers: A1_VIEWPORT_PROVIDERS,
 })
 class OverflowComponent extends TableTest {
   breakpoints: NxComparisonTableBreakpoint[] = [{ minWidth: 0, columns: 3 }];
@@ -2719,7 +2724,7 @@ class HeaderHeadlineComponent extends TableTest {
   template: BASIC_COMPARISON_TABLE_TEMPLATE,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxComparisonTableModule],
-  providers: A1_PROVIDERS,
+  providers: A1_VIEWPORT_PROVIDERS,
 })
 class AllianzOneComponent extends TableTest {
   data = [
@@ -2948,7 +2953,7 @@ class CardBordersComponent extends TableTest {
   template: CARD_BORDERS_TEMPLATE,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxComparisonTableModule],
-  providers: A1_PROVIDERS,
+  providers: A1_VIEWPORT_PROVIDERS,
 })
 class A1CardBordersComponent extends TableTest {
   isError = false;
@@ -3158,6 +3163,67 @@ describe('NxComparisonTable responsive breakpoints', () => {
       simulateResize(400);
       expect(tableInstance.viewType).toBe('mobile');
     });
+
+    it('should default to container mode with A1', fakeAsync(() => {
+      viewport.set('desktop');
+      window.dispatchEvent(new Event('resize'));
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [NxComparisonTableModule, ResponsiveDefaultComponent],
+        providers: A1_PROVIDERS,
+      });
+      TestBed.compileComponents();
+      fixture = TestBed.createComponent(ResponsiveDefaultComponent);
+      fixture.detectChanges();
+      tableInstance = fixture.componentInstance.tableInstance;
+      tick(THROTTLE_TIME);
+      // A narrow container on a desktop viewport: container mode resolves mobile (promoted to tablet in A1).
+      simulateResize(400);
+      expect(tableInstance.responsiveMode()).toBe('container');
+      expect(tableInstance.viewType).toBe('tablet');
+      flush();
+    }));
+
+    it('should prefer the bound responsiveMode over the A1 default', fakeAsync(() => {
+      viewport.set('desktop');
+      window.dispatchEvent(new Event('resize'));
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [NxComparisonTableModule, ResponsiveViewportA1Component],
+      });
+      TestBed.compileComponents();
+      fixture = TestBed.createComponent(ResponsiveViewportA1Component);
+      fixture.detectChanges();
+      tableInstance = fixture.componentInstance.tableInstance;
+      tick(THROTTLE_TIME);
+      simulateResize(400);
+      expect(tableInstance.responsiveMode()).toBe('viewport');
+      expect(tableInstance.viewType).toBe('desktop');
+      flush();
+    }));
+
+    it('should switch the default mode when A1 is toggled at runtime', fakeAsync(() => {
+      viewport.set('desktop');
+      window.dispatchEvent(new Event('resize'));
+      const allianzOneEnabled = signal(false);
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [NxComparisonTableModule, ResponsiveDefaultComponent],
+        providers: [{ provide: ALLIANZ_ONE, useValue: { enabled: allianzOneEnabled } }],
+      });
+      TestBed.compileComponents();
+      fixture = TestBed.createComponent(ResponsiveDefaultComponent);
+      fixture.detectChanges();
+      tableInstance = fixture.componentInstance.tableInstance;
+      tick(THROTTLE_TIME);
+      simulateResize(400);
+      expect(tableInstance.viewType).toBe('desktop');
+
+      allianzOneEnabled.set(true);
+      fixture.detectChanges();
+      expect(tableInstance.viewType).toBe('tablet');
+      flush();
+    }));
   });
 
   describe('hard overrides', () => {
@@ -3449,6 +3515,40 @@ class ResponsiveWithViewOverrideComponent extends ResponsiveTableTest {}
   providers: A1_PROVIDERS,
 })
 class ResponsiveA1Component extends ResponsiveTableTest {}
+
+@Component({
+  selector: 'test-responsive-viewport-a1-component',
+  template: `
+    <nx-comparison-table [responsiveMode]="'viewport'" style="width: 1000px;">
+      <ng-container nxComparisonTableRow type="header">
+        <nx-comparison-table-cell type="header">P1</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="header">P2</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="header">P3</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="header">P4</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="header">P5</nx-comparison-table-cell>
+      </ng-container>
+      <ng-container nxComparisonTableRow>
+        <nx-comparison-table-description-cell>Desc</nx-comparison-table-description-cell>
+        <nx-comparison-table-cell>A</nx-comparison-table-cell>
+        <nx-comparison-table-cell>B</nx-comparison-table-cell>
+        <nx-comparison-table-cell>C</nx-comparison-table-cell>
+        <nx-comparison-table-cell>D</nx-comparison-table-cell>
+        <nx-comparison-table-cell>E</nx-comparison-table-cell>
+      </ng-container>
+      <ng-container nxComparisonTableRow type="footer">
+        <nx-comparison-table-cell type="footer">F1</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="footer">F2</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="footer">F3</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="footer">F4</nx-comparison-table-cell>
+        <nx-comparison-table-cell type="footer">F5</nx-comparison-table-cell>
+      </ng-container>
+    </nx-comparison-table>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxComparisonTableModule],
+  providers: A1_PROVIDERS,
+})
+class ResponsiveViewportA1Component extends ResponsiveTableTest {}
 
 @Component({
   selector: 'test-column-state-component',

@@ -1,15 +1,22 @@
+import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NX_GRID_TYPE } from '@allianz/ng-aquila/grid-type';
 import {
   ChangeDetectionStrategy,
   Component,
   DebugElement,
   Directive,
+  signal,
   Type,
   ViewChild,
 } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { NxSmallStageComponent } from './small-stage.component';
+import {
+  NxSmallStageAppearance,
+  NxSmallStageComponent,
+  SMALL_STAGE_DEFAULT_OPTIONS,
+} from './small-stage.component';
 import { NxSmallStageModule } from './small-stage.module';
 
 @Directive({ standalone: true })
@@ -40,6 +47,7 @@ describe('NxSmallStageComponent', () => {
         SmallTextSmallStage,
         ExpertSmallStage,
         ColorSchemeSmallStage,
+        ConfigurableSmallStage,
       ],
     }).compileComponents();
   }));
@@ -91,6 +99,74 @@ describe('NxSmallStageComponent', () => {
       createTestComponent(ExpertSmallStage);
       expect(smallStageInstance.appearance).toBe('expert');
       expect(smallStageDebugElement.nativeElement).toHaveClass('is-expert');
+    });
+
+    it('has expert appearance by default with A1', () => {
+      TestBed.configureTestingModule({
+        providers: [{ provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } }],
+      });
+      createTestComponent(BasicSmallStage);
+      expect(smallStageInstance.appearance).toBe('expert');
+      expect(smallStageDebugElement.nativeElement).toHaveClass('is-expert');
+    });
+
+    it('prefers the default options over the A1 default', () => {
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } },
+          { provide: SMALL_STAGE_DEFAULT_OPTIONS, useValue: { appearance: 'default' } },
+        ],
+      });
+      createTestComponent(BasicSmallStage);
+      expect(smallStageDebugElement.nativeElement).not.toHaveClass('is-expert');
+    });
+
+    it('follows A1 when it is toggled at runtime', () => {
+      const enabled = signal(false);
+      TestBed.configureTestingModule({
+        providers: [{ provide: ALLIANZ_ONE, useValue: { enabled } }],
+      });
+      createTestComponent(BasicSmallStage);
+      expect(smallStageDebugElement.nativeElement).not.toHaveClass('is-expert');
+
+      enabled.set(true);
+      fixture.detectChanges();
+      expect(smallStageDebugElement.nativeElement).toHaveClass('is-expert');
+    });
+
+    it('follows the appearance input when it changes at runtime', () => {
+      createTestComponent(ConfigurableSmallStage);
+      expect(smallStageDebugElement.nativeElement).toHaveClass('is-expert');
+
+      (testInstance as ConfigurableSmallStage).appearance = 'default';
+      fixture.detectChanges();
+      expect(smallStageDebugElement.nativeElement).not.toHaveClass('is-expert');
+    });
+  });
+
+  describe('maxWidthContent', () => {
+    it('limits the width by default', () => {
+      createTestComponent(BasicSmallStage);
+      expect(smallStageDebugElement.nativeElement).toHaveClass('max-width');
+    });
+
+    it('does not limit the width with the functional grid', () => {
+      TestBed.configureTestingModule({
+        providers: [{ provide: NX_GRID_TYPE, useValue: signal('functional') }],
+      });
+      createTestComponent(BasicSmallStage);
+      expect(smallStageDebugElement.nativeElement).not.toHaveClass('max-width');
+    });
+
+    it('prefers the default options over the functional grid', () => {
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: NX_GRID_TYPE, useValue: signal('functional') },
+          { provide: SMALL_STAGE_DEFAULT_OPTIONS, useValue: { maxWidthContent: true } },
+        ],
+      });
+      createTestComponent(BasicSmallStage);
+      expect(smallStageDebugElement.nativeElement).toHaveClass('max-width');
     });
   });
 
@@ -180,3 +256,13 @@ class SmallTextSmallStage extends SmallStageTest {}
   imports: [NxSmallStageModule],
 })
 class ColorSchemeSmallStage extends SmallStageTest {}
+
+@Component({
+  selector: 'test-configurable-small-stage',
+  template: ` <nx-small-stage [appearance]="appearance"> text </nx-small-stage> `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxSmallStageModule],
+})
+class ConfigurableSmallStage extends SmallStageTest {
+  appearance: NxSmallStageAppearance = 'expert';
+}

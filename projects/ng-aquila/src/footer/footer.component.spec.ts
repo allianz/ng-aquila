@@ -1,3 +1,5 @@
+import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { LAYOUT_DEFAULT_OPTIONS, NX_GRID_TYPE, NxGridType } from '@allianz/ng-aquila/grid-type';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -125,6 +127,52 @@ describe(NxFooterComponent.name, () => {
       });
       createTestComponent(ConfigurableFooter);
       expect(footerNativeElement).not.toHaveClass('nx-footer--divider');
+      expect(footerNativeElement).not.toHaveClass('nx-footer--max-width-content');
+    });
+    describe('with A1', () => {
+      const gridType = signal<NxGridType>('default');
+
+      beforeEach(() => {
+        gridType.set('default');
+        TestBed.configureTestingModule({
+          providers: [
+            { provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } },
+            { provide: NX_GRID_TYPE, useValue: gridType },
+          ],
+        });
+      });
+
+      it('should apply the divider and the max width by default', () => {
+        createTestComponent(BasicFooter);
+        expect(footerNativeElement).toHaveClass('nx-footer--divider');
+        expect(footerNativeElement).toHaveClass('nx-footer--max-width-content');
+      });
+
+      it('should not limit the width with the functional grid', () => {
+        createTestComponent(BasicFooter);
+        gridType.set('functional');
+        fixture.detectChanges();
+        expect(footerNativeElement).toHaveClass('nx-footer--divider');
+        expect(footerNativeElement).not.toHaveClass('nx-footer--max-width-content');
+      });
+
+      it('should prefer each set default option over the A1 default', () => {
+        TestBed.overrideProvider(FOOTER_DEFAULT_OPTIONS, { useValue: { divider: false } });
+        createTestComponent(BasicFooter);
+        expect(footerNativeElement).not.toHaveClass('nx-footer--divider');
+        expect(footerNativeElement).toHaveClass('nx-footer--max-width-content');
+      });
+    });
+
+    it('should not limit the width with A1 and the functional grid from LAYOUT_DEFAULT_OPTIONS', () => {
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: ALLIANZ_ONE, useValue: { enabled: signal(true) } },
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
+          { provide: LAYOUT_DEFAULT_OPTIONS, useValue: { appearance: signal('functional') } },
+        ],
+      });
+      createTestComponent(BasicFooter);
       expect(footerNativeElement).not.toHaveClass('nx-footer--max-width-content');
     });
   });
