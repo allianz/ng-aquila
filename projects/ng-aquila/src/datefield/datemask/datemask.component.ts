@@ -684,7 +684,7 @@ export class NxDatemaskComponent<D>
       // as the event bubbles up from the inputs, we only want to handle it once
       return;
     }
-    if (this.readonly) {
+    if (this.readonly || this.disabled) {
       return;
     }
 

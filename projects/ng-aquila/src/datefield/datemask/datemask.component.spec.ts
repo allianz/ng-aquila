@@ -819,6 +819,24 @@ describe('DatemaskComponent', () => {
       expect(separatorColor()).toBe(getComputedStyle(formfield).color);
       expect(separatorColor()).not.toBe(placeholderColor);
     });
+
+    it('should not be focusable or accept typed digits when disabled', async () => {
+      (component as DatemaskDisabledTest).disabled = true;
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const container: HTMLElement = fixture.nativeElement.querySelector('.datemask-container');
+      expect(container.hasAttribute('tabindex')).toBe(false);
+
+      container.dispatchEvent(new KeyboardEvent('keydown', { key: '5', bubbles: true }));
+      fixture.detectChanges();
+
+      const inputs: HTMLInputElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('input'),
+      );
+      expect(inputs.map((input) => input.value)).toEqual(['', '', '']);
+      expect((component as DatemaskDisabledTest).datemaskModel).toBeNull();
+    });
   });
 });
 

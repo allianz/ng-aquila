@@ -5,7 +5,7 @@
   [attr.aria-labelledby]="datemaskGroupAriaLabelledBy()"
   [attr.aria-label]="ariaLabel()"
   (keydown)="containerKeydown($event)"
-  tabindex="-1"
+  [attr.tabindex]="disabled ? null : -1"
 >
   @for (i of _inputOrder(); track i; let lastInput = $last, index = $index) {
     @switch (i) {
