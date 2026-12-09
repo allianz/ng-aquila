@@ -34,6 +34,7 @@ const hasInfo = label?.getBoolean('Info Button') ?? false;
 const hint = hintPart?.getString('Text').trim();
 const message = messagePart?.getString('Text');
 // Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error.
 const [signalIcon] =
   messagePart?.findLayers(
     (node) => node.type === 'INSTANCE' && node.name === 'Functional Signal Filled Icon Presets ⚛️',
@@ -61,10 +62,9 @@ const missingParts = [
 const missingNote = missingParts.length
   ? `<!-- Could not find ${missingParts.join(', ')} in Figma. This snippet may be incomplete. -->\n`
   : '';
-const statusNote =
-  message && status
-    ? `<!-- Message "${message}" is ${status}: nx-checkbox-group has no status input, it only shows nx-error -->\n`
-    : '';
+// A message that is not an error has no place in `nx-checkbox-group`, so it follows the group.
+const messageExample = messagePart && status ? messagePart.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
 const layoutNote =
   instance.getString('Layout') === 'Horizontal'
     ? '<!-- Layout "Horizontal" has no input, lay out the checkboxes with CSS (see the layout example) -->\n'
@@ -112,16 +112,19 @@ const baseImports = [
 ];
 
 export default {
-  example: figma.html`${missingNote}${statusNote}${layoutNote}<nx-checkbox-group${state ? ` ${state}` : ''}>${
+  example: figma.html`${missingNote}${layoutNote}<nx-checkbox-group${state ? ` ${state}` : ''}>${
     label ? renderLabel(label) : ''
   }${checkboxList}${showError ? `\n  <nx-error>${message}</nx-error>` : ''}
-</nx-checkbox-group>`,
+</nx-checkbox-group>${messageTemplate}`,
   imports: [
     "import { NxCheckboxGroupComponent, NxCheckboxComponent } from '@allianz/ng-aquila/checkbox';",
     ...(baseImports.length
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(hasInfo ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ],
   id: 'nx-checkbox-group',
   metadata: { nestable: true },

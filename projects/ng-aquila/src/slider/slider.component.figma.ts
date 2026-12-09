@@ -81,19 +81,44 @@ const label = labelLayer
     : figma.html`${hintNote}
   <!-- The Label has no Code Connect template. Use <nx-label>${labelLayer.getString('Text')}</nx-label> -->`
   : '';
-const error = messageLayer
-  ? figma.html`
+// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error. The other types run the message template after the component.
+const [signalIcon] =
+  messageLayer?.findLayers(
+    (node) =>
+      node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+    { traverseInstances: true },
+  ) ?? [];
+const critical =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: true,
+        Positive: false,
+        Warning: false,
+        Info: false,
+      })
+    : undefined;
+const showError = !!messageLayer && critical !== false;
+const messageExample =
+  messageLayer && critical === false ? messageLayer.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
+const error =
+  showError && messageLayer
+    ? figma.html`
   <nx-error>${messageLayer.getString('Text')}</nx-error>`
-  : '';
-const baseImports = messageLayer ? ['NxErrorComponent'] : [];
+    : '';
+const baseImports = showError ? ['NxErrorComponent'] : [];
 
 export default {
   example: figma.html`${missingNote}${readonlyNote}<nx-slider${attributes}>${label}${error}
-</nx-slider>`,
+</nx-slider>${messageTemplate}`,
   imports: [
     "import { NxSliderComponent } from '@allianz/ng-aquila/slider';",
     ...(baseImports.length
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
+      : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
       : []),
   ],
   id: 'nx-slider',

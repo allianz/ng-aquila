@@ -71,17 +71,42 @@ const label = labelLayer
   : '';
 // In code the hint is an input of `nx-label`, but the nested label template cannot see the Hint layer.
 const hintNote = hint ? `<!-- Hint: add hint="${hint}" to nx-label -->\n` : '';
-const error = messageLayer
-  ? figma.html`
+// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error. The other types run the message template after the component.
+const [signalIcon] =
+  messageLayer?.findLayers(
+    (node) =>
+      node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+    { traverseInstances: true },
+  ) ?? [];
+const critical =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: true,
+        Positive: false,
+        Warning: false,
+        Info: false,
+      })
+    : undefined;
+const showError = !!messageLayer && critical !== false;
+const messageExample =
+  messageLayer && critical === false ? messageLayer.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
+const error =
+  showError && messageLayer
+    ? figma.html`
   <nx-error>${messageLayer.getString('Text')}</nx-error>
 `
-  : '';
+    : '';
 
 export default {
-  example: figma.html`${missingNote}${readonlyNote}${hintNote}${label}<nx-code-input${attributes}>${error}</nx-code-input>`,
+  example: figma.html`${missingNote}${readonlyNote}${hintNote}${label}<nx-code-input${attributes}>${error}</nx-code-input>${messageTemplate}`,
   imports: [
     "import { NxCodeInputComponent } from '@allianz/ng-aquila/code-input';",
-    ...(messageLayer ? ["import { NxErrorComponent } from '@allianz/ng-aquila/base';"] : []),
+    ...(showError ? ["import { NxErrorComponent } from '@allianz/ng-aquila/base';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ],
   id: 'nx-code-input',
   metadata: { nestable: true },

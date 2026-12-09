@@ -69,26 +69,51 @@ const label = labelLayer
       : ''
   }</nx-label>`
   : '';
-const error = messageLayer
-  ? figma.html`
+// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error. The other types run the message template after the component.
+const [signalIcon] =
+  messageLayer?.findLayers(
+    (node) =>
+      node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+    { traverseInstances: true },
+  ) ?? [];
+const critical =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: true,
+        Positive: false,
+        Warning: false,
+        Info: false,
+      })
+    : undefined;
+const showError = !!messageLayer && critical !== false;
+const messageExample =
+  messageLayer && critical === false ? messageLayer.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
+const error =
+  showError && messageLayer
+    ? figma.html`
   <nx-error>${messageLayer.getString('Text')}</nx-error>`
-  : '';
+    : '';
 const baseImports = [
   ...(labelLayer ? ['NxLabelComponent'] : []),
   ...(showInfo ? ['NxLabelInfoDirective'] : []),
-  ...(messageLayer ? ['NxErrorComponent'] : []),
+  ...(showError ? ['NxErrorComponent'] : []),
 ];
 
 export default {
   example: figma.html`${missingNote}<nx-toggle-button-group${state ? ` ${state}` : ''}>${label}
   ${content}${error}
-</nx-toggle-button-group>`,
+</nx-toggle-button-group>${messageTemplate}`,
   imports: [
     "import { NxToggleButtonComponent, NxToggleButtonGroupComponent } from '@allianz/ng-aquila/toggle-button';",
     ...(baseImports.length
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(showInfo ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ],
   id: 'nx-toggle-button-group',
   metadata: { nestable: true },

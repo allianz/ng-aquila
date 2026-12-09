@@ -72,27 +72,51 @@ const attributes = [
   ...(readonly ? ['[readonly]="true"'] : []),
 ];
 
+// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error. The other types run the message template after the component.
+const [signalIcon] =
+  messagePart?.findLayers(
+    (node) =>
+      node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+    { traverseInstances: true },
+  ) ?? [];
+const critical =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: true,
+        Positive: false,
+        Warning: false,
+        Info: false,
+      })
+    : undefined;
+const showError = !!messagePart && critical !== false;
+const messageExample =
+  messagePart && critical === false ? messagePart.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
 const content = [
   ...(hasInfo ? ['<nx-info-icon nxLabelInfo>…</nx-info-icon>'] : []),
-  ...(message ? [`<nx-error>${message}</nx-error>`] : []),
+  ...(showError && message ? [`<nx-error>${message}</nx-error>`] : []),
 ];
 
 const baseImports = [
   ...(hasInfo ? ['NxLabelInfoDirective'] : []),
-  ...(message ? ['NxErrorComponent'] : []),
+  ...(showError && message ? ['NxErrorComponent'] : []),
 ];
 
 export default {
   example: figma.html`${missingNote}<nx-timefield
 ${attributes.map((attribute) => `  ${attribute}\n`).join('')}>${content
     .map((element) => `\n  ${element}`)
-    .join('')}${content.length ? '\n' : ''}</nx-timefield>`,
+    .join('')}${content.length ? '\n' : ''}</nx-timefield>${messageTemplate}`,
   imports: [
     "import { NxTimefieldComponent } from '@allianz/ng-aquila/timefield';",
     ...(baseImports.length
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(hasInfo ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ],
   id: 'nx-timefield',
   metadata: { nestable: true },

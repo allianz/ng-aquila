@@ -19,6 +19,7 @@ interface NumberStepperModel {
   readonly prefix?: string;
   readonly suffix?: string;
   readonly message?: string;
+  readonly messageTemplate?: ReturnType<typeof figma.html> | '';
   readonly missingParts: readonly string[];
 }
 
@@ -63,6 +64,28 @@ function readModel(instance: InstanceHandle): NumberStepperModel {
   const hintLayer = showHint ? findNested('Hint') : undefined;
   const messageLayer = showMessage ? findNested('Plain Message') : undefined;
 
+  // Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+  // Only a critical message is an error. The other types run the message template after the component.
+  const [signalIcon] =
+    messageLayer?.findLayers(
+      (node) =>
+        node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+      { traverseInstances: true },
+    ) ?? [];
+  const critical =
+    signalIcon?.type === 'INSTANCE'
+      ? signalIcon.getEnum('Signal Type', {
+          Critical: true,
+          Positive: false,
+          Warning: false,
+          Info: false,
+        })
+      : undefined;
+  const showError = !!messageLayer && critical !== false;
+  const messageExample =
+    messageLayer && critical === false ? messageLayer.executeTemplate().example : undefined;
+  const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
+
   const parts: readonly (readonly [string, unknown])[] = [
     ['Form Group Pattern', pattern],
     ['Number Stepper States', stepper],
@@ -78,7 +101,8 @@ function readModel(instance: InstanceHandle): NumberStepperModel {
     label: labelLayer ? readLabel(labelLayer, hintLayer?.getString('Text')) : undefined,
     prefix: field?.getBoolean('Prefix Unit') ? field.getString('Prefix Unit Text') : undefined,
     suffix: field?.getBoolean('Postfix Unit') ? field.getString('Postfix Unit Text') : undefined,
-    message: messageLayer?.getString('Text'),
+    message: showError ? messageLayer?.getString('Text') : undefined,
+    messageTemplate,
     missingParts: parts.filter(([, part]) => !part).map(([name]) => name),
   };
 }
@@ -129,7 +153,13 @@ function renderContent(model: NumberStepperModel): string {
   ].join('');
 }
 
-function renderImports({ label, prefix, suffix, message }: NumberStepperModel): string[] {
+function renderImports({
+  label,
+  prefix,
+  suffix,
+  message,
+  messageTemplate,
+}: NumberStepperModel): string[] {
   const stepperImports = [
     'NxNumberStepperComponent',
     ...(prefix ? ['NxNumberStepperPrefixDirective'] : []),
@@ -146,6 +176,9 @@ function renderImports({ label, prefix, suffix, message }: NumberStepperModel): 
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(label?.info ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ];
 }
 
@@ -154,7 +187,7 @@ const attributes = renderAttributes(model);
 
 export default {
   example: figma.html`${renderMissingNote(model)}<nx-number-stepper${attributes}${attributes ? '\n' : ''}>${renderContent(model)}
-</nx-number-stepper>`,
+</nx-number-stepper>${model.messageTemplate ?? ''}`,
   imports: renderImports(model),
   id: 'nx-number-stepper',
   metadata: { nestable: true },

@@ -31,6 +31,27 @@ const messagePart = showMessage ? asInstance(group?.findInstance('Plain Message'
 const hasInfo = label?.getBoolean('Info Button') ?? false;
 const hint = hintPart?.getString('Text');
 const message = messagePart?.getString('Text');
+// Plain Message has no type of its own; its icon's Signal Type follows the Signal Type variable mode.
+// Only a critical message is an error. The other types run the message template after the component.
+const [signalIcon] =
+  messagePart?.findLayers(
+    (node) =>
+      node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+    { traverseInstances: true },
+  ) ?? [];
+const critical =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: true,
+        Positive: false,
+        Warning: false,
+        Info: false,
+      })
+    : undefined;
+const showError = !!messagePart && critical !== false;
+const messageExample =
+  messagePart && critical === false ? messagePart.executeTemplate().example : undefined;
+const messageTemplate = messageExample?.length ? figma.html`\n${messageExample}` : '';
 
 const missingParts = [
   ['Form Group Pattern 📦', true, group],
@@ -88,20 +109,23 @@ const groupAttributes = `${selected ? ` value="${selected.getString('Label Text'
 const baseImports = [
   ...(label ? ['NxLabelComponent'] : []),
   ...(hasInfo ? ['NxLabelInfoDirective'] : []),
-  ...(message ? ['NxErrorComponent'] : []),
+  ...(showError && message ? ['NxErrorComponent'] : []),
 ];
 
 export default {
   example: figma.html`${missingNote}<nx-radio-group${groupAttributes}>${label ? renderLabel(label) : ''}${radios
     .map(renderRadio)
-    .join('')}${message ? `\n  <nx-error>${message}</nx-error>` : ''}
-</nx-radio-group>`,
+    .join('')}${showError && message ? `\n  <nx-error>${message}</nx-error>` : ''}
+</nx-radio-group>${messageTemplate}`,
   imports: [
     "import { NxRadioGroupComponent, NxRadioComponent } from '@allianz/ng-aquila/radio-button';",
     ...(baseImports.length
       ? [`import { ${baseImports.join(', ')} } from '@allianz/ng-aquila/base';`]
       : []),
     ...(hasInfo ? ["import { NxInfoIconComponent } from '@allianz/ng-aquila/info-icon';"] : []),
+    ...(messageTemplate
+      ? ["import { NxMessageComponent } from '@allianz/ng-aquila/message';"]
+      : []),
   ],
   id: 'nx-radio-group',
   metadata: { nestable: true },
