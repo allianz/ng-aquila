@@ -1,0 +1,15 @@
+{
+  "templateFile": "./tile-group.figma.batch.ts",
+  "components": [
+    {
+      "url": "<A1_FILE>?node-id=70749-68066",
+      "selectionMode": "single",
+      "id": "nx-tile-group-single"
+    },
+    {
+      "url": "<A1_FILE>?node-id=70749-71924",
+      "selectionMode": "multi",
+      "id": "nx-tile-group-multi"
+    }
+  ]
+}
