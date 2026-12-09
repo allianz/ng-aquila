@@ -7,6 +7,7 @@ on:
       - '**/*.figma.ts'
       - '**/*.figma.batch.ts'
       - '**/*.figma.batch.json'
+      - '**/*.figma-helpers.ts'
   workflow_dispatch:
 
 # Publishes overwrite each other in Figma, so a newer run waits instead of racing an older one.

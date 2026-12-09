@@ -388,7 +388,7 @@ The icon font has no multicolor icons. The Multicolor "Filetypes" icons map to t
 
 ### Publish
 
-The `Figma Code Connect` workflow publishes all templates when a change to a `*.figma.ts`, `*.figma.batch.ts` or `*.figma.batch.json` file reaches `main`. It reads the secrets `FIGMA_ACCESS_TOKEN`, `FIGMA_A1_FILE_URL` and `FIGMA_A1_ICONS_FILE_URL` and the variable `FIGMA_CODE_CONNECT_LABEL` from the `figma-publish` environment, which only `main` can use. A published snippet is live for everyone in Dev Mode right away, so publish by hand only for testing, and check with a dry run first:
+The `Figma Code Connect` workflow publishes all templates when a change to a `*.figma.ts`, `*.figma.batch.ts`, `*.figma.batch.json` or `*.figma-helpers.ts` file reaches `main`. It reads the secrets `FIGMA_ACCESS_TOKEN`, `FIGMA_A1_FILE_URL` and `FIGMA_A1_ICONS_FILE_URL` and the variable `FIGMA_CODE_CONNECT_LABEL` from the `figma-publish` environment, which only `main` can use. A published snippet is live for everyone in Dev Mode right away, so publish by hand only for testing, and check with a dry run first:
 
 ```shell
 npm run figma:publish -- --dry-run
