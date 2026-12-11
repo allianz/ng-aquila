@@ -1,4 +1,3 @@
-// url=<A1_FILE>?node-id=70488-51363
 // source=projects/ng-aquila/src/modal/dialog/dialog.service.ts
 // component=NxDialogService
 /// <reference types="@figma/code-connect/figma-types-no-require" />
@@ -6,6 +5,7 @@ import type { InstanceHandle } from 'figma';
 import figma from 'figma';
 
 const instance = figma.selectedInstance;
+const { fullscreen } = figma.batch;
 
 function findNested(namePrefix: string): InstanceHandle | undefined {
   const [found] = instance.findLayers(
@@ -15,7 +15,6 @@ function findNested(namePrefix: string): InstanceHandle | undefined {
   return found?.type === 'INSTANCE' ? found : undefined;
 }
 
-const dialog = findNested('Modal Fullscreen') ?? findNested('Modal Dialog');
 const header = findNested('Modal Header');
 const footer = findNested('Modal Footer');
 
@@ -41,7 +40,6 @@ const actions = hasFooter
   : undefined;
 
 const missingParts = [
-  ['Modal Dialog', dialog],
   ['Modal Header', header],
   ['Modal Footer', footer],
 ]
@@ -56,8 +54,12 @@ const headerNote =
   headerType === 'icon'
     ? '<!-- Set status to success, info, error or warning to match the icon -->\n  '
     : '';
-const closableNote = header?.getBoolean('Closable')
-  ? '<!-- To show the close button, open with dialogService.open(modalTemplate, { showCloseIcon: true }) -->\n'
+const openOptions = [
+  ...(fullscreen === 'true' ? ['fullscreen: true'] : []),
+  ...(header?.getBoolean('Closable') ? ['showCloseIcon: true'] : []),
+];
+const openNote = openOptions.length
+  ? `<!-- Open with dialogService.open(modalTemplate, { ${openOptions.join(', ')} }) -->\n`
   : '';
 const title = headline
   ? figma.html`
@@ -85,7 +87,7 @@ const footerActions = hasFooter
   : '';
 
 export default {
-  example: figma.html`${missingNote}${overflowNote}${closableNote}<ng-template #modalTemplate>${titleScrolls ? '' : title}${content}${footerActions}
+  example: figma.html`${missingNote}${overflowNote}${openNote}<ng-template #modalTemplate>${titleScrolls ? '' : title}${content}${footerActions}
 </ng-template>`,
   imports: [
     `import { ${[

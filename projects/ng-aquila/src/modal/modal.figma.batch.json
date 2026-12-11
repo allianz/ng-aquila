@@ -1,0 +1,15 @@
+{
+  "templateFile": "./modal.figma.batch.ts",
+  "components": [
+    {
+      "url": "<A1_FILE>?node-id=70488-51363",
+      "figmaName": "Modal",
+      "fullscreen": "false"
+    },
+    {
+      "url": "<A1_FILE>?node-id=70504-61746",
+      "figmaName": "Modal Fullscreen",
+      "fullscreen": "true"
+    }
+  ]
+}
