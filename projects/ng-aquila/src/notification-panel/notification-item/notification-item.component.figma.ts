@@ -40,7 +40,7 @@ function renderMetadata(part: NonNullable<typeof content>) {
     part.getBoolean('Timestamp') ? part.getString('Timestamp Text') : undefined,
   ]
     .filter(Boolean)
-    .join(' &middot; ');
+    .join(' · ');
   if (!showIcon && !text) {
     return '';
   }
