@@ -34,8 +34,6 @@ const seasonEnd = toMonth(instance.getString('Season End'));
 // `Message` is on by default, but the Signal Button exists only in the Signal variants.
 const showSignal = error && instance.getBoolean('Message');
 
-const formfieldAttributes = ['inline', ...(size ? [`size="${size}"`] : [])];
-
 const inputAttributes = [
   'nxInput',
   `nxLicensePlate="${season ? 'de_season' : 'de_standard'}"`,
@@ -53,12 +51,43 @@ const signalButton = showSignal
   : undefined;
 const signalTemplate =
   signalButton?.type === 'INSTANCE' ? signalButton.executeTemplate() : undefined;
+// The inline Figma component draws no message text, only the signal button, so its icon preset carries
+// the type of the message. Only a critical message is an error.
+const [signalIcon] =
+  signalButton?.type === 'INSTANCE'
+    ? signalButton.findLayers(
+        (node) =>
+          node.type === 'INSTANCE' && node.name.startsWith('Functional Signal Filled Icon Presets'),
+        { traverseInstances: true },
+      )
+    : [];
+const context =
+  signalIcon?.type === 'INSTANCE'
+    ? signalIcon.getEnum('Signal Type', {
+        Critical: 'critical',
+        Positive: 'positive',
+        Warning: 'warning',
+        Info: 'info',
+      })
+    : undefined;
+const status = context === 'critical' ? undefined : context;
+const showError = error && !status;
+const typeNote =
+  showSignal && !context
+    ? '<!-- Could not find the signal type in Figma. For a positive, warning or info message, use status on nx-formfield and nxFormfieldStatusMessage instead of nx-error. -->\n'
+    : '';
+
+const formfieldAttributes = [
+  'inline',
+  ...(size ? [`size="${size}"`] : []),
+  ...(status ? [`status="${status}"`] : []),
+];
 
 const formfieldImports = [
   'NxFormfieldComponent',
   'NxFormfieldPrefixDirective',
   ...(season || showSignal ? ['NxFormfieldSuffixDirective'] : []),
-  ...(error ? ['NxFormfieldErrorDirective'] : []),
+  ...(showError ? ['NxFormfieldErrorDirective'] : []),
 ];
 const licencePlateImports = [
   'NxLicencePlateValidatorDirective',
@@ -67,7 +96,7 @@ const licencePlateImports = [
 ];
 
 export default {
-  example: figma.html`<nx-formfield ${formfieldAttributes.join(' ')}>
+  example: figma.html`${typeNote}<nx-formfield ${formfieldAttributes.join(' ')}>
   <nx-licence-plate-euro-prefix nxFormfieldPrefix>${region}</nx-licence-plate-euro-prefix>
   <input ${inputAttributes.join(' ')} />${
     season
@@ -81,13 +110,19 @@ export default {
       : showSignal
         ? '\n  <!-- Could not find Signal Button in Figma. Add <nx-signal-button nxFormfieldSuffix> here. -->'
         : ''
-  }${error ? '\n  <nx-error nxFormfieldError><!-- error message --></nx-error>' : ''}
+  }${
+    status
+      ? '\n  <span nxFormfieldStatusMessage><!-- message --></span>'
+      : showError
+        ? '\n  <nx-error nxFormfieldError><!-- error message --></nx-error>'
+        : ''
+  }
 </nx-formfield>`,
   imports: [
     `import { ${formfieldImports.join(', ')} } from '@allianz/ng-aquila/formfield';`,
     "import { NxInputDirective } from '@allianz/ng-aquila/input';",
     `import { ${licencePlateImports.join(', ')} } from '@allianz/ng-aquila/licence-plate';`,
-    ...(error ? ["import { NxErrorComponent } from '@allianz/ng-aquila/base';"] : []),
+    ...(showError ? ["import { NxErrorComponent } from '@allianz/ng-aquila/base';"] : []),
     ...(signalTemplate
       ? ["import { NxSignalButtonComponent } from '@allianz/ng-aquila/signal-button';"]
       : []),
