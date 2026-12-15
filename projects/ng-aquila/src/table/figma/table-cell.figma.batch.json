@@ -1,0 +1,21 @@
+{
+  "templateFile": "./table-cell.figma.batch.ts",
+  "components": [
+    {
+      "url": "<A1_FILE>?node-id=71130-82922",
+      "source": "projects/ng-aquila/src/table/header-cell.directive.ts",
+      "component": "NxHeaderCellDirective",
+      "id": "nx-table-header-cell",
+      "header": true,
+      "parts": ["Table Header Cell Content ⚛️", "Table Header Cell Control ⚛️"]
+    },
+    {
+      "url": "<A1_FILE>?node-id=71130-82948",
+      "source": "projects/ng-aquila/src/table/table-cell.component.ts",
+      "component": "NxTableCellComponent",
+      "id": "nx-table-body-cell",
+      "header": false,
+      "parts": ["Table Body Cell Content ⚛️"]
+    }
+  ]
+}
