@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   build:
+    # The runner only exists on GHE; skip early on the github.com mirror instead of queueing until timeout.
+    if: github.server_url != 'https://github.com'
     runs-on: adp-runner-medium
     timeout-minutes: 45
     # Cleared so a CHROME_BIN from the runner image can't swap the Chromium installed below for its own Chrome.

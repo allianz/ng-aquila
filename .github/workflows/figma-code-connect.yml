@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   publish:
+    # The runner only exists on GHE; skip early on the github.com mirror instead of queueing until timeout.
+    if: github.server_url != 'https://github.com'
     runs-on: adp-runner-medium
     environment: figma-publish
     permissions:
