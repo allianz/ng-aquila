@@ -19,7 +19,7 @@ ng-aquila is an Angular component library supporting the Allianz design system.
 ## Running Tests
 
 Tests run on Vitest in browser mode (headless Chromium via Playwright). zone.js is still
-in use, so `fakeAsync` / `tick` / `flush` / `waitForAsync` all work as before.
+in use, so `fakeAsync` / `tick` / `flush` / `waitForAsync` all work.
 
 ### Run tests for a specific component
 `--include` globs are relative to the project source root, and brace expansion works.
