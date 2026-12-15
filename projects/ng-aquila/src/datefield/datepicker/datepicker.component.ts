@@ -460,9 +460,9 @@ export class NxDatepickerComponent<D> implements OnDestroy {
       this._focusedElementBeforeOpen = _getFocusedElementPierceShadowDom() as HTMLElement | null;
     }
 
-    this._openAsPopup();
-
+    // Set before attaching so a calendar that throws while rendering can still be closed.
     this._opened = true;
+    this._openAsPopup();
     this.openedStream.emit();
   }
 
@@ -543,8 +543,12 @@ export class NxDatepickerComponent<D> implements OnDestroy {
     }
 
     if (!this._popupRef!.hasAttached()) {
+      // An enabled scroll strategy can force a style recalc before the calendar has rendered.
+      this._popupRef!.updateScrollStrategy(this._overlay.scrollStrategies.noop());
       this._popupComponentRef = this._popupRef!.attach(this._calendarPortal);
       this._popupComponentRef.instance.datepicker = this;
+      this._popupComponentRef.changeDetectorRef.detectChanges();
+      this._popupRef!.updateScrollStrategy(this._scrollStrategyFactory());
 
       afterNextRender(
         {
@@ -564,7 +568,7 @@ export class NxDatepickerComponent<D> implements OnDestroy {
       hasBackdrop: true,
       backdropClass: 'nx-overlay-transparent-backdrop',
       direction: this._dir?.value || 'ltr',
-      scrollStrategy: this._scrollStrategyFactory(),
+      scrollStrategy: this._overlay.scrollStrategies.noop(),
       panelClass: 'nx-datepicker-popup',
     });
 

@@ -138,7 +138,8 @@ export class NxCalendarBodyComponent implements AfterViewInit, OnDestroy, AfterV
   ngOnDestroy(): void {
     this._destroyed.next();
     this._destroyed.complete();
-    this._cells.forEach((cell) => this._focusMonitor.stopMonitoring(cell));
+    // Unset if the first render threw before the view queries resolved.
+    this._cells?.forEach((cell) => this._focusMonitor.stopMonitoring(cell));
   }
 
   _previousCellClicked(cell: NxCalendarCell): void {

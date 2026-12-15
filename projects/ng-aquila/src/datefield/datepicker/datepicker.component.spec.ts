@@ -19,7 +19,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { JAN } from '../../cdk-test-utils';
 import { NxNativeDateModule } from '../adapter/index';
 import { NxDatefieldModule } from '../datefield.module';
-import { NxDatepickerComponent } from './datepicker.component';
+import { NX_DATEPICKER_SCROLL_STRATEGY, NxDatepickerComponent } from './datepicker.component';
 
 describe('NxDatepicker', () => {
   const SUPPORTS_INTL = typeof Intl !== 'undefined';
@@ -89,6 +89,46 @@ describe('NxDatepicker', () => {
           expect(fixture.nativeElement.querySelector('input').value).toBe('1/1/2020');
         }
       });
+
+      it('enables the scroll strategy after the calendar has rendered', fakeAsync(() => {
+        const calendarRenderedOnEnable: boolean[] = [];
+        const scrollStrategy = () => ({
+          attach: () => {},
+          enable: () =>
+            calendarRenderedOnEnable.push(!!document.querySelector('.nx-calendar-body-cell')),
+          disable: () => {},
+        });
+        compileTestComponent([
+          { provide: NX_DATEPICKER_SCROLL_STRATEGY, useValue: scrollStrategy },
+        ]);
+
+        for (let i = 0; i < 2; i++) {
+          testComponent.datepicker.open();
+          fixture.detectChanges();
+          flush();
+          testComponent.datepicker.close();
+          fixture.detectChanges();
+          flush();
+        }
+
+        expect(calendarRenderedOnEnable).toEqual([true, true]);
+      }));
+
+      it('can be closed when the calendar throws while rendering', fakeAsync(() => {
+        compileTestComponent();
+        testComponent.datepicker.dateFilter = () => {
+          throw new Error('dateFilter error');
+        };
+
+        expect(() => testComponent.datepicker.open()).toThrowError('dateFilter error');
+        expect(testComponent.datepicker.opened).toBe(true);
+
+        (document.querySelector('.cdk-overlay-backdrop') as HTMLElement).click();
+        flush();
+
+        expect(testComponent.datepicker.opened).toBe(false);
+        expect(document.querySelector('.cdk-overlay-backdrop')).toBeNull();
+      }));
 
       describe('popup direction', () => {
         it('is initialized with ltr by default', fakeAsync(() => {

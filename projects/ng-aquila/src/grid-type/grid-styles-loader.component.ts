@@ -9,9 +9,9 @@ import {
 
 import { NX_GRID_TYPE } from './grid-type.token';
 
+// Only rendered for the functional grid: an unmatched `:has()` rule is re-checked on every DOM change.
 @Component({
-  selector: 'nx-grid-styles-loader',
-  standalone: true,
+  selector: 'nx-grid-functional-styles',
   template: '',
   styles: [
     `
@@ -32,6 +32,20 @@ import { NX_GRID_TYPE } from './grid-type.token';
       }
     `,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+class NxGridFunctionalStylesComponent {}
+
+@Component({
+  selector: 'nx-grid-styles-loader',
+  standalone: true,
+  template: `
+    @if (_functionalGrid()) {
+      <nx-grid-functional-styles />
+    }
+  `,
+  imports: [NxGridFunctionalStylesComponent],
   host: {
     '[class.nx-grid--functional]': '_functionalGrid()',
   },
