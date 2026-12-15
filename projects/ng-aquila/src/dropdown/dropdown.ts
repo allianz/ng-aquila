@@ -552,6 +552,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
    * Note: Please make sure the value you bind is an array.
    * @throws Error if true and the bound value is not an array.
    * @deprecated Please use the new `<nx-multi-select>` component instead.
+   * @deletion-target 23.0.0
    */
   readonly isMultiSelect = input(false);
 
@@ -599,6 +600,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
    * We recommend following UX guidelines and always truncating long items.
    * Please only disable truncation if it's impossible to use short descriptions.
    * @deprecated
+   * @deletion-target 23.0.0
    */
   @Input() set ignoreItemTruncation(value: BooleanInput) {
     this._ignoreItemTruncation = coerceBooleanProperty(value);
@@ -783,6 +785,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
    * 'none' will not set a min-width and will let the panel grow naturally with its content so it can be smaller than the trigger.
    * This is mostly for special use cases like the country code dropdown in the phone input.
    * @deprecated Use `panelGrow` instead.
+   * @deletion-target 23.0.0
    */
   @Input() set panelMinWidth(value: NxDropdownPanelMinWidth) {
     this.panelMinWidthWasSet = true;

@@ -1,4 +1,3 @@
-import { NxPlainButtonComponent } from '@allianz/ng-aquila/button';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { ENTER, SPACE } from '@angular/cdk/keycodes';
@@ -31,7 +30,7 @@ import { NxSortHeaderIntl } from './sort-header-intl';
     class: 'nx-sort-header',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NxIconModule, NxPlainButtonComponent],
+  imports: [NxIconModule],
 })
 export class NxSortHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   /** Sets the key of this sort header. */

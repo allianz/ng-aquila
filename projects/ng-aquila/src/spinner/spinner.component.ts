@@ -58,6 +58,7 @@ export class NxSpinnerComponent implements OnInit, OnDestroy {
   /**
    * Whether the spinner should use a negative styling.
    * @deprecated use `inverse` instead.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     if (value !== this._negative) {

@@ -58,6 +58,7 @@ export class NxBreadcrumbComponent implements AfterContentInit, OnDestroy {
   /**
    * Whether the component uses the negative styling.
    * @deprecated Use `inverse` instead.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     this._negative.set(coerceBooleanProperty(value));

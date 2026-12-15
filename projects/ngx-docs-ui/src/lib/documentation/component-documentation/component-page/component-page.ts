@@ -1,11 +1,9 @@
 import { NxBadgeModule } from '@allianz/ng-aquila/badge';
 import { NxHeadlineComponent } from '@allianz/ng-aquila/headline';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
-import { NxLinkComponent } from '@allianz/ng-aquila/link';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { NxTabsModule } from '@allianz/ng-aquila/tabs';
 import { ThemeSwitcherService } from '@allianz/ngx-docs-ui';
-import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -49,8 +47,6 @@ export interface DocItem {
     RouterLinkActive,
     RouterLink,
     RouterOutlet,
-    AsyncPipe,
-    NxLinkComponent,
     NxIconComponent,
     NxHeadlineComponent,
   ],

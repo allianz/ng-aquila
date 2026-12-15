@@ -7,7 +7,6 @@ import {
   NxHeaderNavigationComponent,
   NxHeaderNavigationItemDirective,
 } from '@allianz/ng-aquila/header';
-import { NxLinkComponent } from '@allianz/ng-aquila/link';
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -21,7 +20,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [
     NxHeaderComponent,
     NxHeaderBrandDirective,
-    NxLinkComponent,
     NxHeaderNavigationComponent,
     NxHeaderNavigationItemDirective,
     NxHeaderLinkComponent,

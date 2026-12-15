@@ -94,6 +94,7 @@ export class NxExpansionPanelComponent
   /**
    * Whether the negative set of styles should be used.
    * @deprecated Use `inverse` instead.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     this._negative.set(coerceBooleanProperty(value));

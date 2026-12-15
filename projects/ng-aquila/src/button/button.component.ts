@@ -6,8 +6,8 @@ import { NxButtonBase } from './button-base';
 
 /**
  * @description
- * The `nxButton` attribute applies button styles based on the provided type.
- * @required type: 'primary' | 'secondary' | 'tertiary' | 'cta' | 'emphasis' | 'attention'
+ * The `nxButton` attribute applies button styles based on the provided type:
+ * `'primary'` (default), `'secondary'`, `'tertiary'`, `'cta'`, `'emphasis'` or `'attention'`.
  * @example
  * ```html
  * <button nxButton="primary"></button>

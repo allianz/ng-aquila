@@ -17,7 +17,10 @@ import {
   ViewChild,
 } from '@angular/core';
 
-/** @deprecated Use a specific context ('info', 'critical', 'positive', 'warning') instead. */
+/**
+ * @deprecated Use a specific context ('info', 'critical', 'positive', 'warning') instead.
+ * @deletion-target 23.0.0
+ */
 type RegularContext = 'regular';
 
 /**

@@ -34,11 +34,17 @@ export function provideGridType(gridType: NxGridType | Signal<NxGridType>): Prov
   };
 }
 
-/** @deprecated Use `provideGridType()` instead. */
+/**
+ * @deprecated Use `provideGridType()` instead.
+ * @deletion-target 23.0.0
+ */
 export interface LayoutDefaultOptions {
   appearance: WritableSignal<'default' | 'functional'>;
 }
 
-/** @deprecated Use `provideGridType()` instead. */
+/**
+ * @deprecated Use `provideGridType()` instead.
+ * @deletion-target 23.0.0
+ */
 export const LAYOUT_DEFAULT_OPTIONS: InjectionToken<LayoutDefaultOptions> =
   new InjectionToken<LayoutDefaultOptions>('DEFAULT_LAYOUT_OPTIONS');

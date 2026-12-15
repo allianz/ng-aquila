@@ -6,7 +6,7 @@
     "entryFile": "public-api.ts",
     "cssUrl": "inline",
     "sass": {
-      "silenceDeprecations": ["if-function", "import"]
+      "silenceDeprecations": ["import"]
     }
   },
   "allowedNonPeerDependencies": [

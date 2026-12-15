@@ -23,6 +23,7 @@ export class NxFileUploaderItemName {
    * @deprecated The extension badge is now rendered by `NxFileIconComponent`
    * and its colors are driven by design tokens. This property is kept for
    * backwards compatibility and is no longer used internally.
+   * @deletion-target 23.0.0
    */
   iconColor: { [key: string]: string } = {
     xls: '#1E8927',

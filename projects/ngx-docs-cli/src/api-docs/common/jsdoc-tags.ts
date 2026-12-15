@@ -57,7 +57,7 @@ const PARAM_NAME = /^\s*(?:\[([^=\]]+)(?:=[^\]]+)?\]|(\S+))/;
 /** Matches what separates the name from the description: whitespace or a dash. */
 const PARAM_SEPARATOR = /^(?:[\t ]*-\s*|\s+)/;
 
-/** The standard JSDoc tags, plus our own. */
+/** The standard JSDoc and TSDoc tags, plus our own. */
 const KNOWN_TAGS = new Set([
   'access',
   'animations',
@@ -67,9 +67,11 @@ const KNOWN_TAGS = new Set([
   'const',
   'constant',
   'constructor',
+  'default',
   'deprecated',
   'description',
   'enum',
+  'example',
   'function',
   'global',
   'kind',
@@ -92,6 +94,7 @@ const KNOWN_TAGS = new Set([
   'since',
   'throws',
   'type',
+  'typeParam',
   'usage',
   'version',
   // --- Custom ---

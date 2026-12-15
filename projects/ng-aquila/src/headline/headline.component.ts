@@ -92,6 +92,7 @@ export class NxHeadlineComponent {
 
   /**
    * @deprecated The `negative` input is deprecated and will be removed in favor of `inverse`.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     this._negative = coerceBooleanProperty(value);

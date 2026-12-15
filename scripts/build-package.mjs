@@ -2,15 +2,15 @@ import { execSync } from 'child_process';
 import fs from 'fs-extra';
 import chalk from 'chalk';
 
-import { buildPackageThemes } from './build-package-themes.js';
-import { buildPackageSchematics } from './build-package-schematics.js';
+import { buildPackageThemes } from './build-package-themes.mjs';
+import { buildPackageSchematics } from './build-package-schematics.mjs';
 
 /**
  * Script to build and copy all necessary files for the
  * library dist package that is outside of the Angular CLI Build.
  * Full build used by build:lib / build / CI / releases. Includes:
- * + build css (build-package-themes.js)
- * + build schematics + copy the files (build-package-schematics.js)
+ * + build css (build-package-themes.mjs)
+ * + build schematics + copy the files (build-package-schematics.mjs)
  * + copy scss sources
  * + build mcp
  *

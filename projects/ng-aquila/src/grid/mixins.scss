@@ -207,20 +207,28 @@
 }
 
 @mixin make-col-push($size, $columns: $grid-columns) {
-  left: if($size > 0, math.percentage(math.div($size, $columns)), auto);
+  $offset: auto;
+  @if $size > 0 {
+    $offset: math.percentage(math.div($size, $columns));
+  }
+  left: $offset;
 
   [dir='rtl'] & {
     left: auto;
-    right: if($size > 0, math.percentage(math.div($size, $columns)), auto);
+    right: $offset;
   }
 }
 
 @mixin make-col-pull($size, $columns: $grid-columns) {
-  right: if($size > 0, math.percentage(math.div($size, $columns)), auto);
+  $offset: auto;
+  @if $size > 0 {
+    $offset: math.percentage(math.div($size, $columns));
+  }
+  right: $offset;
 
   [dir='rtl'] & {
     right: auto;
-    left: if($size > 0, math.percentage(math.div($size, $columns)), auto);
+    left: $offset;
   }
 }
 

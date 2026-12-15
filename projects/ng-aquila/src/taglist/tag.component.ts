@@ -149,6 +149,7 @@ export class NxTagComponent implements OnDestroy, NxAbstractControl {
    * @deprecated Keyboard accessibility support will come from different solutions.
    *
    * Sets the tab-index of a tag. Default value: -1.
+   * @deletion-target 23.0.0
    */
   readonly tabindex = input(-1, { transform: numberAttribute });
   /**
@@ -198,6 +199,7 @@ export class NxTagComponent implements OnDestroy, NxAbstractControl {
   /**
    * An event is dispatched each time when the tag is clicked.
    * @deprecated Tags should not be clickable with the supported patterns. Needs to be kept for now for backwards compatibility with the deprecated taglist.
+   * @deletion-target 23.0.0
    */
   @Output() readonly clicked = new EventEmitter<any>();
 
@@ -253,6 +255,7 @@ export class NxTagComponent implements OnDestroy, NxAbstractControl {
 
   /**
    * @deprecated
+   * @deletion-target 23.0.0
    */
   protected emitLegacyClicked(event: Event) {
     if (this.tagGroup) {

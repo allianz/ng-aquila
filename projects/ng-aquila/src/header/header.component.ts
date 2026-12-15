@@ -75,6 +75,7 @@ export class NxHeaderActionsDirective {
   /**
    * @deprecated Use `showDivider` instead.
    * Whether to show the left separator of the actions section.
+   * @deletion-target 23.0.0
    */
   @Input() set showSeparator(value: BooleanInput) {
     this._showSeparator.set(coerceBooleanProperty(value));

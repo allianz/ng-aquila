@@ -80,6 +80,7 @@ export class NxCodeInputComponent implements ControlValueAccessor, DoCheck {
    * @deprecated Use `inputMode` to control the mobile keyboard and `digitsOnly` to restrict the
    * entry to digits instead, especially instead of `type="number"`, which has several
    * limitations (e.g. no text selection). Kept for backwards compatibility.
+   * @deletion-target 23.0.0
    */
   @Input() set type(value: string) {
     this._type = value;

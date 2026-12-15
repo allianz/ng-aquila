@@ -137,6 +137,7 @@ export class NxRatingComponent
   /**
    * Whether the negative colors be used.
    * @deprecated Use `inverse` instead.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(newValue: BooleanInput) {
     if (this._negative === newValue) {
@@ -173,8 +174,9 @@ export class NxRatingComponent
   private _endLabel: string | null = null;
 
   /**
-   * @deprecated use ariaRatingLabels instead. Will be deleted with version 20
    * Sets an array of custom aria-label attributes for each of the stars in the component.
+   * @deprecated use ariaRatingLabels instead.
+   * @deletion-target 23.0.0
    */
   @Input() set ariaLabel(newAriaLabels: string[]) {
     this.ariaRatingLabels = newAriaLabels;
@@ -185,7 +187,7 @@ export class NxRatingComponent
 
   /**
    * Sets an array of custom aria-label attributes for the individual ratings.
-   * @arg newAriaLabels - Array of strings with length=5 that includes the label for the individual rating icons
+   * @param newAriaLabels - Array of strings with length=5 that includes the label for the individual rating icons
    */
   @Input() set ariaRatingLabels(newAriaLabels: string[]) {
     this._ariaRatingLabels = newAriaLabels;

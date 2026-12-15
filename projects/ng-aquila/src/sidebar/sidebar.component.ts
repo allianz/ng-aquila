@@ -35,7 +35,10 @@ export const MIN_WIDTH_A1 = 82;
 export const AUTO_COLLAPSE_WIDTH = 168;
 export const RESIZE_STEP_SIZE = 20;
 
-/** @deprecated The emphasis color scheme is deprecated. */
+/**
+ * @deprecated The emphasis color scheme is deprecated.
+ * @deletion-target 23.0.0
+ */
 export type NxSidebarColorScheme = 'default' | 'emphasis';
 
 @Component({
@@ -105,6 +108,7 @@ export class NxSidebarComponent implements AfterViewInit, OnDestroy, OnInit {
   /**
    * Controls the visual color scheme of the sidebar.
    * @deprecated The emphasis color scheme is deprecated. Use the default sidebar instead.
+   * @deletion-target 23.0.0
    */
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- the deprecated input keeps its own type
   readonly colorScheme = input<NxSidebarColorScheme>('default');

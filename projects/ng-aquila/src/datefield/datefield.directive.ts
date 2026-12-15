@@ -132,9 +132,10 @@ export class NxDatefieldDirective<D>
   _datepicker?: NxDatepickerComponent<D>;
 
   /**
+   * Function that can be used to filter out dates within the datepicker and invalidate values in the datefield.
    * @deprecated
+   * @deletion-target 23.0.0
    */
-  /** Function that can be used to filter out dates within the datepicker and invalidate values in the datefield. */
   @Input() set datefieldFilter(value: (date: D | null) => boolean) {
     this._dateFilter = value;
     this._validatorOnChange();

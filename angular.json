@@ -47,12 +47,7 @@
             "styles": ["projects/opensource-documentation/src/styles.scss"],
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": [
-                  "color-functions",
-                  "global-builtin",
-                  "if-function",
-                  "import"
-                ]
+                "silenceDeprecations": ["import"]
               }
             }
           }
@@ -111,12 +106,7 @@
             "polyfills": ["zone.js"],
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": [
-                  "color-functions",
-                  "global-builtin",
-                  "if-function",
-                  "import"
-                ]
+                "silenceDeprecations": ["import"]
               }
             },
             "styles": ["projects/opensource-documentation/src/styles.scss"]
@@ -166,12 +156,7 @@
             "tsConfig": "projects/opensource-documentation/tsconfig.app.json",
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": [
-                  "color-functions",
-                  "global-builtin",
-                  "if-function",
-                  "import"
-                ]
+                "silenceDeprecations": ["import"]
               }
             },
             "assets": [
@@ -285,12 +270,7 @@
             "tsConfig": "projects/ssr-playground/tsconfig.app.json",
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": [
-                  "color-functions",
-                  "global-builtin",
-                  "if-function",
-                  "import"
-                ]
+                "silenceDeprecations": ["import"]
               }
             },
             "assets": [

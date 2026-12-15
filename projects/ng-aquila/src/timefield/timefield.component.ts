@@ -25,7 +25,7 @@ import {
 import { ActiveDescendantKeyManager, FocusMonitor, FocusOrigin } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { CdkConnectedOverlay, ConnectionPositionPair, OverlayModule } from '@angular/cdk/overlay';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgClass } from '@angular/common';
 import {
   afterNextRender,
   AfterViewInit,
@@ -182,7 +182,6 @@ export class NxTimefieldControl implements NxFormfieldControl<string> {
     NxIconModule,
     NxRadioToggleModule,
     OverlayModule,
-    NgTemplateOutlet,
   ],
 })
 export class NxTimefieldComponent

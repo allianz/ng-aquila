@@ -1,7 +1,7 @@
 import { execSync } from 'child_process';
 import path from 'path';
 import fs from 'fs-extra';
-import { themes } from './themes.js';
+import { themes } from './themes.mjs';
 
 import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname } from 'path';
@@ -13,11 +13,9 @@ const __dirname = dirname(__filename);
  * Deprecations our own stylesheets still trigger. Silenced here to match the
  * `silenceDeprecations` lists in `angular.json` and the `ng-package.json` files, so the
  * same source produces the same output whichever of the three pipelines compiles it.
- * Drop an entry once the corresponding migration is done rather than leaving it to rot:
- * `import` needs `@import` -> `@use` (sass-lang.com/d/import) and `if-function` needs the
- * 8 `if()` calls in `shared-styles/breakpoint.scss` and `grid/mixins.scss` rewritten.
+ * Drop it once `@import` -> `@use` is done (sass-lang.com/d/import).
  */
-const SILENCE_DEPRECATIONS = '--silence-deprecation=if-function,import';
+const SILENCE_DEPRECATIONS = '--silence-deprecation=import';
 
 /**
  * Compiles the theme and utility CSS consumed directly by ng serve/ng test
@@ -42,7 +40,7 @@ export function compileAgGridTheme() {
   }
   ['ag-theme-aquila', 'theming-api-aquila'].forEach((file) => {
     execSync(
-      `sass --no-source-map --load-path=${nodeModulesPath} projects/ng-aquila/src/ag-grid/${file}.scss dist/ng-aquila/themes/${file}.css`,
+      `sass --no-source-map ${SILENCE_DEPRECATIONS} --load-path=${nodeModulesPath} projects/ng-aquila/src/ag-grid/${file}.scss dist/ng-aquila/themes/${file}.css`,
       {
         stdio: 'inherit',
       },
@@ -63,7 +61,7 @@ export function buildPackageThemes() {
   console.log('  Building utility css');
   ['utilities', 'normalize', 'compatibility'].forEach((file) => {
     execSync(
-      `sass --no-source-map projects/ng-aquila/src/shared-styles/${file}.scss dist/ng-aquila/css/${file}.css`,
+      `sass --no-source-map ${SILENCE_DEPRECATIONS} projects/ng-aquila/src/shared-styles/${file}.scss dist/ng-aquila/css/${file}.css`,
       { stdio: 'inherit' },
     );
   });
@@ -75,7 +73,7 @@ export function buildPackageThemes() {
       .map((file) => file.replace('.scss', ''))
       .forEach((file) => {
         execSync(
-          `sass --no-source-map projects/ng-aquila/src/shared-styles/compatibility/${file}.scss dist/ng-aquila/css/compatibility/${file}.css`,
+          `sass --no-source-map ${SILENCE_DEPRECATIONS} projects/ng-aquila/src/shared-styles/compatibility/${file}.scss dist/ng-aquila/css/compatibility/${file}.css`,
           {
             stdio: 'inherit',
           },

@@ -207,6 +207,7 @@ export class NxSwitcherComponent
   /**
    * Whether the style for a dark background is used.
    * @deprecated Use `inverse` instead. Kept for backwards compatibility.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     this._negative.set(coerceBooleanProperty(value));

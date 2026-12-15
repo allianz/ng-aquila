@@ -131,6 +131,7 @@ export class NxRadioToggleComponent
   /**
    * @deprecated use ariaLabel or ariaLabelledby instead
    * Sets the name used for accessibility.
+   * @deletion-target 23.0.0
    */
   @Input() set name(value: string) {
     if (this._ariaLabel !== value) {
@@ -181,6 +182,7 @@ export class NxRadioToggleComponent
   /**
    * Sets the modifiers for the component.
    * @deprecated use `inverse` for negative styling and `size` for the small variant instead.
+   * @deletion-target 23.0.0
    */
   @Input('variant') set style(value: string) {
     this._variantClasses.set(mapClassNames(value, [], MAPPING));

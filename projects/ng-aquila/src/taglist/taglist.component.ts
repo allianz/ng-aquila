@@ -24,6 +24,7 @@ import { NxTaglist, TAGLIST } from './taglist-interface';
 
 /**
  * @deprecated Use `nx-tag` components standalone or `nx-tag-group` instead.
+ * @deletion-target 23.0.0
  */
 @Component({
   selector: 'nx-taglist',

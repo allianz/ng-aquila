@@ -10,7 +10,10 @@
   $breakpoint-names: map.keys($breakpoints)
 ) {
   $n: list.index($breakpoint-names, $name);
-  @return if($n < list.length($breakpoint-names), list.nth($breakpoint-names, $n + 1), null);
+  @if $n < list.length($breakpoint-names) {
+    @return list.nth($breakpoint-names, $n + 1);
+  }
+  @return null;
 }
 
 // Minimum breakpoint width. Null for the smallest (first) breakpoint.
@@ -19,7 +22,10 @@
 //    376px
 @function breakpoint-min($name, $breakpoints: $grid-breakpoints) {
   $min: map.get($breakpoints, $name);
-  @return if($min != 0, $min, null);
+  @if $min != 0 {
+    @return $min;
+  }
+  @return null;
 }
 
 // Maximum breakpoint width. Null for the largest (last) breakpoint.
@@ -28,7 +34,10 @@
 //    767px
 @function breakpoint-max($name, $breakpoints: $grid-breakpoints) {
   $next: breakpoint-next($name, $breakpoints);
-  @return if($next, breakpoint-min($next, $breakpoints) - 1px, null);
+  @if $next {
+    @return breakpoint-min($next, $breakpoints) - 1px;
+  }
+  @return null;
 }
 
 // Returns a blank string if smallest breakpoint, otherwise returns the name with a dash infront.
@@ -39,7 +48,10 @@
 //    >> breakpoint-infix(sm, (xs: 0, sm: 376px, md: 768px))
 //    "-sm"
 @function breakpoint-infix($name, $breakpoints: $grid-breakpoints) {
-  @return if(breakpoint-min($name, $breakpoints) == null, '', '-#{$name}');
+  @if breakpoint-min($name, $breakpoints) == null {
+    @return '';
+  }
+  @return '-#{$name}';
 }
 
 // Media of at least the minimum breakpoint width. No query for the smallest breakpoint.

@@ -243,6 +243,7 @@ export class NxSliderComponent
   /**
    * Whether the negative set of styles is applied (Default: 'false').
    * @deprecated Use `inverse` instead. Kept for backwards compatibility.
+   * @deletion-target 23.0.0
    */
   @Input() set negative(value: BooleanInput) {
     this._negative.set(coerceBooleanProperty(value));

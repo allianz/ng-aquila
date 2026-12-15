@@ -9,5 +9,6 @@ export type NxCheckboxIndicatorColorScheme = 'default' | 'on-selection';
  * @deprecated Use {@link NxRadioIndicatorColorScheme} or
  * {@link NxCheckboxIndicatorColorScheme} instead, which each list the schemes their own
  * indicator renders.
+ * @deletion-target 23.0.0
  */
 export type NxSelectionIndicatorColorScheme = 'default' | 'on-selection';
