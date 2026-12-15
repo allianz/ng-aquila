@@ -19,6 +19,7 @@ export class NxvThemeSwitcherComponent {
 
   readonly selectedTheme = model.required<Theme>();
   readonly selectedGridType = model<'default' | 'functional'>('default');
+  readonly focusAlwaysVisible = model(false);
 
   private readonly _themeSwitcherService = inject(ThemeSwitcherService);
   readonly isThemeLoading = this._themeSwitcherService.isThemeLoading;
@@ -34,5 +35,9 @@ export class NxvThemeSwitcherComponent {
 
   selectGridType(gridType: 'default' | 'functional') {
     this.selectedGridType.set(gridType);
+  }
+
+  toggleFocusAlwaysVisible() {
+    this.focusAlwaysVisible.update((alwaysVisible) => !alwaysVisible);
   }
 }

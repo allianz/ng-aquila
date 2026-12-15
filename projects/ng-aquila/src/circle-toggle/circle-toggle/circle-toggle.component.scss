@@ -34,7 +34,8 @@
 }
 
 // ARIA
-:host .nx-circle-toggle__input.cdk-keyboard-focused + .nx-circle-toggle__label {
+:host .nx-circle-toggle__input.cdk-keyboard-focused + .nx-circle-toggle__label,
+:host(.nx-focus-always-visible.cdk-focused) .nx-circle-toggle__label {
   ::ng-deep .nx-toggle-circle__icon-wrapper,
   ::ng-deep .nx-toggle-circle__check-focus {
     @include focus-style;

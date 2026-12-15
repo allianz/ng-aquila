@@ -134,7 +134,8 @@ $arrow-size: 1.5 * nx-spacer(3xs);
     }
   }
 
-  &.cdk-keyboard-focused::before {
+  &.cdk-keyboard-focused::before,
+  :host(.nx-focus-always-visible) &.cdk-focused::before {
     border-color: v(slider-handle-focus-border-color);
     @include focus-style;
   }

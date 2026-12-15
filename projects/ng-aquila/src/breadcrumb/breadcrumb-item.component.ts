@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -18,6 +19,7 @@ import {
     class: 'nx-breadcrumb-item',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxBreadcrumbItemComponent implements OnDestroy, AfterViewInit {
   constructor(

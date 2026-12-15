@@ -338,7 +338,8 @@ label {
   }
 }
 
-input.cdk-keyboard-focused + label {
+input.cdk-keyboard-focused + label,
+:host(.nx-focus-always-visible.cdk-focused) label {
   @include focus-style;
 }
 

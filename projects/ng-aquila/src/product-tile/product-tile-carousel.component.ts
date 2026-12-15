@@ -1,4 +1,5 @@
 import { NxIconButtonComponent, NxPlainButtonComponent } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
 import {
   afterNextRender,
@@ -53,6 +54,7 @@ const SCROLL_SETTLE_DURATION = 120;
     '[class.can-scroll-forward]': '_canScrollForward()',
     '[class.is-scrolling]': '_isScrolling()',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxProductTileCarouselComponent {
   protected readonly _intl = inject(NxProductTileCarouselIntl);

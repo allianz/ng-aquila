@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
@@ -25,6 +26,7 @@ import {
     '[class.is-elevated]': 'elevated()',
   },
   imports: [],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxCardComponent implements OnDestroy, AfterViewInit {
   constructor(

@@ -555,6 +555,22 @@ describe('NxTileComponent', () => {
     });
   });
 
+  describe('focus', () => {
+    it('keeps the tile focused while its label holds focus', () => {
+      ({ fixture } = createComponent(TileTestComponent));
+      const tile: HTMLElement = fixture.nativeElement.querySelector('nx-tile');
+      tile.querySelector('label')!.focus();
+      expect(tile.classList).toContain('cdk-focused');
+    });
+
+    it('does not make the label of a disabled tile focusable', () => {
+      ({ fixture, testInstance } = createComponent(TileTestComponent));
+      testInstance.disabled.set(true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('label').hasAttribute('tabindex')).toBe(false);
+    });
+  });
+
   describe('content projection', () => {
     it('should project content for tile label and hint', () => {
       ({ fixture, testInstance, tileInstances } = createComponent(

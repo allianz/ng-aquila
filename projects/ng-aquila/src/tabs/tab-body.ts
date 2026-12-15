@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
@@ -27,6 +28,7 @@ import { NxTabGroupBase } from './tab-group-base';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./tab-body.scss'],
   standalone: true,
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTabBodyComponent implements OnInit, OnDestroy, OnChanges, AfterViewInit {
   @ViewChild('outlet', { static: true, read: ViewContainerRef }) _outlet!: ViewContainerRef;

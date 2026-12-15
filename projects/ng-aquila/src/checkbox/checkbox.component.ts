@@ -1,4 +1,5 @@
 import { NxErrorComponent, NxLabelComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { ErrorStateMatcher, IdGenerationService } from '@allianz/ng-aquila/utils';
@@ -360,6 +361,7 @@ export class NxCheckboxGroupComponent
     },
   ],
   imports: [NxIconModule, CdkObserveContent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxCheckboxComponent
   implements
@@ -596,12 +598,14 @@ export class NxCheckboxComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this._nativeInput);
+    this._focusMonitor.monitor(this._elementRef, true);
   }
 
   ngOnDestroy(): void {
     this._destroyed.next();
     this._destroyed.complete();
     this._focusMonitor.stopMonitoring(this._nativeInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
   }
 
   private _setIndeterminate(value: boolean) {

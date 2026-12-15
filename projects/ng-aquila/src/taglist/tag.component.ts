@@ -1,4 +1,5 @@
 import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
@@ -132,6 +133,7 @@ export class NxTagGroupComponent implements ControlValueAccessor, NxAbstractCont
   },
   providers: [{ provide: NxAbstractControl, useExisting: forwardRef(() => NxTagComponent) }],
   imports: [NxIconModule, NxButtonModule, NgTemplateOutlet],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTagComponent implements OnDestroy, NxAbstractControl {
   intl = inject(NxTagIntl);
@@ -139,6 +141,7 @@ export class NxTagComponent implements OnDestroy, NxAbstractControl {
   readonly tagList = inject(TAGLIST, { optional: true });
   readonly id = inject(IdGenerationService).nextId('nx-tag');
   private readonly _input = viewChild<ElementRef>('input');
+  private readonly _label = viewChild<ElementRef<HTMLElement>>('label');
   private _lastInputNativeElement: HTMLElement | undefined = undefined;
 
   /** Whether the tag should be readonly. */
@@ -231,6 +234,14 @@ export class NxTagComponent implements OnDestroy, NxAbstractControl {
         // backwards compatibility for taglist
       } else if (this.tagList) {
         this._focusMonitor.monitor(this._elementRef);
+      }
+    });
+
+    effect((onCleanup) => {
+      const label = this._label();
+      if (label) {
+        this._focusMonitor.monitor(label);
+        onCleanup(() => this._focusMonitor.stopMonitoring(label));
       }
     });
   }

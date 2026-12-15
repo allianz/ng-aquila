@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxViewportService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
@@ -43,6 +44,7 @@ import {
     '[class.scrollable]': 'scrollable',
   },
   imports: [NxTabScrollIndicator],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTabNavBarComponent extends NxScrollableTabBar {
   @ViewChild('tabsList') scrollableTabsList!: ElementRef<HTMLElement>;

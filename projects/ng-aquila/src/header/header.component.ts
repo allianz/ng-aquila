@@ -1,4 +1,5 @@
 import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
@@ -39,6 +40,7 @@ export class NxHeaderRowDirective {}
     '[class.nx-header--single-row]': '_headerRows.length === 0',
   },
   standalone: true,
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxHeaderComponent {
   @ContentChildren(NxHeaderRowDirective) _headerRows!: QueryList<NxHeaderRowDirective>;

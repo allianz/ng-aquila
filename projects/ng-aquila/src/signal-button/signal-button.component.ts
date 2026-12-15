@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxStatusIconComponent } from '@allianz/ng-aquila/icon';
 import {
   NxPopoverModule,
@@ -45,6 +46,7 @@ export type NxSignalButtonSize = 's' | 'm';
   },
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxPopoverModule, NxStatusIconComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSignalButtonComponent {
   private _popoverDirection: PopoverDirection = 'bottom';

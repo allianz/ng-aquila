@@ -388,7 +388,8 @@ $bordered-without-right: $border-width 0 $border-width $border-width;
 }
 
 // focus style
-.nx-radio-toggle__input.cdk-keyboard-focused + .nx-radio-toggle__label-container {
+.nx-radio-toggle__input.cdk-keyboard-focused + .nx-radio-toggle__label-container,
+:host(.nx-focus-always-visible.cdk-focused) .nx-radio-toggle__label-container {
   @include focus-style;
   z-index: 1; // otherwise the right box shadown is not shown
 }

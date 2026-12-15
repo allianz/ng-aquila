@@ -76,6 +76,7 @@
   }
 }
 
-.nx-video__play-button.cdk-keyboard-focused {
+.nx-video__play-button.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-video__play-button.cdk-focused {
   @include focus-style;
 }

@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { ENTER, SPACE } from '@angular/cdk/keycodes';
@@ -31,6 +32,7 @@ const visibilityIcons = {
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxPasswordToggleComponent implements AfterViewInit, OnDestroy {
   /** Input element using the toggle functionality. */

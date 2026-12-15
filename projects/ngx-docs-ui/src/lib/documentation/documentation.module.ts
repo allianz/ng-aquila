@@ -1,12 +1,13 @@
 import { NxErrorModule } from '@allianz/ng-aquila/base';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NX_FOCUS_OPTIONS } from '@allianz/ng-aquila/config/focus';
 import { NxHeaderModule } from '@allianz/ng-aquila/header';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxLinkModule } from '@allianz/ng-aquila/link';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { CommonModule } from '@angular/common';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ModuleWithProviders, NgModule } from '@angular/core';
+import { inject, ModuleWithProviders, NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   ActivatedRouteSnapshot,
@@ -36,6 +37,7 @@ import { createViewerRoutes } from './routes';
 import { NxvSearchInputModule } from './search-input/search-input.module';
 import { NxvTableOfContentsModule } from './table-of-contents/table-of-contents.module';
 import { NxvThemeSwitcherModule } from './theme-switcher/theme-switcher.module';
+import { ThemeSwitcherService } from './theme-switcher/theme-switcher.service';
 
 class DestroyComponentPageRouteReuseStrategy extends BaseRouteReuseStrategy {
   shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
@@ -100,6 +102,12 @@ export class NxvDocumentationModule {
         { provide: RouteReuseStrategy, useClass: DestroyComponentPageRouteReuseStrategy },
         { provide: ROUTES, useValue: createViewerRoutes(args), multi: true },
         { provide: NXV_FOOTER, useValue: args.footerComponent },
+        {
+          provide: NX_FOCUS_OPTIONS,
+          useFactory: () => ({
+            alwaysVisible: inject(ThemeSwitcherService).focusAlwaysVisible.asReadonly(),
+          }),
+        },
       ],
     };
   }

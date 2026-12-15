@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusableOption, FocusMonitor } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
 import {
@@ -56,6 +57,7 @@ import { NxTreeNodeOutletDirective } from './outlet';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: CdkTree, useExisting: NxTreeComponent }],
   imports: [NxTreeNodeOutletDirective],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTreeComponent<T> extends CdkTree<T> implements OnDestroy, OnInit {
   private readonly _cdr = inject(ChangeDetectorRef);

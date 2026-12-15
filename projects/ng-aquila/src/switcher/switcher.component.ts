@@ -1,4 +1,5 @@
 import { NxErrorComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { ErrorStateMatcher, IdGenerationService } from '@allianz/ng-aquila/utils';
@@ -88,6 +89,7 @@ export type LABEL_SIZE = 'small' | 'large';
       useExisting: forwardRef(() => NxSwitcherComponent),
     },
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSwitcherComponent
   implements
@@ -269,6 +271,7 @@ export class NxSwitcherComponent
   }
 
   private readonly injector = inject(Injector);
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   ngOnInit(): void {
     this.ngControl = this.injector.get(NgControl, null);
@@ -276,6 +279,7 @@ export class NxSwitcherComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this._nativeInput);
+    this._focusMonitor.monitor(this._elementRef, true);
     this._errorChildren.changes
       .pipe(
         startWith(null),
@@ -290,6 +294,7 @@ export class NxSwitcherComponent
 
   ngOnDestroy(): void {
     this._focusMonitor.stopMonitoring(this._nativeInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
     this._destroyed.next();
     this._destroyed.complete();
   }

@@ -18,7 +18,7 @@ function escape(text: string) {
   return text.replace(/"/g, '&quot;');
 }
 // Text in an Angular template must not start interpolation, block syntax or a tag.
-const textEntities: Record<string, string> = {
+const textEntities: { [key: string]: string } = {
   '&': '&amp;',
   '<': '&lt;',
   '>': '&gt;',

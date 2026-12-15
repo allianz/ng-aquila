@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
   booleanAttribute,
@@ -30,6 +31,7 @@ import { NX_MULTI_PROGRESS_INDICATOR } from './multi-progress-indicator-types';
     '[attr.aria-current]': '_isCurrent() ? "step" : null',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxMultiProgressStepComponent {
   private readonly _parent = inject(NX_MULTI_PROGRESS_INDICATOR);

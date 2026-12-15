@@ -60,7 +60,8 @@
   pointer-events: none;
 }
 
-:host(:has(.nx-product-tile__input:focus-visible))::after {
+:host(:has(.nx-product-tile__input:focus-visible))::after,
+:host(.nx-focus-always-visible:has(.nx-product-tile__input:focus))::after {
   @include focus-style-inset;
 }
 

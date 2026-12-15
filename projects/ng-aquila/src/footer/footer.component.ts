@@ -1,4 +1,5 @@
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NX_GRID_TYPE } from '@allianz/ng-aquila/grid-type';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -93,6 +94,7 @@ export class NxFooterLinkDirective implements OnDestroy, AfterViewInit {
     '[class.nx-footer--max-width-content]': '_maxWidthContent()',
   },
   imports: [NxFooterCopyrightDirective],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxFooterComponent {
   private readonly _defaultOptions = inject(FOOTER_DEFAULT_OPTIONS, { optional: true });

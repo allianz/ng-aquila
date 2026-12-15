@@ -19,7 +19,7 @@
 <label
   [id]="labelId"
   [attr.for]="inputId"
-  tabindex="-1"
+  [attr.tabindex]="disabled ? null : -1"
   class="nx-radio__label"
   [class.has-label]="labelHasContent"
 >

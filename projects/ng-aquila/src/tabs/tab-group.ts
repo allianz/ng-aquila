@@ -5,6 +5,7 @@ import {
 } from '@allianz/ng-aquila/accordion';
 import { NxPlainButtonComponent } from '@allianz/ng-aquila/button';
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
 import { IdGenerationService, NxBreakpoints, NxViewportService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor, InteractivityChecker, LiveAnnouncer } from '@angular/cdk/a11y';
@@ -77,6 +78,7 @@ export class NxTabChangeEvent {
     NxPlainButtonComponent,
     NxIconComponent,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTabGroupComponent
   implements NxTabGroupBase, OnDestroy, AfterViewInit, AfterContentInit, AfterContentChecked

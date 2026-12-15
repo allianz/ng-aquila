@@ -124,7 +124,8 @@
   }
 }
 
-::ng-deep .nx-header__link.cdk-keyboard-focused {
+::ng-deep .nx-header__link.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) ::ng-deep .nx-header__link.cdk-focused {
   @include focus-style;
   border-radius: v(header-link-focus-border-radius);
 }

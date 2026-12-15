@@ -56,4 +56,16 @@
       </button>
     </nx-context-menu-group>
   }
+  <nx-divider />
+  <nx-context-menu-group label="Focus">
+    <button
+      nxContextMenuItem
+      selectable="multi"
+      [selected]="focusAlwaysVisible()"
+      type="button"
+      (click)="toggleFocusAlwaysVisible()"
+    >
+      Always show focus
+    </button>
+  </nx-context-menu-group>
 </nx-context-menu>

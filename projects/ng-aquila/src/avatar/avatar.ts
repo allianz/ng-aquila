@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import {
   NX_INDICATOR_CONTEXT,
   NxIndicatorContext,
@@ -66,6 +67,7 @@ const NX_AVATAR_INDICATOR_SIZES: Readonly<Record<NxAvatarSize, NxIndicatorSize>>
     '[class]': '_avatarClass()',
   },
   standalone: true,
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxAvatarComponent implements OnDestroy, AfterViewInit, NxIndicatorContext {
   private readonly _size = signal<NxAvatarSize>('medium');

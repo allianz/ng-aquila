@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusableOption, FocusMonitor, FocusOrigin } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
@@ -23,6 +24,7 @@ import { Subject } from 'rxjs';
   },
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxNotificationPanelItemComponent implements FocusableOption, OnDestroy, AfterViewInit {
   @Input() set read(value: BooleanInput) {

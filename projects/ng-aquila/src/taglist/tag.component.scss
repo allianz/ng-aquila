@@ -200,11 +200,13 @@ input {
 }
 
 // old focus styles
-:host.cdk-keyboard-focused {
+:host.cdk-keyboard-focused,
+:host(.nx-focus-always-visible).cdk-focused {
   @include focus-style;
 }
 
-:host:has(.cdk-keyboard-focused) {
+:host:has(.cdk-keyboard-focused),
+:host(.nx-focus-always-visible):has(.cdk-focused) {
   label.nx-tag-content {
     @include focus-style;
   }

@@ -1,5 +1,6 @@
 import { NxErrorComponent, NxLabelInfoDirective } from '@allianz/ng-aquila/base';
 import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { getOverlayOffsetYForOutlineAppearance } from '@allianz/ng-aquila/dropdown';
 import {
   AppearanceType,
@@ -183,6 +184,7 @@ export class NxTimefieldControl implements NxFormfieldControl<string> {
     NxRadioToggleModule,
     OverlayModule,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTimefieldComponent
   implements

@@ -23,7 +23,8 @@
   // don't show inner dotted border on firefox
   outline: 0;
 
-  &.cdk-keyboard-focused {
+  &.cdk-keyboard-focused,
+  :host(.nx-focus-always-visible) &.cdk-focused {
     @include focus-style;
     border-radius: nx-border-radius(s);
   }

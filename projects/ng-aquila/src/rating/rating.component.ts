@@ -1,4 +1,5 @@
 import { NxErrorComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { ErrorStateMatcher, IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
@@ -64,6 +65,7 @@ export type RatingSize = 's' | 'm' | 'l';
     '[style.--iconColor]': 'iconColor',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxRatingComponent
   implements ControlValueAccessor, DoCheck, OnInit, AfterViewInit, OnDestroy
@@ -222,6 +224,8 @@ export class NxRatingComponent
   /** @docs-private */
   @ViewChildren('input') radioInputs!: QueryList<ElementRef>;
 
+  @ViewChildren('label') private readonly _labels!: QueryList<ElementRef<HTMLElement>>;
+
   protected _onTouchedCallback: () => void = () => {};
   private _onChangeCallback: (option: any) => any = (option: any) => {};
 
@@ -248,10 +252,12 @@ export class NxRatingComponent
 
   ngAfterViewInit(): void {
     this.radioInputs.forEach((input) => this._focusMonitor.monitor(input));
+    this._labels.forEach((label) => this._focusMonitor.monitor(label));
   }
 
   ngOnDestroy(): void {
     this.radioInputs.forEach((input) => this._focusMonitor.stopMonitoring(input));
+    this._labels.forEach((label) => this._focusMonitor.stopMonitoring(label));
   }
 
   /** Whether the given rating is selected. */

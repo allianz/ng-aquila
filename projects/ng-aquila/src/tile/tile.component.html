@@ -14,7 +14,7 @@
   (click)="toggleSelection($event)"
 />
 
-<label [for]="id" class="nx-tile__content-wrapper">
+<label [for]="id" class="nx-tile__content-wrapper" [attr.tabindex]="disabled() ? null : -1">
   @if (icon()) {
     <div class="nx-tile__icon">
       <nx-icon aria-hidden="true" [name]="icon()"></nx-icon>

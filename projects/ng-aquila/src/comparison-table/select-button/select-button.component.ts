@@ -1,4 +1,5 @@
 import { NxButtonBase } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
   ChangeDetectionStrategy,
@@ -26,6 +27,7 @@ import { NxComparisonTableCell } from '../cell/cell.component';
     '[class.nx-button]': 'true',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxComparisonTableSelectButton extends NxButtonBase implements OnDestroy {
   protected readonly _cell = inject(NxComparisonTableCell);

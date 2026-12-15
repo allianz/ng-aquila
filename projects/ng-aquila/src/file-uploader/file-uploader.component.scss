@@ -142,6 +142,7 @@
   display: block;
 }
 
-.nx-file-uploader--file-row.cdk-keyboard-focused {
+.nx-file-uploader--file-row.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-file-uploader--file-row.cdk-focused {
   @include focus-style;
 }

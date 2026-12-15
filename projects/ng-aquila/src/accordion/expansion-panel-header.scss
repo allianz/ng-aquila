@@ -318,7 +318,8 @@ $extra-light-header-title-margin-after: 8px;
 }
 
 // a11y styles
-:host.cdk-keyboard-focused {
+:host.cdk-keyboard-focused,
+:host(.nx-focus-always-visible).cdk-focused {
   .nx-expansion-panel__header-content {
     @include focus-style;
     z-index: 1; // otherwise top border of next panel is displayed in focused element

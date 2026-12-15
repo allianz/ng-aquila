@@ -33,7 +33,8 @@
   display: inline-flex;
 }
 
-:host.cdk-keyboard-focused .nx-breadcrumb-item__text {
+:host.cdk-keyboard-focused .nx-breadcrumb-item__text,
+:host(.nx-focus-always-visible).cdk-focused .nx-breadcrumb-item__text {
   @include focus-style();
   border-radius: nx-border-radius(s);
 }

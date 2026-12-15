@@ -84,10 +84,11 @@
     display: flex; // get icons aligned with text
     align-items: flex-start; // align with the top
   }
+}
 
-  &.cdk-keyboard-focused a {
-    border-radius: v(footer-link-keyboard-focus-radius);
-    outline: 0;
-    @include focus-style;
-  }
+:host ::ng-deep .nx-footer__link.cdk-keyboard-focused a,
+:host(.nx-focus-always-visible) ::ng-deep .nx-footer__link.cdk-focused a {
+  border-radius: v(footer-link-keyboard-focus-radius);
+  outline: 0;
+  @include focus-style;
 }

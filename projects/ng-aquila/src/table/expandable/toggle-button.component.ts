@@ -1,4 +1,5 @@
 import { NxPlainButtonComponent } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -38,6 +39,7 @@ export interface NxExpandable {
   styleUrls: ['./toggle-button.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule, NxPlainButtonComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxToggleButtonComponent implements AfterViewInit, OnDestroy {
   readonly _expanded = signal(false);

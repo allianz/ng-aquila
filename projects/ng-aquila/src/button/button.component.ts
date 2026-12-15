@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxTriggerButton } from '@allianz/ng-aquila/overlay';
 import { NxSpinnerComponent } from '@allianz/ng-aquila/spinner';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
@@ -26,6 +27,7 @@ import { NxButtonBase } from './button-base';
   },
   standalone: true,
   imports: [NxSpinnerComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxButtonComponent extends NxButtonBase {
   constructor() {

@@ -228,7 +228,8 @@ nx-radio-toggle {
     color: ButtonText;
   }
 
-  &.cdk-keyboard-focused {
+  &.cdk-keyboard-focused,
+  :host(.nx-focus-always-visible) &.cdk-focused {
     border-radius: nx-border-radius(s);
     @include focus-style;
   }

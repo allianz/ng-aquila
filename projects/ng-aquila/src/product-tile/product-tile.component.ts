@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxPriceSize } from '@allianz/ng-aquila/price';
 import {
   NxRadioIndicatorColorScheme,
@@ -75,6 +76,7 @@ function resolveSurface(
     '[class.is-selected]': 'selected()',
     '[class.has-error]': '_errorState()',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxProductTileComponent implements NxProductTileCarouselItem {
   /** Unique id, used to tie the selection control to the tile's title. */

@@ -201,7 +201,8 @@ nx-icon {
 }
 
 // ARIA
-:host .nx-switcher__input.cdk-keyboard-focused + .nx-switcher__control .nx-switcher__toggle {
+:host .nx-switcher__input.cdk-keyboard-focused + .nx-switcher__control .nx-switcher__toggle,
+:host(.nx-focus-always-visible.cdk-focused) .nx-switcher__toggle {
   @include focus-style;
 }
 

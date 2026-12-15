@@ -698,6 +698,10 @@ $shift: round(calc(var(--ct-page) * (100% + var(--ct-gap)) + var(--ct-pan)), 1px
       box-shadow: v(comparison-table-nav-button-box-shadow);
     }
 
+    @at-root :host(.nx-focus-always-visible) .nx-comparison-table__nav-button.cdk-focused {
+      @include focus-style;
+    }
+
     // Centred on the peek sliver they page towards, independent of the button width.
     &--prev {
       inset-inline-start: calc(-1 * var(--ct-peek-center, 0px));
@@ -744,7 +748,9 @@ $shift: round(calc(var(--ct-page) * (100% + var(--ct-gap)) + var(--ct-pan)), 1px
   }
 
   ::ng-deep .nx-comparison-table__toggle-section-header-cell.cdk-keyboard-focused,
-  ::ng-deep .nx-comparison-table__toggle-section-header-cell:focus-visible {
+  ::ng-deep .nx-comparison-table__toggle-section-header-cell:focus-visible,
+  &.nx-focus-always-visible ::ng-deep .nx-comparison-table__toggle-section-header-cell.cdk-focused,
+  &.nx-focus-always-visible ::ng-deep .nx-comparison-table__toggle-section-header-cell:focus {
     .nx-comparison-table__sticky-banner {
       @include focus-style;
     }
@@ -819,6 +825,12 @@ $shift: round(calc(var(--ct-page) * (100% + var(--ct-gap)) + var(--ct-pan)), 1px
     }
 
     &.cdk-keyboard-focused .nx-comparison-table__sticky-banner {
+      @include focus-style;
+    }
+
+    @at-root :host(.nx-focus-always-visible)
+        .nx-comparison-table__group-expansion-cell.cdk-focused
+        .nx-comparison-table__sticky-banner {
       @include focus-style;
     }
 

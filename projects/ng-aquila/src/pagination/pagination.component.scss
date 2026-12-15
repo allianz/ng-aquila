@@ -179,7 +179,12 @@ nx-icon.nx-pagination__arrow {
 .nx-pagination-compact__next.cdk-keyboard-focused,
 .nx-pagination__link.cdk-keyboard-focused,
 .nx-pagination--icon.cdk-keyboard-focused,
-.nx-pagination--number.cdk-keyboard-focused {
+.nx-pagination--number.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-pagination-compact__previous.cdk-focused,
+:host(.nx-focus-always-visible) .nx-pagination-compact__next.cdk-focused,
+:host(.nx-focus-always-visible) .nx-pagination__link.cdk-focused,
+:host(.nx-focus-always-visible) .nx-pagination--icon.cdk-focused,
+:host(.nx-focus-always-visible) .nx-pagination--number.cdk-focused {
   @include focus-style;
   border-radius: nx-border-radius(s);
 }

@@ -158,7 +158,8 @@
 
 // Focus Styles
 // not:(.is-disabled) is needed because if you click on a disabled link and then press an arrow key the disabled tab gets focused.
-:host ::ng-deep .nx-tab-link:not(.is-disabled).cdk-keyboard-focused {
+:host ::ng-deep .nx-tab-link:not(.is-disabled).cdk-keyboard-focused,
+:host(.nx-focus-always-visible) ::ng-deep .nx-tab-link:not(.is-disabled).cdk-focused {
   &::after {
     content: '';
     display: block;

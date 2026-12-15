@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import {
   NxDropdownComponent,
   NxDropdownModule,
@@ -108,6 +109,7 @@ export interface NxPhoneInputParsedValue {
     '[attr.aria-labelledby]': '_ariaLabelledBy',
   },
   imports: [NxDropdownModule, FormsModule, NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxPhoneInputComponent
   implements

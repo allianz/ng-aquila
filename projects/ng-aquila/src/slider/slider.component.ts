@@ -1,5 +1,6 @@
 import { NxErrorComponent, NxLabelComponent } from '@allianz/ng-aquila/base';
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { clamp, ErrorStateMatcher, IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
@@ -84,6 +85,7 @@ const VALUE_MARGIN = 4;
     '[class.nx-a1-slider]': '_a1Enabled()',
   },
   imports: [NgStyle, NxLabelComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSliderComponent
   implements ControlValueAccessor, AfterViewInit, OnInit, DoCheck, OnDestroy

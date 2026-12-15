@@ -1,4 +1,5 @@
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { MappedStyles } from '@allianz/ng-aquila/core';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
@@ -55,6 +56,7 @@ const DEFAULT_CLASSES = ['nx-link'];
     '[class.nx-link--subtle]': 'prominence() === "subtle"',
   },
   standalone: true,
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxLinkComponent
   extends MappedStyles

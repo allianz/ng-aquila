@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -19,6 +20,7 @@ import { NxSidepanelComponent } from './sidepanel';
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSidepanelCloseButtonComponent implements OnDestroy, AfterViewInit {
   _toggle() {

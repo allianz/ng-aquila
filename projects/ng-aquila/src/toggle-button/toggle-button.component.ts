@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -29,6 +30,7 @@ import { NxToggleButtonGroupComponent } from './toggle-button-group.component';
     '[class.can-interact]': '!_isDisabled() && !_isReadonly()',
     '[class.is-negative]': '_group.negative()',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxToggleButtonComponent implements OnInit, OnDestroy {
   /** Id of the toggle button. */

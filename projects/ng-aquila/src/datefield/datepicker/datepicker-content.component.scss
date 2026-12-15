@@ -54,7 +54,8 @@ $calendar-min-height-mobile: calc(
   }
 }
 
-.nx-datepicker-close.cdk-keyboard-focused {
+.nx-datepicker-close.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-datepicker-close.cdk-focused {
   @include focus-style;
   border-radius: nx-border-radius(s);
 }

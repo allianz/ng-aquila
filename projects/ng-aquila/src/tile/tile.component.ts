@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
   NxCheckboxIndicatorComponent,
@@ -49,6 +50,7 @@ export type NxTileLayout = 'horizontal' | 'vertical';
     '[attr.role]': "'group'",
     '[attr.aria-disabled]': 'disabled() || readonly() || null',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxTileComponent implements OnInit, OnDestroy {
   protected readonly inputElement = viewChild.required<HTMLInputElement>('tileInput');

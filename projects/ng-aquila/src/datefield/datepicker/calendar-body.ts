@@ -6,6 +6,7 @@
  * found in the LICENSE file at https://angular.io/license
  */
 
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
   afterNextRender,
@@ -55,6 +56,7 @@ export class NxCalendarCell {
   exportAs: 'nxCalendarBody',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxCalendarBodyComponent implements AfterViewInit, OnDestroy, AfterViewChecked {
   /** The label for the table. (e.g. "Jan 2017"). */

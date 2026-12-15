@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { ENTER, SPACE } from '@angular/cdk/keycodes';
@@ -31,6 +32,7 @@ import { NxSortHeaderIntl } from './sort-header-intl';
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSortHeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   /** Sets the key of this sort header. */

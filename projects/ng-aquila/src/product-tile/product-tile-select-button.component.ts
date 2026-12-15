@@ -1,4 +1,5 @@
 import { NxButtonBase } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 
@@ -23,6 +24,7 @@ import { provideSlotSurface } from './product-tile-content.directive';
     '[attr.aria-describedby]': '_tile?._headlineIds() ?? null',
     '(click)': '_tile?._toggleSelection()',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxProductTileSelectButton extends NxButtonBase {
   protected readonly _tile = inject(NxProductTileComponent, { optional: true });

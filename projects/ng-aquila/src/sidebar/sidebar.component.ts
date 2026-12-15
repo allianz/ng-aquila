@@ -1,4 +1,5 @@
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Direction, Directionality } from '@angular/cdk/bidi';
@@ -54,6 +55,7 @@ export type NxSidebarColorScheme = 'default' | 'emphasis';
     '[class.nx-sidebar--emphasis]': "colorScheme() === 'emphasis'",
   },
   imports: [],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSidebarComponent implements AfterViewInit, OnDestroy, OnInit {
   @ViewChild('resizeHandle') _resizeHandle!: ElementRef;

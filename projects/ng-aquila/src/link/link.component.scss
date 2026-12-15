@@ -95,7 +95,8 @@
 }
 
 // focus styling
-:host.cdk-keyboard-focused ::ng-deep a {
+:host.cdk-keyboard-focused ::ng-deep a,
+:host(.nx-focus-always-visible).cdk-focused ::ng-deep a {
   border-radius: nx-border-radius(s);
   outline: 0;
   @include focus-style;

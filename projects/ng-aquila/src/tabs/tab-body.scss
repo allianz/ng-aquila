@@ -7,7 +7,8 @@
     outline: none;
   }
 
-  &.cdk-keyboard-focused {
+  &.cdk-keyboard-focused,
+  &.nx-focus-always-visible.cdk-focused {
     @include focus-style;
     border-radius: nx-border-radius(s);
   }

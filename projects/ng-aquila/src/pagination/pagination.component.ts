@@ -1,5 +1,6 @@
 import { NxButtonComponent } from '@allianz/ng-aquila/button';
 import { ALLIANZ_ONE, AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
@@ -55,6 +56,7 @@ export type NxPaginationControlDisplay = 'icon' | 'label' | 'hidden';
   host: {
     '[class.nx-a1-pagination]': '_a1Enabled()',
   },
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxPaginationComponent implements OnInit, AfterContentInit, AfterViewInit, OnDestroy {
   @ViewChildren('focusable') _focusableElements!: QueryList<ElementRef>;

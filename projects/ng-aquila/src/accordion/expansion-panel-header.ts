@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { ENTER, SPACE } from '@angular/cdk/keycodes';
@@ -36,6 +37,7 @@ import { NxExpansionPanelComponent } from './expansion-panel';
     '(click)': 'toggle()',
   },
   imports: [NxIconModule, CommonModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxExpansionPanelHeaderComponent implements OnDestroy, AfterViewInit {
   private readonly _destroyed = new Subject<void>();

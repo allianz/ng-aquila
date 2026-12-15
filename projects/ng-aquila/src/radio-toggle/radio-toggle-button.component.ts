@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { FocusMonitor } from '@angular/cdk/a11y';
@@ -11,8 +12,10 @@ import {
   ChangeDetectorRef,
   Component,
   computed,
+  ElementRef,
   forwardRef,
   Inject,
+  inject,
   Input,
   input,
   OnDestroy,
@@ -56,6 +59,7 @@ export class NxRadioToggleButtonChange {
     '[class.is-group-disabled]': '_radioToggleDisabled',
   },
   imports: [NxIconModule, NgClass],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxRadioToggleButtonComponent
   extends NxRadioToggleButtonBaseComponent
@@ -128,6 +132,8 @@ export class NxRadioToggleButtonComponent
   /** Unregister function for _expansionDispatcher. */
   private readonly _removeUniqueSelectionListener: () => void = () => {};
 
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
   errorMessageId = computed(() => this.radioToggle?.errorMessageId() || null);
 
   constructor(
@@ -157,6 +163,7 @@ export class NxRadioToggleButtonComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this.toggleInput);
+    this._focusMonitor.monitor(this._elementRef, true);
   }
 
   ngOnDestroy(): void {
@@ -164,6 +171,7 @@ export class NxRadioToggleButtonComponent
     this._destroyed.next();
     this._destroyed.complete();
     this._focusMonitor.stopMonitoring(this.toggleInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
   }
 
   setReadonly(value: boolean): void {

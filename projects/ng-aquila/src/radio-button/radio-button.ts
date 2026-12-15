@@ -1,4 +1,5 @@
 import { NxErrorComponent, NxLabelComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxMessageComponent } from '@allianz/ng-aquila/message';
 import { NxRadioIndicatorComponent } from '@allianz/ng-aquila/selection';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
@@ -342,6 +343,7 @@ export class NxRadioGroupComponent
     '(focus)': '_forwardFocusToInput()',
   },
   imports: [CdkObserveContent, NxRadioIndicatorComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxRadioComponent
   implements ControlValueAccessor, OnInit, AfterViewInit, OnDestroy, NxAbstractControl
@@ -501,6 +503,8 @@ export class NxRadioComponent
 
   _removeUniqueSelectionListener: () => void = () => {};
 
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
   constructor(
     @Optional() readonly radioGroup: NxRadioGroupComponent | null,
     private readonly _cdr: ChangeDetectorRef,
@@ -520,10 +524,12 @@ export class NxRadioComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this._nativeInput);
+    this._focusMonitor.monitor(this._elementRef, true);
   }
 
   ngOnDestroy(): void {
     this._focusMonitor.stopMonitoring(this._nativeInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
     this._removeUniqueSelectionListener();
   }
 

@@ -18,15 +18,18 @@
     border: none;
     background: none;
 
-    &.cdk-keyboard-focused,
-    &:focus-visible {
-      box-shadow: v(signal-button-focus-box-shadow);
-    }
     &[disabled] {
       opacity: v(signal-button-disabled-opacity);
       cursor: default;
     }
   }
+}
+
+:host .nx-signal-button__button.cdk-keyboard-focused,
+:host .nx-signal-button__button:focus-visible,
+:host(.nx-focus-always-visible) .nx-signal-button__button.cdk-focused,
+:host(.nx-focus-always-visible) .nx-signal-button__button:focus {
+  box-shadow: v(signal-button-focus-box-shadow);
 }
 
 :host(.size-s) .nx-signal-button__button {

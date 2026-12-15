@@ -47,7 +47,8 @@
     border-bottom-right-radius: v(datefield-cell-border-radius);
   }
 
-  &.cdk-keyboard-focused > .nx-calendar-body-cell-content {
+  &.cdk-keyboard-focused > .nx-calendar-body-cell-content,
+  :host(.nx-focus-always-visible) &.cdk-focused > .nx-calendar-body-cell-content {
     @include focus-style;
   }
 }
@@ -148,7 +149,8 @@
     }
   }
 
-  &.cdk-keyboard-focused {
+  &.cdk-keyboard-focused,
+  :host(.nx-focus-always-visible) &.cdk-focused {
     @include focus-style;
   }
 

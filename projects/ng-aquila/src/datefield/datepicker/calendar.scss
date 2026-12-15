@@ -35,7 +35,10 @@
 
 .nx-calendar-change-view-button.cdk-keyboard-focused,
 .nx-calendar-previous-button.cdk-keyboard-focused,
-.nx-calendar-next-button.cdk-keyboard-focused {
+.nx-calendar-next-button.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-calendar-change-view-button.cdk-focused,
+:host(.nx-focus-always-visible) .nx-calendar-previous-button.cdk-focused,
+:host(.nx-focus-always-visible) .nx-calendar-next-button.cdk-focused {
   @include focus-style;
   border-radius: nx-border-radius(s);
 }

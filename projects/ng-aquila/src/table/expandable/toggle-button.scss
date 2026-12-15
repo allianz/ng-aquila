@@ -22,7 +22,8 @@
   }
 }
 
-.nx-toggle-button.cdk-keyboard-focused {
+.nx-toggle-button.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-toggle-button.cdk-focused {
   border-radius: nx-border-radius(s);
   @include focus-style;
 }

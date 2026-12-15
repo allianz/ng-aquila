@@ -226,7 +226,8 @@
   color: v(toggle-button-a1-disabled-selected-text-color);
 }
 
-:host(.cdk-keyboard-focused) {
+:host(.cdk-keyboard-focused),
+:host(.nx-focus-always-visible.cdk-focused) {
   @include focus-style;
 }
 

@@ -17,7 +17,8 @@
     }
   }
 
-  &.cdk-keyboard-focused nx-icon {
+  &.cdk-keyboard-focused nx-icon,
+  &.nx-focus-always-visible.cdk-focused nx-icon {
     @include focus-style;
     border-radius: nx-border-radius(s);
   }

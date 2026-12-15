@@ -6,6 +6,7 @@
  * found in the LICENSE file at https://angular.io/license
  */
 import { NxButtonModule } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NX_SURFACE } from '@allianz/ng-aquila/surface';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
@@ -126,6 +127,7 @@ export const DATEPICKER_DEFAULT_OPTIONS = new InjectionToken<DatepickerDefaultOp
   exportAs: 'nxDatepickerContent',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CdkTrapFocus, NxIconModule, NxCalendarComponent, NgClass, NxButtonModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxDatepickerContentComponent<D> implements AfterViewInit, OnDestroy {
   datepicker!: NxDatepickerComponent<D>;

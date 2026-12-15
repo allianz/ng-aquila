@@ -75,7 +75,8 @@
   }
 }
 
-:host.cdk-keyboard-focused {
+:host.cdk-keyboard-focused,
+:host(.nx-focus-always-visible).cdk-focused {
   @include focus-style-inset;
   border-radius: v(action-focus-radius);
 }

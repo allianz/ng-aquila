@@ -13,6 +13,6 @@
   (click)="_onClick($event)"
 />
 
-<label class="nx-toggle-button__label" [for]="_inputId">
+<label class="nx-toggle-button__label" [for]="_inputId" [attr.tabindex]="_isDisabled() ? null : -1">
   <ng-content></ng-content>
 </label>

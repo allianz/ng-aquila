@@ -31,12 +31,13 @@
         (change)="handleChange(rating)"
       />
       <label
+        #label
         class="rating-label"
         [class.margin-s]="size === 's'"
         [class.margin-m]="size === 'm'"
         [class.margin-l]="size === 'l'"
         [attr.for]="getRadioInputId(rating)"
-        tabindex="-1"
+        [attr.tabindex]="disabled ? null : -1"
       >
         <nx-icon
           class="nx-rating__icon"

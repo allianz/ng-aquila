@@ -1,6 +1,7 @@
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import type { AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
 import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { CdkMonitorFocus, FocusMonitor, LiveAnnouncer } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
@@ -68,6 +69,7 @@ import { NxYearViewComponent } from './year-view';
     NxMultiYearViewComponent,
     NxButtonModule,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxCalendarComponent<D>
   implements AfterContentInit, AfterViewInit, OnDestroy, OnChanges

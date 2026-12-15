@@ -477,6 +477,19 @@ describe('NxCheckboxComponent', () => {
     });
   });
 
+  describe('focus', () => {
+    it('keeps the host focused while the label holds focus', () => {
+      createTestComponent(BasicCheckbox);
+      labelElement.focus();
+      expect(checkboxNativeElement).toHaveClass('cdk-focused');
+    });
+
+    it('does not make the label of a disabled checkbox focusable', () => {
+      createTestComponent(CheckboxDisabled);
+      expect(labelElement.hasAttribute('tabindex')).toBe(false);
+    });
+  });
+
   describe('safari repaint workaround', () => {
     const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 

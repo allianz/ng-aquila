@@ -117,7 +117,8 @@
 
 // Focus ring wraps the label + close button (the inner group) when the tab is
 // focused via the keyboard, without enclosing the wrapper's active underline.
-.nx-tab-header__item-group:has(.nx-tab-header__item.cdk-keyboard-focused) {
+.nx-tab-header__item-group:has(.nx-tab-header__item.cdk-keyboard-focused),
+:host(.nx-focus-always-visible) .nx-tab-header__item-group:has(.nx-tab-header__item.cdk-focused) {
   @include focus-style;
   border-radius: nx-border-radius(s);
 }

@@ -227,7 +227,10 @@
 }
 
 // focus style
-.nx-rating__input.cdk-keyboard-focused + label nx-icon {
+.nx-rating__input.cdk-keyboard-focused + label nx-icon,
+:host(.nx-focus-always-visible)
+  :is(.nx-rating__input.cdk-focused + label, label.cdk-focused)
+  nx-icon {
   @include focus-style;
   border-radius: nx-border-radius(s);
 }

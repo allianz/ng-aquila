@@ -44,7 +44,8 @@ input {
 }
 
 nx-dropdown {
-  &.cdk-keyboard-focused {
+  &.cdk-keyboard-focused,
+  :host(.nx-focus-always-visible) &.cdk-focused {
     @include focus-style();
     border-radius: 4px;
   }

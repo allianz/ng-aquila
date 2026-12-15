@@ -259,7 +259,8 @@
 }
 
 // focus styling
-:host.cdk-keyboard-focused {
+:host.cdk-keyboard-focused,
+:host(.nx-focus-always-visible).cdk-focused {
   border-radius: nx-border-radius(s);
   outline: 0;
   @include focus-style;

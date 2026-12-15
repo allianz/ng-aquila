@@ -138,7 +138,9 @@
 
 // focus styles
 :host.cdk-keyboard-focused,
-:host.cdk-keyboard-focused.nx-button--negative {
+:host.cdk-keyboard-focused.nx-button--negative,
+:host(.nx-focus-always-visible).cdk-focused,
+:host(.nx-focus-always-visible).cdk-focused.nx-button--negative {
   @include focus-style;
 }
 

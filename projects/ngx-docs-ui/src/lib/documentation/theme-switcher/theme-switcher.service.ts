@@ -17,6 +17,7 @@ export const NX_DOCS_SELECTABLE_THEMES = new InjectionToken<Theme[]>('DOCS_SELEC
 
 const LOCAL_STORAGE_KEY = 'nx-docs-selected-theme';
 const LOCAL_STORAGE_GRID_TYPE_KEY = 'nx-docs-selected-grid-type';
+const LOCAL_STORAGE_FOCUS_KEY = 'nx-docs-focus-always-visible';
 const DEFAULT_THEME_NAME = 'allianz-one-compact';
 
 @Injectable({ providedIn: 'root' })
@@ -29,6 +30,7 @@ export class ThemeSwitcherService {
   );
   readonly selectedGridType = signal<GridType>('default');
   readonly isThemeLoading = signal<boolean>(false);
+  readonly focusAlwaysVisible = signal<boolean>(this._loadFocusFromStorage());
   private readonly _hiddenThemesUnlocked = signal(false);
 
   initializeTheme(
@@ -78,6 +80,23 @@ export class ThemeSwitcherService {
     this.selectedGridType.set(newGridType);
     this._saveGridTypeToStorage(newGridType);
     this._updateUrlQueryParams(this.selectedTheme(), newGridType);
+  }
+
+  setFocusAlwaysVisible(alwaysVisible: boolean) {
+    this.focusAlwaysVisible.set(alwaysVisible);
+    try {
+      localStorage.setItem(LOCAL_STORAGE_FOCUS_KEY, String(alwaysVisible));
+    } catch {
+      // graceful if localStorage unavailable (private browsing, etc.)
+    }
+  }
+
+  private _loadFocusFromStorage(): boolean {
+    try {
+      return localStorage.getItem(LOCAL_STORAGE_FOCUS_KEY) === 'true';
+    } catch {
+      return false;
+    }
   }
 
   private _loadThemeCSS(newTheme: Theme, previousTheme?: Theme) {

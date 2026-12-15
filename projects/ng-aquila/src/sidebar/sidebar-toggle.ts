@@ -1,4 +1,5 @@
 import { NxButtonBase } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
@@ -14,6 +15,7 @@ import { NxSidebarComponent } from './sidebar.component';
     '(click)': 'toggle()',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSidebarToggleComponent extends NxButtonBase {
   private readonly _sidebar = inject(NxSidebarComponent, { optional: true, host: true });

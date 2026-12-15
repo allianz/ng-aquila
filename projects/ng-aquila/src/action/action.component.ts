@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
@@ -26,6 +27,7 @@ import { NxActionIconDirective } from './action-icon.directive';
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxActionComponent implements OnDestroy, AfterViewInit {
   @ContentChild(NxActionIconDirective) _iconChild!: NxActionIconDirective;

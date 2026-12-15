@@ -429,13 +429,19 @@
 // element's native outline and style the shared pill instead. Excludes "horizontalLabelsBelow": that
 // layout never extends the hit area over the bullet (see above), so its focus ring is scoped to
 // just the label below instead, right on the anchor/button itself.
-:host(:not(.is-horizontal-labels-below)):has(a:focus-visible, button:focus-visible)::before {
+:host(:not(.is-horizontal-labels-below)):has(a:focus-visible, button:focus-visible)::before,
+:host(.nx-focus-always-visible:not(.is-horizontal-labels-below)):has(
+    a:focus,
+    button:focus
+  )::before {
   @include focus-style;
 }
 
 :host(.is-horizontal-labels-below) {
   ::ng-deep a:focus-visible,
-  ::ng-deep button:focus-visible {
+  ::ng-deep button:focus-visible,
+  &.nx-focus-always-visible ::ng-deep a:focus,
+  &.nx-focus-always-visible ::ng-deep button:focus {
     border-radius: nx-border-radius(s);
     @include focus-style;
   }

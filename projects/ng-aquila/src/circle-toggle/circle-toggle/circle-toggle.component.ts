@@ -1,4 +1,5 @@
 import { NxErrorComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxAbstractControl } from '@allianz/ng-aquila/shared';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor, FocusOrigin } from '@angular/cdk/a11y';
@@ -93,12 +94,14 @@ export class ToggleChangeEvent {
     '[class.is-readonly]': 'readonly',
   },
   imports: [NxIconToggleButtonComponent, NxMobileToggleButtonComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxCircleToggleComponent
   extends ToggleButton
   implements OnDestroy, AfterViewInit, ControlValueAccessor, DoCheck, NxAbstractControl
 {
   private _id = inject(IdGenerationService).nextId('toggle-button');
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   @ViewChild('input') _nativeInput!: ElementRef<HTMLElement>;
 
@@ -406,12 +409,14 @@ export class NxCircleToggleComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this._nativeInput);
+    this._focusMonitor.monitor(this._elementRef, true);
   }
 
   ngOnDestroy(): void {
     // function returned by the listener
     this._removeUniqueSelectionListener();
     this._focusMonitor.stopMonitoring(this._nativeInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
   }
 
   setReadonly(isReadonly: boolean) {

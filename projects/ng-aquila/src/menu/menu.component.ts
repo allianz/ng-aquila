@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
 
@@ -15,6 +16,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@a
     '[attr.aria-expanded]': 'open',
   },
   imports: [],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxMenuComponent {
   /** Whether the menu is open or closed. */

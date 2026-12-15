@@ -1,4 +1,5 @@
 import { NxErrorComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
   NxCheckboxIndicatorComponent,
@@ -194,6 +195,7 @@ export class NxSelectableCardGroupComponent
     NxCheckboxIndicatorComponent,
     NxRadioIndicatorComponent,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxSelectableCardComponent
   implements ControlValueAccessor, DoCheck, AfterContentInit, OnDestroy, AfterViewInit
@@ -249,6 +251,7 @@ export class NxSelectableCardComponent
     return this._id;
   }
   private _id = inject(IdGenerationService).nextId('nx-selectable-card');
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Whether the selectable card  is checked. */
   @Input() set checked(value: BooleanInput) {
@@ -389,6 +392,7 @@ export class NxSelectableCardComponent
 
   ngAfterViewInit(): void {
     this._focusMonitor.monitor(this._nativeInput);
+    this._focusMonitor.monitor(this._elementRef, true);
   }
 
   ngAfterContentInit(): void {
@@ -399,6 +403,7 @@ export class NxSelectableCardComponent
 
   ngOnDestroy(): void {
     this._focusMonitor.stopMonitoring(this._nativeInput);
+    this._focusMonitor.stopMonitoring(this._elementRef);
   }
 
   /** @docs-private */

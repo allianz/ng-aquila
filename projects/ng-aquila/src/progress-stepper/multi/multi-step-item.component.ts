@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
@@ -36,6 +37,7 @@ import { NxProgressStepperIntl } from '../progress-stepper-intl';
     '[attr.aria-label]': '_stateLabel() + label()',
   },
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxMultiStepItemComponent extends CdkStepHeader implements OnDestroy, AfterViewInit {
   /** The direction of the step */

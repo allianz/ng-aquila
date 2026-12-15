@@ -88,7 +88,8 @@
 
 // The indicator is presentational: focus sits on the native input, the pointer on the label.
 // Disabled and readonly are guarded inside the hover and active mixins.
-.nx-radio__input.cdk-keyboard-focused + .nx-radio__label nx-radio-indicator {
+.nx-radio__input.cdk-keyboard-focused + .nx-radio__label nx-radio-indicator,
+:host(.nx-focus-always-visible.cdk-focused) nx-radio-indicator {
   @include nx-selection-indicator-focus;
 }
 

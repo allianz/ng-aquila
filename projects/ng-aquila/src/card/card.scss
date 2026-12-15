@@ -95,7 +95,8 @@
   }
 }
 
-:host.cdk-keyboard-focused {
+:host.cdk-keyboard-focused,
+:host(.nx-focus-always-visible).cdk-focused {
   @include focus-style;
 }
 

@@ -75,7 +75,7 @@ function templateOf(layer: Layer) {
   return result;
 }
 function propsOf(layer: Layer) {
-  return templateOf(layer)?.metadata?.props as Record<string, unknown> | undefined;
+  return templateOf(layer)?.metadata?.props as { [key: string]: unknown } | undefined;
 }
 
 // What the item template exports. Sub items are indented and expandable items have sub items, which

@@ -1,0 +1,37 @@
+<nx-switcher
+  class="nx-margin-bottom-m"
+  [checked]="alwaysVisible()"
+  (checkedChange)="alwaysVisible.set($event)"
+>
+  Always show focus
+</nx-switcher>
+
+<p class="nx-margin-bottom-m">Click the components below with the mouse.</p>
+
+<div class="focus-example__row">
+  <button nxButton="primary small" type="button">Primary</button>
+  <button nxButton="secondary small" type="button">Secondary</button>
+  <button nxIconButton="tertiary small" type="button" aria-label="Send mail">
+    <nx-icon name="mail-o" aria-hidden="true"></nx-icon>
+  </button>
+  <nx-link><a href="#" (click)="$event.preventDefault()">Link</a></nx-link>
+</div>
+
+<div class="focus-example__row">
+  <nx-checkbox>Checkbox</nx-checkbox>
+  <nx-switcher>Switcher</nx-switcher>
+</div>
+
+<nx-radio-group class="nx-margin-bottom-m">
+  <nx-label>Radio buttons</nx-label>
+  <div class="focus-example__row">
+    <nx-radio value="a">Option A</nx-radio>
+    <nx-radio value="b">Option B</nx-radio>
+  </div>
+</nx-radio-group>
+
+<nx-toggle-button-group [(value)]="interval">
+  <nx-label>Toggle buttons</nx-label>
+  <nx-toggle-button value="monthly">Monthly</nx-toggle-button>
+  <nx-toggle-button value="yearly">Yearly</nx-toggle-button>
+</nx-toggle-button-group>

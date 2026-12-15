@@ -16,7 +16,12 @@
   (keydown.enter)="handleEnterKey($event)"
   (click)="toggle($event)"
 />
-<label class="nx-circle-toggle__label" [for]="id + '-input'" [id]="id + '-label'" tabindex="-1">
+<label
+  class="nx-circle-toggle__label"
+  [for]="id + '-input'"
+  [id]="id + '-label'"
+  [attr.tabindex]="disabled ? null : -1"
+>
   <nx-icon-toggle-button
     [label]="label"
     [hint]="hint"

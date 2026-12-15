@@ -164,13 +164,20 @@ $sidebar-width: 280px;
   }
 }
 
-.nx-sidebar__handle.cdk-keyboard-focused {
+.nx-sidebar__handle.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-sidebar__handle.cdk-focused {
   &::before,
   &::after {
     border-radius: nx-border-radius(s);
     padding-right: 1px;
     @include focus-style;
+  }
+}
 
+.nx-sidebar__handle.cdk-keyboard-focused,
+:host(.nx-focus-always-visible) .nx-sidebar__handle.cdk-focused {
+  &::before,
+  &::after {
     [dir='rtl'] & {
       padding-right: initial;
       padding-left: 1px;

@@ -1,4 +1,5 @@
 import { ERROR_DEFAULT_OPTIONS, NxErrorComponent, NxLabelComponent } from '@allianz/ng-aquila/base';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { ErrorStateMatcher, IdGenerationService } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -91,6 +92,7 @@ import { NxFileUploaderItemStatus } from './item/file-uploader-status.component'
     NxFileUploaderItemStatus,
     NxFileUploaderItemDelete,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxFileUploaderComponent
   implements

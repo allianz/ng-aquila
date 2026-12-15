@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxTriggerButton } from '@allianz/ng-aquila/overlay';
 import { NxSpinnerComponent } from '@allianz/ng-aquila/spinner';
 import { injectSurface } from '@allianz/ng-aquila/surface';
@@ -75,6 +76,7 @@ function normalizePlainSize(size: NxPlainButtonSize): NxPlainButtonSize {
   providers: [{ provide: NxTriggerButton, useExisting: NxPlainButtonComponent }],
   standalone: true,
   imports: [NxSpinnerComponent],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxPlainButtonComponent implements NxTriggerButton, AfterViewInit {
   private readonly _elementRef = inject(ElementRef);

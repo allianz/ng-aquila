@@ -1,5 +1,11 @@
 @if (tagGroup && !removable()) {
-  <label [attr.for]="id" [class.nx-tag--selected]="selected()" [class.nx-tag-content]="tagGroup">
+  <label
+    #label
+    [attr.for]="id"
+    [class.nx-tag--selected]="selected()"
+    [class.nx-tag-content]="tagGroup"
+    [attr.tabindex]="disabled() ? null : -1"
+  >
     @if (selected()) {
       <nx-icon name="check" class="nx-tag-checkmark" aria-hidden="true"></nx-icon>
     }

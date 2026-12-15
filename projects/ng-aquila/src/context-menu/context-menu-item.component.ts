@@ -1,6 +1,7 @@
 import { NxCheckboxComponent } from '@allianz/ng-aquila/checkbox';
 import type { AllianzOneOptions } from '@allianz/ng-aquila/config/allianz-one/token';
 import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxRadioComponent } from '@allianz/ng-aquila/radio-button';
 import { IdGenerationService } from '@allianz/ng-aquila/utils';
@@ -114,6 +115,7 @@ function coerceSelectable(
       useExisting: forwardRef(() => NxContextMenuItemComponent),
     },
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxContextMenuItemComponent
   extends NxContextMenuItemBase

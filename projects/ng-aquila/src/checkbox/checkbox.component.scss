@@ -304,7 +304,8 @@
 }
 
 // focus styles
-:host:has(.cdk-keyboard-focused) {
+:host:has(.cdk-keyboard-focused),
+:host(.nx-focus-always-visible.cdk-focused) {
   .nx-checkbox__control {
     @include focus-style;
   }

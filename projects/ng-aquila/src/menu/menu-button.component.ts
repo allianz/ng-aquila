@@ -1,3 +1,4 @@
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
@@ -31,6 +32,7 @@ export type NxMenuButtonType = 'root' | 'nested';
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NxIconModule],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxMenuButtonComponent implements OnDestroy, AfterViewInit {
   /** Whether this menu button is expandable or not. Will add a caret icon. */

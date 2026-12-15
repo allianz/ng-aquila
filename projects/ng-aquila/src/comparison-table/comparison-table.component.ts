@@ -1,4 +1,5 @@
 import { NxIconButtonComponent } from '@allianz/ng-aquila/button';
+import { NxFocusAlwaysVisible } from '@allianz/ng-aquila/config/focus';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
   NX_DEFAULT_SURFACE_ACCENT_COLOR,
@@ -136,6 +137,7 @@ function isContentRow(element: NxTableContentElement): element is NxComparisonTa
     NxIconButtonComponent,
     NxComparisonTableMobileComponent,
   ],
+  hostDirectives: [NxFocusAlwaysVisible],
 })
 export class NxComparisonTableComponent
   extends NxComparisonTableBase

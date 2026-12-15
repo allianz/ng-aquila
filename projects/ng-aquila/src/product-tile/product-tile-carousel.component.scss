@@ -78,7 +78,8 @@ $nx-product-tile-carousel-tab-focus-reach: 6px;
   // The mixin drops the outline, so the ring goes on a box of its own - around the label rather than
   // around the item, whose padding reaches down to the baseline. Placed rather than left at its static
   // position, which is the end of the label.
-  &:focus-visible::after {
+  &:focus-visible::after,
+  :host(.nx-focus-always-visible) &:focus::after {
     content: '';
     position: absolute;
     // The label's own box: the item's top padding down to the top of its bottom one.

@@ -6,6 +6,8 @@
       (selectedThemeChange)="_themeSwitcherService.switchTheme($event)"
       [selectedGridType]="_themeSwitcherService.selectedGridType()"
       (selectedGridTypeChange)="_themeSwitcherService.switchGridType($event)"
+      [focusAlwaysVisible]="_themeSwitcherService.focusAlwaysVisible()"
+      (focusAlwaysVisibleChange)="_themeSwitcherService.setFocusAlwaysVisible($event)"
     ></nxv-theme-switch>
     <button nxButton="secondary small" (click)="_location.back()">go back</button>
   </div>
