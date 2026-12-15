@@ -104,6 +104,8 @@
 
   .nx-code-input__field {
     cursor: not-allowed;
+    // Browsers on macOS can still paint the caret in a clicked disabled input.
+    caret-color: transparent;
     color: v(code-input-disabled-color);
     box-shadow: inset 0 calc(-1 * v(code-input-underline-width)) 0 0 v(code-input-disabled-color);
     border-color: v(code-input-disabled-border-color);

@@ -448,6 +448,19 @@ describe('NxCodeInputComponent', () => {
       });
     }));
 
+    it('should hide the caret only while disabled', () => {
+      createTestComponent(ConfigurableCodeInput);
+      expect(getComputedStyle(inputElement).caretColor).not.toBe('rgba(0, 0, 0, 0)');
+
+      testInstance.disabled = true;
+      fixture.detectChanges();
+      expect(getComputedStyle(inputElement).caretColor).toBe('rgba(0, 0, 0, 0)');
+
+      testInstance.disabled = false;
+      fixture.detectChanges();
+      expect(getComputedStyle(inputElement).caretColor).not.toBe('rgba(0, 0, 0, 0)');
+    });
+
     it('should update disabled on formGroup update', () => {
       createTestComponent(CodeInputTest1);
       expect(testInstance.codeInputInstance.disabled).toBe(false);
