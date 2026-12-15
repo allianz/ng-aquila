@@ -12,7 +12,11 @@ concurrency:
 
 jobs:
   build:
-    runs-on: self-hosted
+    runs-on: adp-runner-medium
+    timeout-minutes: 45
+    # Cleared so a CHROME_BIN from the runner image can't swap the Chromium installed below for its own Chrome.
+    env:
+      CHROME_BIN: ''
     # Both extra scopes are for the entry point sizes action: `actions: read` for its baseline
     # artifact lookup, `pull-requests: write` for its comment. Artifact uploads need neither --
     # they use ACTIONS_RUNTIME_TOKEN, not this token.
@@ -21,23 +25,27 @@ jobs:
       actions: read
       pull-requests: write
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-
-      - name: Checkout
-        uses: actions/checkout@v3
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      # CHROME_BIN is forwarded to Playwright as launchOptions.executablePath, so it launches
-      # the runner's Chrome directly instead of downloading its own (no root for apt-get here).
-      - name: Locate browser
-        run: |
-          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
-          echo "Using browser: $CHROME_BIN"
-          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
+
+      - name: Install Chromium
+        run: npx playwright install --only-shell chromium
 
       - name: Generate documentation
         run: npm run library:generate:docs
