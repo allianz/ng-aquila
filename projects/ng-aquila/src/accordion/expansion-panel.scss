@@ -7,7 +7,9 @@
   .nx-expansion-panel__content {
     overflow: hidden;
     display: grid;
-    grid-template-rows: 0fr;
+    // minmax(0, …): a bare 0fr/1fr row does not collapse on Safari 27.3, and an auto column grows to wide body content
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0fr);
     transition: grid-template-rows $accordion-body-duration $accordion-body-easing;
   }
 
@@ -30,8 +32,18 @@
     }
   }
 
+  // clipping is only needed while animating; once open it would cut the focus rings of body controls
   .expansion-panel-open {
-    grid-template-rows: 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: visible;
+    transition:
+      grid-template-rows $accordion-body-duration $accordion-body-easing,
+      overflow 0s $accordion-body-duration allow-discrete;
+
+    > .nx-expansion-panel__body-wrapper {
+      overflow: visible;
+      transition: overflow 0s $accordion-body-duration allow-discrete;
+    }
   }
 }
 
