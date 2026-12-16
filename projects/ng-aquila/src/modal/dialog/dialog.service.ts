@@ -149,7 +149,7 @@ export class NxDialogService implements OnDestroy {
    */
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,
-    config?: NxModalConfig<D>,
+    config?: Partial<NxModalConfig<D>>,
   ): NxModalRef<T, R> {
     config = _applyConfigDefaults(config, this._defaultOptions);
 
@@ -553,8 +553,8 @@ export class NxDialogService implements OnDestroy {
  * @returns The new configuration object.
  */
 function _applyConfigDefaults(
-  config?: NxModalConfig,
-  defaultOptions?: NxModalConfig | null,
+  config?: Partial<NxModalConfig>,
+  defaultOptions?: Partial<NxModalConfig> | null,
 ): NxModalConfig {
   const baseDefaults = new NxModalConfig();
   // `direction` is the one base default with an external fallback: when it is left

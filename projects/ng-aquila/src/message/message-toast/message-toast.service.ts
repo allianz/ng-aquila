@@ -109,7 +109,7 @@ export class NxMessageToastService implements OnDestroy {
    * @param text Text to be used for the message toast.
    * @param config Extra configuration for the message toast.
    */
-  open(text: string, config?: NxMessageToastConfig): NxMessageToastRef {
+  open(text: string, config?: Partial<NxMessageToastConfig>): NxMessageToastRef {
     const currentConfig = { ...new NxMessageToastConfig(), ...this._defaultConfig, ...config };
     const overlayRef = this._createOverlay(currentConfig);
     const injector = this._createInjector(
@@ -132,7 +132,10 @@ export class NxMessageToastService implements OnDestroy {
    * @param template Template to be used for the message toast.
    * @param config Extra configuration for the message toast.
    */
-  openFromTemplate(template: TemplateRef<any>, config?: NxMessageToastConfig): NxMessageToastRef {
+  openFromTemplate(
+    template: TemplateRef<any>,
+    config?: Partial<NxMessageToastConfig>,
+  ): NxMessageToastRef {
     const currentConfig = { ...new NxMessageToastConfig(), ...this._defaultConfig, ...config };
     const overlayRef = this._createOverlay(currentConfig);
     const container = this._attachToastComponent(overlayRef, currentConfig);
@@ -155,7 +158,7 @@ export class NxMessageToastService implements OnDestroy {
    */
   openFromComponent(
     component: ComponentType<any>,
-    config?: NxMessageToastConfig,
+    config?: Partial<NxMessageToastConfig>,
   ): NxMessageToastRef {
     const currentConfig = { ...new NxMessageToastConfig(), ...this._defaultConfig, ...config };
     const overlayRef = this._createOverlay(currentConfig);

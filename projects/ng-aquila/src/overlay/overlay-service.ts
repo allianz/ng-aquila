@@ -103,7 +103,7 @@ export class NxOverlayService implements OnDestroy {
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,
     origin: FlexibleConnectedPositionStrategyOrigin,
-    config?: NxOverlayConfig<D>,
+    config?: Partial<NxOverlayConfig<D>>,
   ): NxOverlayRef<T, R> {
     config = _applyConfigDefaults(config, new NxOverlayConfig());
 
@@ -323,8 +323,8 @@ export class NxOverlayService implements OnDestroy {
  * @returns The new configuration object.
  */
 function _applyConfigDefaults(
-  config?: NxOverlayConfig,
-  defaultOptions?: NxOverlayConfig,
+  config?: Partial<NxOverlayConfig>,
+  defaultOptions?: Partial<NxOverlayConfig>,
 ): NxOverlayConfig {
   return { ...defaultOptions, ...config };
 }
