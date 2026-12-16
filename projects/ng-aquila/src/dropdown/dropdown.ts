@@ -1441,6 +1441,12 @@ export class NxDropdownComponent<S = NxDropdownOption>
     this._cdr.markForCheck();
   }
 
+  // A stale aria-activedescendant at focus time makes screen readers skip the filter input's placeholder on reopen.
+  private _resetActiveItem() {
+    this._keyManager?.setActiveItem(-1);
+    this._virtualActiveIndex.set(-1);
+  }
+
   private getOverlayWidth() {
     const origin = this.overlayOrigin;
     const ref = origin instanceof CdkOverlayOrigin ? origin.elementRef : origin;
@@ -1471,6 +1477,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
       this._panelOpen = false;
       this.isClosing = false;
       this._closeAnimationTimeoutId = null;
+      this._resetActiveItem();
       this._cdr.markForCheck();
       this._onTouched();
       this.openedChange.emit(false);

@@ -57,6 +57,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { of } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { onTestFinished } from 'vitest';
 
 import { createFakeEvent, dispatchFakeEvent, dispatchKeyboardEvent } from '../cdk-test-utils';
 import {
@@ -227,6 +228,20 @@ describe('NxDropdownComponent', () => {
 
   function expectDropdownClose() {
     expect(getDropdown()).toBeFalsy();
+  }
+
+  /** Records the filter input's `aria-activedescendant` each time it receives focus. */
+  function recordActiveDescendantOnFilterFocus() {
+    const values: (string | null)[] = [];
+    const listener = (event: FocusEvent) => {
+      const target = event.target as HTMLElement;
+      if (target.classList.contains('nx-dropdown__filter-input')) {
+        values.push(target.getAttribute('aria-activedescendant'));
+      }
+    };
+    document.addEventListener('focusin', listener, true);
+    onTestFinished(() => document.removeEventListener('focusin', listener, true));
+    return values;
   }
 
   function expectItemsHighlighted(highlightedIndexes: number[]) {
@@ -1039,6 +1054,17 @@ describe('NxDropdownComponent', () => {
       ]);
     }));
 
+    it('should not carry aria-activedescendant over to the filter input on reopen', fakeAsync(() => {
+      createTestComponent(FilterDropdownComponent);
+      const atFocus = recordActiveDescendantOnFilterFocus();
+
+      openDropdownByClick();
+      clickOnBackdrop();
+      openDropdownByClick();
+
+      expect(atFocus).toEqual([null, null]);
+    }));
+
     it('should have aria-expanded on filter input', fakeAsync(() => {
       createTestComponent(FilterDropdownComponent);
       openDropdownByClick();
@@ -1645,6 +1671,43 @@ describe('NxDropdownComponent', () => {
         FilterDropdownComponent,
         MultiSelectDropdownComponent,
       ]);
+    }));
+
+    it('should clear the highlight on close', fakeAsync(() => {
+      createTestComponent(SimpleDropdownComponent);
+      openDropdownByKeyboard();
+      dispatchKeyboardEvent(getDropdown()!, 'keydown', DOWN_ARROW);
+      fixture.detectChanges();
+      flush();
+      expectItemsHighlighted([1]);
+
+      clickOnBackdrop();
+      expectItemsHighlighted([]);
+
+      openDropdownByKeyboard();
+      fixture.detectChanges();
+
+      expectItemsHighlighted([0]);
+    }));
+
+    it('should make the selected option active again after reopening', fakeAsync(() => {
+      createTestComponent(SimpleDropdownComponent);
+      openDropdownByClick();
+      clickOnItem(2);
+      expectDropdownClose();
+
+      openDropdownByKeyboard();
+      fixture.detectChanges();
+      const items = overlayContainer.getContainerElement().querySelectorAll('nx-dropdown-item');
+      expect(dropdownInstance.panelBody?.nativeElement.getAttribute('aria-activedescendant')).toBe(
+        items.item(2).id,
+      );
+      expectItemsHighlighted([2]);
+
+      dispatchKeyboardEvent(getDropdown()!, 'keydown', ENTER);
+      fixture.detectChanges();
+      flush();
+      expect(dropdownInstance.value).toBe('Volvo');
     }));
 
     it('should close the dropdown on TAB if opened', fakeAsync(() => {
@@ -2773,6 +2836,18 @@ describe('NxDropdownComponent', () => {
 
         expect(getFilterInput().value).toBe('');
         expect(getVirtualItems().length).toBe(4);
+      }));
+
+      it('should not carry aria-activedescendant over to the filter input on reopen', fakeAsync(() => {
+        createTestComponent(VirtualScrollFilterDropdown);
+        const atFocus = recordActiveDescendantOnFilterFocus();
+
+        openDropdownByClickVirtual();
+        expect(getFilterInput().getAttribute('aria-activedescendant')).not.toBeNull();
+        clickOnBackdropVirtual();
+        openDropdownByClickVirtual();
+
+        expect(atFocus).toEqual([null, null]);
       }));
 
       it('should update active index after filtering', fakeAsync(() => {
