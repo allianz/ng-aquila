@@ -412,6 +412,21 @@ describe('NxPopoverTriggerDirective', () => {
       expect(focusTrapAnchors.length).toBeGreaterThan(0);
     }));
 
+    it('should not throw when closed before the initial focus runs', fakeAsync(() => {
+      createTestComponent(PopoverClickComponent);
+      triggerInstance.open();
+      triggerInstance.close();
+      expect(() => flush()).not.toThrow();
+      expect(getPopoverContent()).toBeFalsy();
+    }));
+
+    it('should not throw when destroyed before the initial focus runs', fakeAsync(() => {
+      createTestComponent(PopoverClickComponent);
+      triggerInstance.open();
+      fixture.destroy();
+      expect(() => flush()).not.toThrow();
+    }));
+
     it('should not close when clicked outside if closeOnClickOutside is set to false', fakeAsync(() => {
       createTestComponent(ClickOnDocument);
       (testInstance as ClickOnDocument).closable = false;

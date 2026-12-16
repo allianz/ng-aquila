@@ -142,6 +142,7 @@ export class NxPopoverTriggerDirective implements AfterViewInit, OnDestroy {
   private _embeddedViewRef!: EmbeddedViewRef<any> | null;
   /** The class that traps and manages focus within the popover. */
   private _focusTrap?: ConfigurableFocusTrap;
+  private _autoFocusTimeout?: ReturnType<typeof setTimeout>;
 
   private _monitoredElements: HTMLElement[] = [];
   /** Element that was focused before the Popover was opened. Save this to restore upon close. */
@@ -478,7 +479,7 @@ export class NxPopoverTriggerDirective implements AfterViewInit, OnDestroy {
         this._monitoredElements = closeIcon ? [content, closeIcon] : [content];
         this._monitoredElements.forEach((el) => this._focusMonitor.monitor(el));
 
-        setTimeout(() => {
+        this._autoFocusTimeout = setTimeout(() => {
           // prevent page scroll, when it lose focus from trigger element.
           this._autoFocusFirstTabbableElement(element);
         });
@@ -539,6 +540,7 @@ export class NxPopoverTriggerDirective implements AfterViewInit, OnDestroy {
   }
 
   private _releaseFocusResources(): void {
+    clearTimeout(this._autoFocusTimeout);
     this._monitoredElements.forEach((el) => this._focusMonitor.stopMonitoring(el));
     this._monitoredElements = [];
     this._focusTrap?.destroy();
