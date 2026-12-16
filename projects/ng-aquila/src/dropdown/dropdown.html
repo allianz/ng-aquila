@@ -64,7 +64,8 @@
           <input
             class="nx-dropdown__filter-input"
             [attr.aria-controls]="modalId"
-            [attr.aria-label]="label"
+            [attr.aria-label]="label || overlayLabel() || null"
+            [attr.aria-labelledby]="label || overlayLabel() ? null : _getAriaLabelledBy() || null"
             [attr.aria-activedescendant]="activeDescendantId()"
             [class.is-filled]="!isFilterEmpty"
             #filterInput

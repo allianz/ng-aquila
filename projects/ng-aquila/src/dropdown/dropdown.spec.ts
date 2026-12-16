@@ -417,6 +417,17 @@ describe('NxDropdownComponent', () => {
       expect(overlayLabel!.textContent!.trim()).toBe('My custom label');
     }));
 
+    it('should name the filter input with the formfield label', fakeAsync(() => {
+      createTestComponent(SimpleDropdownComponent);
+      testInstance.showFilter = true;
+      fixture.detectChanges();
+      openDropdownByClick();
+
+      const filterInput = getFilterInput();
+      expect(filterInput.getAttribute('aria-label')).toBe('Car brand');
+      expect(filterInput.hasAttribute('aria-labelledby')).toBe(false);
+    }));
+
     it('should show the correct label for truthy and falsy values', fakeAsync(() => {
       createTestComponent(DynamicDropdownComponent);
       testInstance.items = [{ value: '0' }, { value: '1' }, { value: 'true' }, { value: 'false' }];
@@ -748,6 +759,30 @@ describe('NxDropdownComponent', () => {
     it('should adapt to the outline style of the formfield', fakeAsync(() => {
       const dropdownOverlayDiv = getDropdown();
       expect(dropdownOverlayDiv).toHaveClass('nx-dropdown__panel--in-outline-field');
+    }));
+
+    it('should name the filter input with the formfield label', fakeAsync(() => {
+      testInstance.showFilter = true;
+      fixture.detectChanges();
+
+      const filterInput = getFilterInput();
+      expect(filterInput.hasAttribute('aria-label')).toBe(false);
+      expect(filterInput.getAttribute('aria-labelledby')).toBe(testInstance.formfield.labelId);
+    }));
+
+    it('should name the filter input with overlayLabel without showing the panel header', fakeAsync(() => {
+      const outlineInstance = testInstance as DropdownInOutlineFieldComponent;
+      outlineInstance.showFilter = true;
+      outlineInstance.overlayLabel = 'Area code';
+      outlineInstance.ariaLabelledBy = '';
+      fixture.detectChanges();
+
+      const filterInput = getFilterInput();
+      expect(filterInput.getAttribute('aria-label')).toBe('Area code');
+      expect(filterInput.hasAttribute('aria-labelledby')).toBe(false);
+      expect(
+        overlayContainer.getContainerElement().querySelector('.nx-dropdown__panel-header'),
+      ).toBeNull();
     }));
   });
 
@@ -3421,7 +3456,7 @@ abstract class DropdownTest {
 @Component({
   selector: 'test-simple-dropdown-component',
   template: `<nx-formfield label="Car brand">
-    <nx-dropdown [overlayLabel]="overlayLabel">
+    <nx-dropdown [overlayLabel]="overlayLabel" [showFilter]="showFilter">
       <nx-dropdown-item value="BMW">B</nx-dropdown-item>
       <nx-dropdown-item value="Audi">A</nx-dropdown-item>
       <nx-dropdown-item value="Volvo">V</nx-dropdown-item>
@@ -3488,14 +3523,22 @@ class OverlayFallbackOriginDropdownComponent extends DropdownTest {}
 @Component({
   selector: 'test-dropdown-in-outline-field-component',
   template: `<nx-formfield label="Car brand" appearance="outline">
-    <nx-dropdown [placeholder]="placeholder">
+    <nx-dropdown
+      [placeholder]="placeholder"
+      [showFilter]="showFilter"
+      [overlayLabel]="overlayLabel"
+      [ariaLabelledBy]="ariaLabelledBy"
+    >
       <nx-dropdown-item value="BMW">B</nx-dropdown-item>
     </nx-dropdown>
   </nx-formfield>`,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxFormfieldModule, NxDropdownModule],
 })
-class DropdownInOutlineFieldComponent extends DropdownTest {}
+class DropdownInOutlineFieldComponent extends DropdownTest {
+  overlayLabel = '';
+  ariaLabelledBy: string | null = null;
+}
 
 @Component({
   selector: 'test-ignore-item-truncation-dropdown-component',
