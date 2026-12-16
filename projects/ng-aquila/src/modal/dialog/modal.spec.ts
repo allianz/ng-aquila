@@ -143,6 +143,21 @@ describe('NxDialog', () => {
     dialogRef.close();
   });
 
+  it('should rethrow and remove the overlay if creating the content throws', () => {
+    expect(() =>
+      dialog.open(DialogThatThrowsOnCreate, { viewContainerRef: testViewContainerRef }),
+    ).toThrowError('content failed');
+
+    expect(overlayContainerElement.querySelector('.cdk-overlay-backdrop')).toBeNull();
+    expect(overlayContainerElement.querySelector('nx-modal-container')).toBeNull();
+    expect(dialog.openModals.length).toBe(0);
+
+    const dialogRef = dialog.open(PizzaMsg, { viewContainerRef: testViewContainerRef });
+    viewContainerFixture.detectChanges();
+    expect(dialog.openModals).toEqual([dialogRef]);
+    expect(overlayContainerElement.querySelectorAll('nx-modal-container').length).toBe(1);
+  });
+
   it('should emit when dialog opening animation is complete', fakeAsync(() => {
     const dialogRef = dialog.open(PizzaMsg, { viewContainerRef: testViewContainerRef });
     const spy = vi.fn().mockName('afterOpen spy');
@@ -2362,6 +2377,16 @@ class DialogWithInjectedData {
     @Inject(NX_MODAL_DATA)
     readonly data: any,
   ) {}
+}
+
+@Component({
+  selector: 'test-dialog-that-throws-on-create',
+  template: '',
+})
+class DialogThatThrowsOnCreate {
+  constructor() {
+    throw new Error('content failed');
+  }
 }
 
 @Component({

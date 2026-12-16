@@ -158,13 +158,20 @@ export class NxDialogService implements OnDestroy {
     }
 
     const overlayRef = this._createOverlay(config);
-    const modalContainer = this._attachModalContainer(overlayRef, config);
-    const modalRef = this._attachModalContent<T, R>(
-      componentOrTemplateRef,
-      modalContainer,
-      overlayRef,
-      config,
-    );
+    let modalRef: NxModalRef<T, R>;
+    try {
+      const modalContainer = this._attachModalContainer(overlayRef, config);
+      modalRef = this._attachModalContent<T, R>(
+        componentOrTemplateRef,
+        modalContainer,
+        overlayRef,
+        config,
+      );
+    } catch (error) {
+      // The modal never reached `openModals`, so `closeAll()` couldn't remove the backdrop.
+      overlayRef.dispose();
+      throw error;
+    }
     // Move LiveAnnouncer into modal container so it's accessible with aria-modal
     this._moveLiveAnnouncerToModal(overlayRef);
 
