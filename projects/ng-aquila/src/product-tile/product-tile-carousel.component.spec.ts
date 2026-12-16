@@ -256,6 +256,11 @@ describe('NxProductTileCarouselComponent tab bar', () => {
     await settleVisibility(reached);
   };
 
+  // A face is only fetched once text uses it, so the active weight would arrive after the indicator measured the label.
+  beforeAll(async () => {
+    await Promise.all(Array.from(document.fonts, (font) => font.load()));
+  });
+
   beforeEach(async () => {
     fixture = TestBed.createComponent(CarouselTabsTestComponent);
     host = fixture.componentInstance;
