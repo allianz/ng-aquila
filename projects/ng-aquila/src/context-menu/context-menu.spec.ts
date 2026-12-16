@@ -76,6 +76,14 @@ class ShadowDomTestComponent {
   menu?: NxContextMenuComponent;
 }
 
+@Component({
+  selector: 'test-unscoped-style',
+  template: '',
+  styles: '.test-unscoped-style-rule { color: red; }',
+  encapsulation: ViewEncapsulation.None,
+})
+class UnscopedStyleComponent {}
+
 let overlayContainer: OverlayContainer;
 let overlayContainerElement: HTMLElement;
 
@@ -294,6 +302,19 @@ describe('nxContextMenu', () => {
 
     expect(overlayContainerElement.textContent).toBe('');
     flush();
+  }));
+
+  it('should not keep the styles of other components after a teardown while open', fakeAsync(() => {
+    const fixture = createComponent(SimpleMenu);
+    fixture.componentInstance.trigger.openContextMenu();
+    fixture.detectChanges();
+    flush();
+    TestBed.resetTestingModule();
+
+    TestBed.createComponent(UnscopedStyleComponent).destroy();
+
+    const styles = Array.from(document.querySelectorAll('style'));
+    expect(styles.some((s) => s.textContent?.includes('.test-unscoped-style-rule'))).toBe(false);
   }));
 
   it('should not close the menu when pressing ESCAPE with a modifier', fakeAsync(() => {

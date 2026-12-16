@@ -5,7 +5,7 @@
     (keydown)="_handleKeydown($event)"
     (click)="closed.emit('click')"
     (animate.enter)="onAnimationEnter($event)"
-    (animate.leave)="onAnimationLeave($event)"
+    animate.leave="context-menu-leave"
     tabindex="-1"
     role="menu"
   >

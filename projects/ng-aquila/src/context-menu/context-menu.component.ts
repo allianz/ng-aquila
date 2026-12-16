@@ -57,14 +57,6 @@ export class NxContextMenuComponent implements AfterContentInit, OnDestroy {
   /** Config object to be passed into the menu's ngClass */
   _classList: { [key: string]: boolean } = {};
 
-  /** Current state of the panel animation. */
-
-  /** Emits whenever an animation on the menu completes. */
-  readonly _animationDone = new Subject<AnimationCallbackEvent>();
-
-  /** Whether the menu is animating. */
-  _isAnimating = false;
-
   /** Parent menu of the current menu panel. */
   parentMenu?: NxContextMenuComponent;
 
@@ -187,19 +179,9 @@ export class NxContextMenuComponent implements AfterContentInit, OnDestroy {
   }
 
   onAnimationEnter(event: AnimationCallbackEvent) {
-    this._isAnimating = true;
-
     event.target.classList.add('context-menu-enter');
     if (this._keyManager.activeItemIndex === 0) {
       event.target.scrollTop = 0;
     }
-  }
-
-  onAnimationLeave(event: AnimationCallbackEvent) {
-    this._isAnimating = false;
-
-    event.target.classList.add('context-menu-leave');
-
-    this._animationDone.next(event);
   }
 }
