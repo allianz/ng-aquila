@@ -3532,7 +3532,7 @@ $nx-theme: (
   file-uploader-hint-color: text-01,
   file-uploader-status-padding-right: 8px,
   file-uploader-status-padding-left: 16px,
-  file-uploader-file-size-color: v(file-uploader-file-row-text-color),
+  file-uploader-file-size-color: file-uploader-file-row-text-color,
   toolbar-border-bottom-color: ui-04,
   toolbar-background: ui-02,
   toolbar-padding: 0 32px,
