@@ -432,6 +432,8 @@ export class NxDatemaskComponent<D>
   }
   readonly id: string = inject(IdGenerationService).nextId('nx-datemask');
 
+  readonly disableAutomaticLabeling = true;
+
   focused: boolean = false;
   protected _focusedState = signal(false);
   private readonly _focusedStateEffect = effect(() => {

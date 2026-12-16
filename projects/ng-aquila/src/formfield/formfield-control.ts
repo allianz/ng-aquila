@@ -17,6 +17,12 @@ export abstract class NxFormfieldControl<T> {
 
   readonly id!: string;
 
+  /**
+   * Stops the formfield label from pointing its `for` at `id`. Set this when `id` is not on an
+   * element a `<label>` can point at, such as `input`, `select` or `textarea`.
+   */
+  readonly disableAutomaticLabeling?: boolean;
+
   readonly ngControl!: NgControl | null;
 
   readonly focused!: boolean;

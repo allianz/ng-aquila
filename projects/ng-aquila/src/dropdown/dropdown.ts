@@ -404,6 +404,8 @@ export class NxDropdownComponent<S = NxDropdownOption>
    */
   controlType = 'nx-dropdown';
 
+  readonly disableAutomaticLabeling = true;
+
   /** The minimal space between the viewport and the overlay */
   _overlayViewportMargin: number = this.dir === 'rtl' ? 0 : 16;
 

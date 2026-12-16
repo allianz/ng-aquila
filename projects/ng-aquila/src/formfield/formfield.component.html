@@ -30,7 +30,11 @@ We are building the following structure.
         <div class="nx-formfield__input" (click)="_onContainerClick($event)">
           <!-- This handles the floating whole behavior -->
           <span class="nx-formfield__label-holder" [inert]="inline()">
-            <label class="nx-formfield__label" [id]="labelId" [attr.for]="_control.id">
+            <label
+              class="nx-formfield__label"
+              [id]="labelId"
+              [attr.for]="_control.disableAutomaticLabeling ? null : _control.id"
+            >
               @if (!_labelChild) {
                 @if (!_isRequired() && _optionalLabel(); as optionalLabel) {
                   <span class="optional">

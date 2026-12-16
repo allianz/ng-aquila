@@ -62,6 +62,12 @@ describe('DatemaskComponent', () => {
       expect(component.datemaskComponent().separator()).toBe('.');
     });
 
+    it('should not point the formfield label at the non-labelable datemask', () => {
+      expect(fixture.nativeElement.querySelector('.nx-formfield__label').hasAttribute('for')).toBe(
+        false,
+      );
+    });
+
     // `<label for>` cannot reach the segments, since the id sits on the nx-datemask host.
     it('should focus the leading segment when the formfield label is clicked', () => {
       const untypedComponent: any = component.datemaskComponent();

@@ -255,6 +255,8 @@ export class NxPhoneInputComponent
   errorState = false;
   readonly controlType?: string = 'nx-phone-input';
 
+  readonly disableAutomaticLabeling = true;
+
   _sortedCountries!: NxDropdownOption[];
   private readonly _countryCallingCode = computed(
     () => getDialCodeByCountryCode(this._countryCode()) ?? '',

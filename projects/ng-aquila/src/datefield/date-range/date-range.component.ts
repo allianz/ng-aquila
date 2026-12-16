@@ -239,6 +239,7 @@ export class NxDateRangeComponent<D>
   errorState: boolean = false;
   @Input() placeholder: string = '';
   controlType?: string | undefined;
+  readonly disableAutomaticLabeling = true;
   updateOn?: NxFormfieldUpdateEventType | undefined;
 
   /**

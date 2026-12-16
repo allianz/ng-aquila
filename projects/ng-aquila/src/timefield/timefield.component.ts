@@ -132,6 +132,7 @@ export class NxTimefieldControl implements NxFormfieldControl<string> {
   @Input() errorState = false;
   @Input() placeholder = '';
   controlType = 'nx-timefield';
+  readonly disableAutomaticLabeling = true;
   @Input() updateOn: NxFormfieldUpdateEventType = 'change';
   setDescribedByIds(ids: string[]): void {
     // noop

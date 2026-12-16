@@ -184,6 +184,12 @@ describe('DateRangeComponent', () => {
       expect(nativeInputs[1].value).toBe('03/05/2021');
     });
 
+    it('should not point the formfield label at the non-labelable date range', () => {
+      expect(fixture.nativeElement.querySelector('.nx-formfield__label').hasAttribute('for')).toBe(
+        false,
+      );
+    });
+
     // `<label for>` cannot reach the inputs, since the id sits on the nx-date-range host.
     it('should focus the end date input when the label of a filled range is clicked', () => {
       fixture.nativeElement.querySelector('.nx-formfield__label').click();

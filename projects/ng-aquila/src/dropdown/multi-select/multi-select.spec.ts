@@ -250,6 +250,12 @@ describe('NxMultiSelectComponent', () => {
       expect(await multiSelectHarness.isOpen()).toBe(false);
     });
 
+    it('does not point the formfield label at the non-labelable trigger', () => {
+      expect(fixture.nativeElement.querySelector('.nx-formfield__label').hasAttribute('for')).toBe(
+        false,
+      );
+    });
+
     // `<label for>` cannot reach the trigger, since the id sits on the nx-multi-select host.
     // A mouse user can do nothing with a focused trigger, so the label opens the panel too.
     it('focuses the trigger and opens the panel when the formfield label is clicked', async () => {

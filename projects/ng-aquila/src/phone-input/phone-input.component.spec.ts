@@ -113,6 +113,14 @@ describe('PhoneInputComponent', () => {
     expect(input).toHaveClass('c-input');
   });
 
+  it('should not point the formfield label at the non-labelable phone input', () => {
+    createTestComponent(DefaultPhoneInput);
+
+    expect(fixture.nativeElement.querySelector('.nx-formfield__label').hasAttribute('for')).toBe(
+      false,
+    );
+  });
+
   // `<label for>` cannot reach the input, since the id sits on the nx-phone-input host.
   it('should focus the line number input when the formfield label is clicked', () => {
     createTestComponent(DefaultPhoneInput);

@@ -150,6 +150,12 @@ describe('NxTimefieldComponent', () => {
     expect(timefieldInstance).toBeTruthy();
   });
 
+  it('does not point the formfield label at the non-labelable timefield', () => {
+    createTestComponent(SimpleTimefield);
+
+    expect(timefieldElement.querySelector('.nx-formfield__label')!.hasAttribute('for')).toBe(false);
+  });
+
   // `<label for>` cannot reach the hours input, since the id sits on the nx-timefield host.
   it('focuses the hours input when the label of an empty timefield is clicked', () => {
     createTestComponent(SimpleTimefield);

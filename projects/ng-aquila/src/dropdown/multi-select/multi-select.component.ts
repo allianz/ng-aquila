@@ -370,6 +370,8 @@ export class NxMultiSelectComponent<S, T>
   /** @docs-private */
   readonly controlType: string = 'nx-multi-select';
 
+  readonly disableAutomaticLabeling = true;
+
   /** @docs-private */
   errorState = false;
 

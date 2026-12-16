@@ -332,6 +332,14 @@ describe('NxDropdownComponent', () => {
       expect(dropdownInstance.shouldLabelFloat).toBe(true);
     }));
 
+    it('should not point the formfield label at the non-labelable dropdown', () => {
+      createTestComponent(SimpleDropdownComponent);
+
+      expect(fixture.nativeElement.querySelector('.nx-formfield__label').hasAttribute('for')).toBe(
+        false,
+      );
+    });
+
     // `<label for>` cannot reach the host, since the id sits on the nx-dropdown element.
     // A mouse user can do nothing with a focused dropdown, so the label opens it as well.
     it('should open the panel when the floated label is clicked', fakeAsync(() => {
