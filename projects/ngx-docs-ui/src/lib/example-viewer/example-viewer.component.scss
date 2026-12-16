@@ -1,86 +1,178 @@
-@import '../../../../ng-aquila/src/shared-styles/theming/theming';
-@import '../styles/themes/docs-theme';
-
-.nxv-docs__example-code {
-  width: 100%;
-  margin-bottom: 0;
-  padding: 0 24px;
-  min-height: 150px;
-  background: v(ui-01);
-}
-
-.nvx-tab__content {
-  overflow-x: scroll;
-}
+@use '../../../../ng-aquila/src/shared-styles/index' as *;
+@use '../styles/docs-type' as type;
 
 .nxv-example-viewer {
-  border: 1px solid v(card-border-color);
-  border-radius: var(--card-border-radius, 6px);
-  margin-bottom: 32px;
+  position: relative;
   width: 100%;
-  background: v(ui-01);
-}
-
-.nxv-example-viewer__show-code-button,
-.nxv-example-viewer__copy-code-button {
-  margin-right: 16px;
-}
-
-.nxv-example-viewer__copy-code-button nx-icon {
-  margin-right: 8px;
-}
-
-.nxv-example-viewer__source {
-  padding: 0;
-}
-
-.nxv-example-viewer__body {
-  padding: 24px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 1px solid var(--nxv-border);
+  border-radius: var(--nxv-radius-l);
+  background: var(--nxv-page-background);
 }
 
 .nxv-example-viewer__header {
-  background: v(documentation-header-background);
-  border-radius: v(card-border-radius) v(card-border-radius) 0 0;
-  padding: 16px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--nxv-surface-subtle);
+  border-bottom: 1px solid var(--nxv-border);
+}
+
+.nxv-example-viewer__title {
+  flex: 1;
+  min-width: 0;
+  @include type.text(meta);
+  font-weight: var(--nxv-text-strong-weight);
 }
 
 .nxv-example-viewer__actions {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 8px;
+
+  .nx-button,
+  .nx-icon-button {
+    margin: 0;
+  }
 }
 
-.nxv-example-viewer__divider {
+.nxv-example-viewer__body {
+  padding: 40px 32px;
+
+  @media (max-width: 703px) {
+    padding: 24px 16px;
+  }
+}
+
+// Console with the source files, always dark.
+
+.nxv-console {
+  background: var(--nxv-console-background);
+  color: var(--nxv-console-text);
+}
+
+.nxv-console__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+
+  .nxv-console__copy {
+    margin: 0 0 0 auto;
+  }
+}
+
+.nxv-console__files {
+  display: flex;
+  gap: 8px;
+}
+
+.nxv-console__file {
   margin: 0;
-  border: solid #ddd;
-  border-width: 1px 0 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--nxv-radius-s);
+  background: none;
+  color: var(--nxv-console-text-secondary);
+  font-family: var(--nxv-font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    color: var(--nxv-console-text);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--nxv-console-surface);
+  }
+
+  &:focus-visible {
+    @include focus-style;
+  }
 }
 
-.nxv-example-viewer__source nx-tab-group ::ng-deep .nx-tab-header {
+.nxv-console__code {
+  display: flex;
+  padding: 0 24px 16px;
+  overflow-x: auto;
+  font-family: var(--nxv-font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.nxv-console__gutter {
+  flex: none;
+  margin: 0;
+  padding: 0 16px 0 0;
+  list-style: none;
+  counter-reset: line;
+  color: var(--nxv-console-text-secondary);
+  text-align: end;
+  user-select: none;
+
+  li {
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+    }
+  }
+}
+
+.nxv-docs__example-code {
+  flex: 1;
+  margin: 0;
   padding: 0;
-  padding-left: 24px;
-  margin: 16px 0;
-  justify-content: flex-start;
+  width: auto;
+  min-height: 0;
+  background: none;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
 }
 
-.nxv-fullscreen-button {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
+// Stage for a showcase at the top of a page.
 
-nxv-stack-blitz-button ::ng-deep button {
-  margin: 0 0 0 8px;
-}
-
-.nxv-example-viewer--no-box {
-  border: none;
+.nxv-example-viewer--stage {
+  padding: 48px 32px;
+  background: var(--nxv-surface-subtle);
 
   .nxv-example-viewer__body {
     padding: 0;
   }
+}
+
+.nxv-example-viewer__stage-fullscreen.nx-icon-button {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 12px;
+  margin: 0;
+}
+
+.nxv-example-viewer--no-box {
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+
+  &:not(.nxv-example-viewer--stage) {
+    background: none;
+
+    .nxv-example-viewer__body {
+      padding: 0;
+    }
+  }
+}
+
+.nxv-example-viewer--stage.nxv-example-viewer--no-box {
+  border-radius: var(--nxv-radius-l);
 }

@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 
 import { ExampleFullScreenComponent } from './../example-full-screen/example-full-screen.component';
 import { ComponentApi } from './component-documentation/component-page/component-api';
-import { ComponentExamples } from './component-documentation/component-page/component-examples';
 import { ComponentOverview } from './component-documentation/component-page/component-overview';
 import { NxvComponentPage } from './component-documentation/component-page/component-page';
 import { ComponentSlots } from './component-documentation/component-page/component-slots';
@@ -61,7 +60,6 @@ export const createViewerRoutes: (args: any) => Routes = (args) => [
               { path: 'overview', component: ComponentOverview, pathMatch: 'full' },
               { path: 'api', component: ComponentApi, pathMatch: 'full' },
               { path: 'slots', component: ComponentSlots, pathMatch: 'full' },
-              { path: 'examples', component: ComponentExamples, pathMatch: 'full' },
               { path: '**', redirectTo: 'overview' },
             ],
           },

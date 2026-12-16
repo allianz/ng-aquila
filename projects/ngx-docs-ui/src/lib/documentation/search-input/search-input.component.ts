@@ -9,7 +9,6 @@ import {
   ElementRef,
   input,
   OnInit,
-  output,
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -25,14 +24,8 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
   imports: [NxButtonModule, NxFormfieldModule, NxIconModule, NxInputModule, FormsModule],
 })
 export class NxvSearchInputComponent implements OnInit {
-  /**
-   * Enables mobile behavior: the clear button is always shown and, when pressed
-   * while the input is empty, emits `close` instead of clearing.
-   */
-  readonly mobile = input(false, { transform: booleanAttribute });
-
-  /** Emits when the user dismisses the search (clear pressed on empty input). */
-  readonly close = output<void>();
+  /** Whether the search sits on a dark (inverse) surface. */
+  readonly inverse = input(false, { transform: booleanAttribute });
 
   readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
@@ -82,12 +75,6 @@ export class NxvSearchInputComponent implements OnInit {
   }
 
   resetSearchInput(): void {
-    // In mobile mode, pressing clear while the input is already empty means
-    // "dismiss the expanded search" — let the host component handle it.
-    if (this.mobile() && !this.searchTerm) {
-      this.close.emit();
-      return;
-    }
     this.searchTermChanged$.next('');
     this.searchTerm = '';
   }

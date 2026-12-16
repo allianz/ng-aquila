@@ -1,3 +1,4 @@
+@use 'docs-type' as type;
 @import '../../../../ng-aquila/src/shared-styles/theming/theming';
 @import '../styles/themes/docs-theme';
 
@@ -24,26 +25,25 @@ a {
 }
 
 /* Code/markdown styles */
-.docs-deprecation-warning {
-  border-width: $message-border-width;
-  border-style: solid;
-  border-color: v(message-warning-border-color);
-  padding: 24px - $message-border-width;
+// Styled from the nx-message tokens, so they look like an info or warning message.
+.docs-deprecation-warning,
+.docs-info {
+  margin-bottom: 24px;
+  padding: v(message-padding);
+  border: v(message-border-size) solid v(message-info-border-color);
   border-radius: v(message-border-radius);
-  background-color: v(documentation-message-warning-background-color);
-  margin-bottom: 16px;
-  color: v(message-warning-text-color);
+  background-color: v(message-info-background-color);
+  color: v(message-info-text-color);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
-.docs-info {
-  border-width: $message-border-width;
-  border-style: solid;
-  border-color: v(message-info-border-color);
-  padding: v(message-padding);
-  border-radius: v(message-border-radius);
-  background-color: rgb(from var(--message-info-border-color) r g b / 0.12);
-  margin-bottom: 16px;
-  color: v(message-info-text-color);
+.docs-deprecation-warning {
+  border-color: v(message-warning-border-color);
+  background-color: v(message-warning-background-color);
+  color: v(message-warning-text-color);
 }
 
 .docs-danger-text {
@@ -70,28 +70,28 @@ a {
   padding: 24px;
 }
 
-::ng-deep .docs-markdown--ul {
+.docs-markdown--ul {
   margin-left: 24px;
   margin-bottom: 24px;
 }
 
-::ng-deep .docs-markdown--li {
+.docs-markdown--li {
   list-style: square;
 }
 
-::ng-deep .docs-api {
-  font-size: 1rem;
-  line-height: 1.5rem;
+.docs-api,
+.docs-api-property,
+.docs-info,
+.docs-deprecation-warning {
+  @include type.text(compact);
 }
 
-::ng-deep .docs-api-property {
-  font-size: 1rem;
-  line-height: 1.5rem;
+.docs-api-property {
   margin: 0;
 }
 
-::ng-deep .docs-api-module-import,
-::ng-deep .docs-api__selector-container {
+.docs-api-module-import,
+.docs-api__selector-container {
   border-width: 1px;
   border-style: solid;
   border-color: v(documentation-api-codebox-border-color);
@@ -100,21 +100,21 @@ a {
   padding: 12px;
 }
 
-::ng-deep .docs-api__selector-container {
+.docs-api__selector-container {
   padding: 4px 8px;
 }
 
-::ng-deep .docs-api-class-extends-label {
+.docs-api-class-extends-label {
   opacity: 0.5;
 }
 
-::ng-deep .docs-api-content-slots {
+.docs-api-content-slots {
   margin-bottom: 32px;
 }
 
 // Keeps the heading size the .docs-api-h3 rule gives it, so the host selector reads the same as a
 // class name on the api page, and only tightens the gap to the slot list below.
-::ng-deep .docs-api-content-slots__class {
+.docs-api-content-slots__class {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -122,19 +122,19 @@ a {
   margin: 0 0 4px;
 }
 
-::ng-deep .docs-api-content-slots__class-link {
+.docs-api-content-slots__class-link {
   font-size: 1rem;
   font-weight: 400;
 }
 
-::ng-deep .docs-api-content-slots__list {
+.docs-api-content-slots__list {
   list-style: none;
   margin: 0;
   // Lines up the trunk of the tree under the first character of the host selector above it.
   padding-left: 32px;
 }
 
-::ng-deep .docs-api-content-slots__item {
+.docs-api-content-slots__item {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -173,7 +173,7 @@ a {
   }
 }
 
-::ng-deep .docs-api-content-slots__slot {
+.docs-api-content-slots__slot {
   border-width: 1px;
   border-style: solid;
   border-color: v(card-border-color);
@@ -183,23 +183,23 @@ a {
 }
 
 // Transparent rather than none keeps the default slot the same size as the chips, so the columns line up.
-::ng-deep .docs-api-content-slots__slot--any {
+.docs-api-content-slots__slot--any {
   border-color: transparent;
 }
 
 // A slot whose selector no documented directive matches still documents what the slot takes.
-::ng-deep .docs-api-content-slots__slot--unmatched {
+.docs-api-content-slots__slot--unmatched {
   border-style: dotted;
   opacity: 0.6;
 }
 
-::ng-deep .docs-api-content-slots__targets::before {
+.docs-api-content-slots__targets::before {
   content: '\2192';
   margin-right: 8px;
   opacity: 0.5;
 }
 
-::ng-deep .docs-api-content-slots__description {
+.docs-api-content-slots__description {
   flex-basis: 100%;
   opacity: 0.75;
   font-size: 0.875rem;
@@ -208,32 +208,30 @@ a {
 
 // Where subgrid is available the selectors and the targets of all branches line up in two columns.
 @supports (grid-template-columns: subgrid) {
-  ::ng-deep .docs-api-content-slots__list {
+  .docs-api-content-slots__list {
     display: grid;
     grid-template-columns: max-content 1fr;
   }
 
-  ::ng-deep .docs-api-content-slots__item {
+  .docs-api-content-slots__item {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
   }
 
-  ::ng-deep .docs-api-content-slots__description {
+  .docs-api-content-slots__description {
     grid-column: 1 / -1;
   }
 }
 
-::ng-deep .docs-api table,
-::ng-deep .docs-markdown--table {
+.docs-api table,
+.docs-markdown--table {
   width: 100%;
   border-top-width: 1px;
   border-top-style: solid;
   border-top-color: v(table-header-border-top-color);
   border-collapse: collapse;
-  font-size: 1rem;
-  line-height: 1.5rem;
-
+  @include type.text(compact);
   margin-bottom: 24px;
 
   p {
@@ -260,25 +258,24 @@ a {
   }
 }
 
-::ng-deep .docs-api-module-import__import-span,
-::ng-deep .docs-api-module-import__from-span {
+.docs-api-module-import__import-span,
+.docs-api-module-import__from-span {
   color: v(documentation-api-code-import-text-color);
 }
 
-::ng-deep .docs-api-module-import__path-span {
+.docs-api-module-import__path-span {
   color: v(documentation-api-code-path-text-color);
 }
 
-::ng-deep .docs-link,
-::ng-deep .docs-markdown--p a,
-::ng-deep .docs-markdown--li a,
-::ng-deep .docs-markdown--table a,
-::ng-deep .docs-deprecation-warning a,
-::ng-deep .docs-info a {
+.docs-link,
+.docs-markdown--p a,
+.docs-markdown--li a,
+.docs-markdown--table a,
+.docs-deprecation-warning a,
+.docs-info a {
   color: v(interactive-text);
-  font-weight: 600;
-
-  text-decoration: underline;
+  font-weight: inherit;
+  text-decoration: var(--nxv-text-link-decoration);
 
   &:hover {
     color: v(hover-link);
@@ -290,32 +287,32 @@ a {
   }
 }
 
-::ng-deep .docs-api-property__type,
-::ng-deep .docs-api-method-parameter-type,
-::ng-deep .docs-api-method-returns-type {
+.docs-api-property__type,
+.docs-api-method-parameter-type,
+.docs-api-method-returns-type {
   color: v(documentation-api-code-types-text-color);
 }
 
 // marker
-::ng-deep code.docs-api-type-alias-value,
-::ng-deep .docs-api-input__keyword,
-::ng-deep .docs-api-output__keyword {
+code.docs-api-type-alias-value,
+.docs-api-input__keyword,
+.docs-api-output__keyword {
   color: v(documentation-api-code-keywords-text-color);
 }
 
-::ng-deep .docs-api-input-marker span,
-::ng-deep .docs-api-output-marker span {
+.docs-api-input-marker span,
+.docs-api-output-marker span {
   display: inline-block;
   white-space: nowrap;
 }
 
-::ng-deep .docs-api-input-alias,
-::ng-deep .docs-api-output-alias {
+.docs-api-input-alias,
+.docs-api-output-alias {
   color: v(documentation-api-code-alias-text-color);
 }
 
-::ng-deep .docs-api-input__badge,
-::ng-deep .docs-api-output__badge {
+.docs-api-input__badge,
+.docs-api-output__badge {
   color: v(text-01);
   border-radius: 6px;
   padding: 0 6px;
@@ -323,64 +320,69 @@ a {
   margin-right: 6px;
 }
 
-::ng-deep .docs-api-input__badge {
+.docs-api-input__badge {
   background-color: rgb(from var(--documentation-api-code-alias-text-color) r g b / 0.25);
 }
 
-::ng-deep .docs-api-output__badge {
+.docs-api-output__badge {
   background-color: rgb(from var(--documentation-api-code-types-text-color) r g b / 0.25);
 }
 
-::ng-deep .docs-api-deprecated-marker,
-::ng-deep .docs-api-class-deprecated-marker {
+.docs-api-deprecated-marker,
+.docs-api-class-deprecated-marker {
   color: v(danger);
 }
 
 // Docs headings
-::ng-deep .docs-markdown--h4,
-::ng-deep .docs-api-h4 {
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 400;
-  margin: 16px 0;
+// The overview markdown uses h3 for its sections, so h2 and h3 share the section style.
+.general-overview__header,
+.docs-markdown--h1,
+.docs-api-h1 {
+  @include type.text(title);
+  color: v(headline-color);
+  margin-top: 0;
+  margin-bottom: 24px;
 }
 
-::ng-deep .docs-markdown--h3,
-::ng-deep .docs-api-h3 {
-  font-size: 1.625rem;
-  line-height: 2rem;
-  font-weight: 400;
-  margin-top: 32px;
+.component-api__header,
+.docs-markdown--h2,
+.docs-markdown--h3,
+.docs-api-h2 {
+  @include type.text(section);
+  color: v(headline-color);
+  margin-top: 64px;
   margin-bottom: 16px;
 }
 
-::ng-deep .component-api__header,
-::ng-deep .component-examples__header,
-::ng-deep .docs-markdown--h2,
-::ng-deep .docs-api-h2 {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  font-weight: 400;
-  margin-bottom: 16px;
+.component-api__header {
   margin-top: 0;
 }
 
-::ng-deep .docs-markdown--h2,
-::ng-deep .docs-api-h2 {
-  margin-top: 32px;
+.docs-markdown--h4,
+.docs-api-h3 {
+  @include type.text(subsection);
+  color: v(headline-color);
+  margin-top: 40px;
+  margin-bottom: 12px;
 }
 
-::ng-deep .general-overview__header,
-::ng-deep .docs-markdown--h1,
-::ng-deep .docs-api-h1 {
-  font-size: 2.5rem;
-  line-height: 3rem;
-  font-weight: 400;
+.docs-markdown--h5,
+.docs-markdown--h6,
+.docs-api-h4 {
+  @include type.text(minor);
+  color: v(headline-color);
   margin-top: 32px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
-::ng-deep ol {
+.docs-api-method-header {
+  @include type.text(label);
+  color: var(--nxv-text-secondary);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+ol {
   padding-left: 16px;
 
   .docs-markdown--li {
@@ -388,42 +390,180 @@ a {
   }
 }
 
-::ng-deep pre {
-  background: v(documentation-codeblock-background-color);
-  padding: 16px;
-  border-radius: 2px;
-  display: inline-block;
-  margin-top: 4px;
-  margin-bottom: 16px;
+pre {
+  display: block;
   width: 100%;
+  margin-top: 4px;
+  margin-bottom: 24px;
+  padding: 16px 24px;
+  overflow-x: auto;
+  border-radius: var(--nxv-radius-l);
+  background: var(--nxv-console-background);
+  color: var(--nxv-console-text);
+  font-family: var(--nxv-font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
 
   @media screen and (forced-colors: active) {
     border: 1px solid CanvasText;
   }
+
+  code {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
 }
 
-::ng-deep .docs-markdown--p code,
-::ng-deep .docs-deprecation-warning code,
-::ng-deep .docs-info code,
-::ng-deep .docs-markdown--li > code,
-::ng-deep .docs-markdown--table code {
-  padding: 2px;
+// Bar of the markdown code blocks, added by the doc viewer.
+.nxv-code-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -8px -8px 8px 0;
+  color: var(--nxv-console-text-secondary);
+  font-family: var(--font-family);
+}
+
+.nxv-code-block__copy {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--nxv-radius-s);
+  background: none;
+  color: var(--nxv-console-text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--nxv-console-surface);
+  }
+
+  &:focus-visible {
+    box-shadow: v(focus-box-shadow);
+    outline: 2px solid transparent;
+  }
+}
+
+// Syntax highlighting on the dark console, for the examples and the markdown code blocks.
+:is(pre, .nxv-console) {
+  .hljs-comment,
+  .hljs-quote,
+  .hljs-tag {
+    color: var(--nxv-console-text-secondary);
+  }
+
+  .hljs-comment {
+    font-style: italic;
+  }
+
+  .hljs-tag .hljs-name,
+  .hljs-selector-tag,
+  .hljs-name {
+    color: var(--nxv-console-tag);
+  }
+
+  .hljs-attr,
+  .hljs-attribute,
+  .hljs-property {
+    color: var(--nxv-console-attribute);
+  }
+
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-template-tag {
+    color: var(--nxv-console-string);
+  }
+
+  .hljs-keyword,
+  .hljs-built_in,
+  .hljs-meta,
+  .hljs-doctag {
+    color: var(--nxv-console-keyword);
+  }
+
+  .hljs-number,
+  .hljs-literal,
+  .hljs-symbol {
+    color: var(--nxv-console-number);
+  }
+
+  .hljs-title,
+  .hljs-type,
+  .hljs-class,
+  .hljs-selector-class,
+  .hljs-selector-id {
+    color: var(--nxv-console-title);
+  }
+
+  .hljs-variable,
+  .hljs-params,
+  .hljs-subst {
+    color: var(--nxv-console-text);
+  }
+}
+
+.docs-markdown--p code,
+.docs-deprecation-warning code,
+.docs-info code,
+.docs-markdown--li > code,
+.docs-markdown--table code {
+  padding: 1px 4px;
   margin: 0;
-  background-color: v(documentation-markdown-code-background-color);
-  border-radius: 4px;
+  background-color: var(--nxv-surface-subtle);
+  border: 1px solid var(--nxv-border);
+  border-radius: var(--nxv-radius-s);
+  font-family: var(--nxv-font-family-mono);
+  font-size: 0.875em;
 }
 
-::ng-deep p.docs-markdown--p {
+p.docs-markdown--p {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.docs-markdown--p,
+.docs-markdown--li {
+  @include type.text(body);
+}
+
+.docs-markdown--h1 + .docs-markdown--p {
+  @include type.text(lead);
+}
+
+// Callouts, tables and the api pages are set compact, including the markdown inside them.
+:is(.docs-api, .docs-info, .docs-deprecation-warning, .docs-markdown--table)
+  :is(.docs-markdown--p, .docs-markdown--li) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:is(.docs-markdown--p, .docs-markdown--li, .docs-markdown--table, .docs-api) :is(strong, b) {
+  font-weight: var(--nxv-text-strong-weight);
+}
+
+.docs-markdown--h1,
+.docs-markdown--h2,
+.docs-markdown--h3,
+.docs-markdown--h4,
+.docs-markdown--h5,
+.docs-markdown--h6,
+.docs-markdown--p,
+.docs-markdown--ul,
+.docs-markdown--ol,
+.docs-info,
+.docs-deprecation-warning {
+  max-width: 42rem;
+}
+
+.docs-markdown--h1:first-child,
+.docs-markdown--h2:first-child,
+.docs-markdown--h3:first-child,
+.docs-markdown--h4:first-child {
   margin-top: 0;
 }
 
-::ng-deep .docs-markdown--h3:first-child,
-::ng-deep .docs-markdown--h2:first-child,
-::ng-deep .docs-markdown--h1:first-child {
-  margin-top: 0;
-}
-
-::ng-deep .docs-api-method-card {
+.docs-api-method-card {
   border-width: 1px;
   border-style: solid;
   border-color: v(documentation-api-methodbox-border-color);
@@ -432,12 +572,12 @@ a {
   margin-bottom: 24px;
 }
 
-::ng-deep .docs-api-method-name {
-  font-weight: 600;
+.docs-api-method-name {
+  font-weight: var(--nxv-text-strong-weight);
   margin-bottom: 0;
 }
 
-::ng-deep .docs-api-method-card-header {
+.docs-api-method-card-header {
   border-bottom-width: 1px;
   border-bottom-style: solid;
   border-bottom-color: v(documentation-api-methodbox-border-color);
@@ -445,7 +585,7 @@ a {
   background-color: v(documentation-api-methodbox-header-background-color);
 }
 
-::ng-deep .docs-api-method-description {
+.docs-api-method-description {
   padding: 12px;
 
   p {
@@ -457,43 +597,43 @@ a {
   }
 }
 
-::ng-deep .docs-api-method-params,
-::ng-deep .docs-api-method-returns {
+.docs-api-method-params,
+.docs-api-method-returns {
   border-top-width: 1px;
   border-top-style: solid;
   border-top-color: v(documentation-api-methodbox-border-color);
   padding: 12px;
 }
 
-::ng-deep .docs-api-method-returns p {
+.docs-api-method-returns p {
   margin-top: 0;
   margin-bottom: 0;
 }
 
-::ng-deep .docs-api-method-params .docs-api-parameter-container:not(:last-child) {
+.docs-api-method-params .docs-api-parameter-container:not(:last-child) {
   border-bottom-width: 1px;
   border-bottom-style: solid;
   border-bottom-color: v(documentation-api-methodbox-border-color);
   padding-bottom: 8px;
 }
 
-::ng-deep .docs-api-method-param-title,
-::ng-deep .docs-api-method-returns-title {
-  font-weight: 600;
+.docs-api-method-param-title,
+.docs-api-method-returns-title {
+  font-weight: var(--nxv-text-strong-weight);
   margin-top: 0;
   margin-bottom: 8px;
 }
 
-::ng-deep .docs-api-parameter-container {
+.docs-api-parameter-container {
   margin-top: 8px;
 }
 
-::ng-deep .docs-api-parameter-name {
+.docs-api-parameter-name {
   margin-top: 8px;
   display: block;
 }
 
-::ng-deep .docs-api-method-parameter-description {
+.docs-api-method-parameter-description {
   p {
     margin: 0;
   }
@@ -963,6 +1103,7 @@ a {
 
 summary {
   color: v(accordion-extra-light-header-text-color);
-  @include type-style(accordion-extra-light);
+  @include type.text(chrome);
+  font-weight: var(--nxv-text-strong-weight);
   cursor: pointer;
 }

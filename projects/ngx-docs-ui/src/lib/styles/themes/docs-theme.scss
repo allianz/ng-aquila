@@ -14,6 +14,9 @@ $nx-theme-documentation: (
   documentation-svg-filter: none,
   documentation-message-warning-background-color: message-warning-background-color,
   documentation-codeblock-background-color: ui-02,
+  documentation-console-background: color.adjust(#0f2a3d, $lightness: -6%, $space: hsl),
+  documentation-rail-inset: 16px,
+  documentation-rail-item-radius: 4px,
   // Tokens for examples
   documentation-avatar-color-1: #87d68d,
   documentation-avatar-color-2: #27abd6,

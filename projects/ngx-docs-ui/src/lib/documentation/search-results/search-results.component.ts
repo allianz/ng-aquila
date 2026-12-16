@@ -10,7 +10,6 @@ import {
   NxPopoverTitleDirective,
 } from '@allianz/ng-aquila/popover';
 import { NxAccentColorComponent } from '@allianz/ng-aquila/text';
-import { CdkScrollable } from '@angular/cdk/scrolling';
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -35,7 +34,6 @@ import { NxvComponentIconComponent } from '../component-icon/component-icon.comp
   styleUrls: ['./search-results.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CdkScrollable,
     NxGridModule,
     NxLinkModule,
     NxBadgeModule,

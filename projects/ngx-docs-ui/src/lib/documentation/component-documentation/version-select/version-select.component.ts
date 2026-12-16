@@ -5,9 +5,11 @@ import {
 } from '@allianz/ng-aquila/context-menu';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   Inject,
+  input,
   Input,
   Optional,
   ViewChild,
@@ -26,6 +28,9 @@ import { DocVersionChannel, DocVersions } from './../../../core/types';
 export class NxVersionSelectComponent {
   _selected = '';
   _versionSelectIsOpened = false;
+
+  /** Whether the select sits on a dark (inverse) surface. */
+  readonly inverse = input(false, { transform: booleanAttribute });
 
   @Input() set versions(value: DocVersions) {
     this._versions = value;
@@ -58,15 +63,8 @@ export class NxVersionSelectComponent {
     return `${channel}`;
   }
 
-  mobileFormatVersion(channel: string) {
-    // Only show the version when the current one is selected.
-    // We won't know the opposite version, as we don't maintain them
-    // in both directions
-    if (this.versions && this.versions.currentChannel === channel) {
-      return `${this.versions.currentVersion}`;
-    }
-
-    return `${channel}`;
+  versionLabel() {
+    return this.versions ? `v${this.versions.currentVersion}` : '';
   }
 
   changeVersion(channel: DocVersionChannel) {

@@ -1,47 +1,26 @@
-import { NxActionModule } from '@allianz/ng-aquila/action';
-import { NxGridModule } from '@allianz/ng-aquila/grid';
-import { NxSidebarModule } from '@allianz/ng-aquila/sidebar';
 import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
-import {
-  ActivatedRoute,
-  Router,
-  RouterLink,
-  RouterLinkActive,
-  RouterOutlet,
-} from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { Subject } from 'rxjs';
 import { map, takeUntil } from 'rxjs/operators';
 
-import { GuideDescriptor, Manifest } from '../../core/manifest';
+import { Manifest } from '../../core/manifest';
 import { ManifestService } from '../../service/manifest.service';
 import { NxvFooterComponent } from '../component-documentation/footer/footer.component';
-import { DocumentationFrameComponent } from '../documentation-frame.component';
 
 @Component({
   selector: 'nxv-guides',
   templateUrl: 'guides.component.html',
   styleUrls: ['guides.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    NxSidebarModule,
-    NxActionModule,
-    RouterLinkActive,
-    RouterLink,
-    NxGridModule,
-    RouterOutlet,
-    NxvFooterComponent,
-  ],
+  imports: [RouterOutlet, NxvFooterComponent],
 })
 export class NxvGuidesComponent implements OnDestroy {
-  availableGuides!: GuideDescriptor[];
-
   private readonly _destroyed = new Subject<void>();
 
   constructor(
     manifestService: ManifestService,
     private readonly router: Router,
     private readonly route: ActivatedRoute,
-    readonly documentationFrame: DocumentationFrameComponent,
   ) {
     manifestService.manifest
       .pipe(
@@ -49,11 +28,12 @@ export class NxvGuidesComponent implements OnDestroy {
         takeUntil(this._destroyed),
       )
       .subscribe((guides) => {
-        this.availableGuides = guides;
         const hasChildRoute = this.route.snapshot.firstChild;
 
         if (guides.length && !hasChildRoute) {
-          this.router.navigate([guides[0].id], { relativeTo: this.route });
+          const first =
+            guides.find((g) => g.category === 'get-started' && g.order === 1) ?? guides[0];
+          this.router.navigate([first.id], { relativeTo: this.route, replaceUrl: true });
         }
       });
   }
@@ -61,9 +41,5 @@ export class NxvGuidesComponent implements OnDestroy {
   ngOnDestroy(): void {
     this._destroyed.next();
     this._destroyed.complete();
-  }
-
-  mainContentClicked() {
-    this.documentationFrame.mobileSidebar = false;
   }
 }

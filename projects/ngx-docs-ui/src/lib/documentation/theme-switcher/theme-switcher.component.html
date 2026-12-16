@@ -1,17 +1,19 @@
 <button
-  nxButton="primary small"
+  nxButton="secondary small"
+  [inverse]="inverse()"
   class="nx-margin-bottom-0"
+  type="button"
   [nxContextMenuTriggerFor]="nxvThemeSwitch"
   (contextMenuOpened)="_themeSwitchIsOpened = true"
   (contextMenuClosed)="_themeSwitchIsOpened = false"
-  aria-label="switch color theme"
+  [attr.aria-label]="'Theme: ' + selectedTheme().displayName"
   [loading]="isThemeLoading()"
 >
-  <nx-icon name="fill-drip" nxIconPositionStart></nx-icon>
   <span class="label-text">{{ selectedTheme().displayName }}</span>
   <nx-icon
-    name="chevron-down"
+    name="chevron-down-small"
     nxIconPositionEnd
+    aria-hidden="true"
     [class.icon-rotated]="_themeSwitchIsOpened"
   ></nx-icon>
 </button>

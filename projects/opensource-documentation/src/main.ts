@@ -17,6 +17,7 @@ import {
   NX_DOCS_SELECTABLE_THEMES,
   NXV_MANIFEST_TOKEN,
   NxvDocumentationModule,
+  Theme,
 } from '@allianz/ngx-docs-ui';
 import { importProvidersFrom, provideZonelessChangeDetection } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -33,6 +34,8 @@ import { WelcomeComponent } from './app/welcome/welcome.component';
 
 const LOGO_PATH: LogoPath = {
   logoWithTitlePath: 'assets/logos/aposin_logo.svg',
+  logoPath: 'assets/logos/aposin_logo.svg',
+  productName: 'ng-aquila',
 };
 const DOC_VERSIONS: DocVersions = {
   currentVersion: PACKAGE.version,
@@ -42,13 +45,19 @@ const DOC_VERSIONS: DocVersions = {
     url: (VERSIONS.urls as { [key: string]: string })[channel],
   })),
 };
-const DOCS_THEMES = [
-  { name: 'aquila', displayName: 'Default', url: 'assets/aquila.css' },
-  { name: 'aquila-expert', displayName: 'Expert', url: 'assets/expert.css' },
+const DOCS_THEMES: Theme[] = [
+  { name: 'aquila', family: 'aquila', displayName: 'Aquila', url: 'assets/aquila.css' },
+  {
+    name: 'aquila-expert',
+    family: 'aquila',
+    displayName: 'Aquila · Expert',
+    url: 'assets/expert.css',
+  },
 ];
 const GITHUB_REPO_LINK: GithubLinkConfig = {
   repoLink: 'https://github.com/allianz/ng-aquila',
   logoAltText: 'Github Brand Logo',
+  componentSourceUrl: 'https://github.com/allianz/ng-aquila/tree/main/projects/ng-aquila/src/{id}',
 };
 const ROUTES: Routes = [
   {

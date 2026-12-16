@@ -1,0 +1,85 @@
+// Tokens of the documentation chrome (rail, content header, example console, TOC).
+// The `--semantic-*` tokens only exist in A1 themes; every other theme falls through to
+// the ng-aquila component tokens or to the `--documentation-*` tokens of the app's docs theme.
+@mixin docs-tokens {
+  --nxv-page-background: var(--semantic-color-background-default, var(--ui-01));
+  --nxv-text: var(--text-01);
+  // Both secondary mixes are 80% so NDBX's #414141 stays AA on its #f5f5f5 rail (5.3:1); 70% fails.
+  --nxv-text-secondary: var(
+    --semantic-color-on-surface-secondary-resting,
+    color-mix(in srgb, var(--text-01) 80%, transparent)
+  );
+  --nxv-accent: var(--semantic-color-brand-default-resting, var(--interactive-text));
+  --nxv-border: var(--header-border-color);
+  --nxv-surface-subtle: var(--semantic-color-surface-subtle-resting, var(--ui-02));
+  --nxv-radius-s: var(--semantic-border-radius-s, 4px);
+  --nxv-radius-m: var(--semantic-border-radius-m, 8px);
+  --nxv-radius-l: var(--semantic-border-radius-l, 12px);
+  --nxv-font-family-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --nxv-header-height: 64px;
+  // The grid's outer inset, like nx-header, so content lines up with it and follows the grid type.
+  --nxv-content-inset: var(--layout-inset-base);
+  --nxv-content-inset-top: var(--semantic-inset-all-surface-static-800, 32px);
+  --nxv-toc-width: 200px;
+
+  // A1 draws the rail in the inverse (brand) color context.
+  --nxv-rail-width: 272px;
+  --nxv-rail-background: var(
+    --semantic-color-background-default-inverse,
+    var(--documentation-rail-background, var(--sidebar-background-color))
+  );
+  --nxv-rail-text: var(--semantic-color-on-surface-primary-inverse-resting, var(--action-color));
+  --nxv-rail-text-secondary: var(
+    --semantic-color-on-surface-secondary-inverse-resting,
+    color-mix(in srgb, var(--action-color) 80%, transparent)
+  );
+  --nxv-rail-border: var(
+    --semantic-color-border-tertiary-inverse-resting,
+    var(--header-border-color)
+  );
+  --nxv-rail-item-hover-background: var(--semantic-color-surface-default-inverse-hover);
+  --nxv-rail-item-selected-text: var(--semantic-color-on-surface-primary-inverse-resting);
+  --nxv-rail-item-selected-background: var(
+    --semantic-color-selection-surface-subtle-inverse-resting
+  );
+  --nxv-rail-item-selected-hover-background: var(
+    --semantic-color-selection-surface-subtle-inverse-hover
+  );
+  --nxv-rail-item-selected-active-background: var(
+    --semantic-color-selection-surface-subtle-inverse-active
+  );
+  --nxv-rail-inset: var(
+    --semantic-inset-all-surface-static-400,
+    var(--documentation-rail-inset, 0px)
+  );
+  --nxv-rail-item-radius: var(
+    --semantic-border-radius-m,
+    var(--documentation-rail-item-radius, 0px)
+  );
+
+  // Code is always shown on a dark console, also in light themes.
+  --nxv-console-background: var(
+    --semantic-color-background-default-inverse,
+    var(--documentation-console-background, #1e1e1e)
+  );
+  --nxv-console-surface: var(
+    --semantic-color-surface-subtle-inverse-resting,
+    rgb(255 255 255 / 0.1)
+  );
+  --nxv-console-text: var(--semantic-color-on-surface-primary-inverse-resting, #ffffff);
+  --nxv-console-text-secondary: var(
+    --semantic-color-on-surface-secondary-inverse-resting,
+    rgb(255 255 255 / 0.56)
+  );
+  --nxv-console-tag: var(--semantic-color-on-accent-subtle-inverse-blue-resting, #9cc4f5);
+  --nxv-console-attribute: var(--semantic-color-on-accent-subtle-inverse-teal-resting, #8de3e2);
+  --nxv-console-string: var(--semantic-color-on-accent-subtle-inverse-aqua-resting, #b2dcea);
+  --nxv-console-keyword: var(--semantic-color-on-accent-subtle-inverse-purple-resting, #d7b8f7);
+  --nxv-console-number: var(--semantic-color-on-accent-subtle-inverse-orange-resting, #f8c08f);
+  --nxv-console-title: var(--semantic-color-on-accent-subtle-inverse-yellow-resting, #f5dd8b);
+
+  @media (max-width: 703px) {
+    --nxv-content-inset: var(--layout-inset-mobile);
+  }
+}

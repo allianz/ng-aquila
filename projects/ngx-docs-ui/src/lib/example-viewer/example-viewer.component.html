@@ -1,66 +1,98 @@
 <div
   class="nxv-example-viewer"
-  [class.nxv-example-viewer--no-box]="config?.hideHeader"
-  [attr.data-festive]="config?.hideHeader ? null : _festiveVariant"
+  [class.nxv-example-viewer--no-box]="config?.hideHeader || config?.stage"
+  [class.nxv-example-viewer--stage]="config?.stage"
+  [attr.data-festive]="config?.hideHeader || config?.stage ? null : _festiveVariant"
 >
-  @if (!config?.hideHeader) {
+  @if (config?.stage) {
+    <a
+      nxIconButton="tertiary small"
+      class="nxv-example-viewer__stage-fullscreen"
+      [routerLink]="'/examples/' + example"
+      queryParamsHandling="preserve"
+      aria-label="View example in fullscreen"
+      nxTooltip="View example in fullscreen"
+      nxTooltipPosition="top"
+    >
+      <nx-icon name="nxv-maximize" aria-hidden="true"></nx-icon>
+    </a>
+  } @else if (!config?.hideHeader) {
     <div class="nxv-example-viewer__header">
-      <span nxCopytext="small">
-        {{ exampleDescriptor.title }}
-      </span>
+      <span class="nxv-example-viewer__title">{{ exampleDescriptor.title }}</span>
       <div class="nxv-example-viewer__actions">
-        @if (showSourceCode) {
-          <button
-            nxButton="small secondary"
-            class="nxv-example-viewer__copy-code-button"
-            (click)="copySourceCode()"
-          >
-            <nx-icon name="duplicate"></nx-icon>
-            {{ copyButtonText }}
-          </button>
-        }
         <button
-          nxButton="small secondary"
+          nxButton="secondary small"
           class="nxv-example-viewer__show-code-button"
+          type="button"
+          [attr.aria-expanded]="showSourceCode"
+          [attr.aria-controls]="_sourceId"
           (click)="toggleSourceView()"
         >
-          {{ showSourceCode ? 'hide' : 'show code' }}
-        </button>
-        <button
-          [routerLink]="'/examples/' + example"
-          nxTooltip="View example in fullscreen"
-          nxTooltipPosition="top"
-          queryParamsHandling="preserve"
-          class="nxv-fullscreen-button"
-          nxPlainButton
-          type="button"
-        >
-          <nx-icon name="popout" aria-hidden="true"></nx-icon>
+          {{ showSourceCode ? 'Hide code' : 'Show code' }}
+          <nx-icon
+            [name]="showSourceCode ? 'chevron-up-small' : 'chevron-down-small'"
+            nxIconPositionEnd
+            aria-hidden="true"
+          ></nx-icon>
         </button>
         @if (!config?.hideStackblitzButton) {
           <nxv-stack-blitz-button [example]="example"></nxv-stack-blitz-button>
         }
+        <a
+          nxIconButton="tertiary small"
+          class="nxv-fullscreen-button"
+          [routerLink]="'/examples/' + example"
+          queryParamsHandling="preserve"
+          aria-label="View example in fullscreen"
+          nxTooltip="View example in fullscreen"
+          nxTooltipPosition="top"
+        >
+          <nx-icon name="nxv-maximize" aria-hidden="true"></nx-icon>
+        </a>
       </div>
     </div>
   }
-  <!-- Code to the example -->
+
   @if (showSourceCode) {
-    <div class="nxv-example-viewer__source">
-      <nx-tab-group #tabsComponent appearance="expert">
-        @for (type of exampleDescriptorTypes; track type) {
-          <nx-tab [label]="type.label">
-            <div class="nvx-tab__content">
-              <pre class="nxv-docs__example-code"><nxv-doc-viewer id={{type.type}}
-              [fileUrl]="getExampleSourceUrl(type.type, exampleDescriptor.url)"></nxv-doc-viewer>
-            </pre>
-            </div>
-          </nx-tab>
-        }
-      </nx-tab-group>
+    <div class="nxv-console" [id]="_sourceId">
+      <div class="nxv-console__bar">
+        <div class="nxv-console__files" role="group" aria-label="Source file">
+          @for (type of exampleDescriptorTypes; track type.type) {
+            <button
+              type="button"
+              class="nxv-console__file"
+              [attr.aria-pressed]="type.type === activeType"
+              (click)="activeType = type.type"
+            >
+              {{ type.label }}
+            </button>
+          }
+        </div>
+        <button
+          nxIconButton="tertiary small"
+          inverse
+          class="nxv-console__copy nxv-example-viewer__copy-code-button"
+          type="button"
+          [attr.aria-label]="copied ? 'Copied' : 'Copy ' + activeType + ' code'"
+          (click)="copySourceCode()"
+        >
+          <nx-icon [name]="copied ? 'nxv-check' : 'nxv-copy'" aria-hidden="true"></nx-icon>
+        </button>
+        <span class="cdk-visually-hidden" aria-live="polite">{{ copied ? 'Copied' : '' }}</span>
+      </div>
+      @for (type of exampleDescriptorTypes; track type.type) {
+        <div class="nxv-console__code" [hidden]="type.type !== activeType">
+          <ol class="nxv-console__gutter" aria-hidden="true">
+            @for (line of _lines(type.type); track $index) {
+              <li></li>
+            }
+          </ol>
+          <pre
+            class="nxv-docs__example-code"
+          ><nxv-doc-viewer [id]="type.type" [fileUrl]="getExampleSourceUrl(type.type, exampleDescriptor.url)" (contentLoaded)="onSourceLoaded()"></nxv-doc-viewer></pre>
+        </div>
+      }
     </div>
-  }
-  @if (showSourceCode) {
-    <hr class="nxv-example-viewer__divider" />
   }
 
   <!-- Live example -->

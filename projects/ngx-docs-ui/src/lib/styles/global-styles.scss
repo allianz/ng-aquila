@@ -1,8 +1,27 @@
 @use 'sass:list';
+@use './docs-tokens' as docs;
+@use './docs-type' as type;
 
 /* Import global styles here */
 @import '@angular/cdk/overlay-prebuilt.css';
 @import '@angular/cdk/a11y-prebuilt.css';
+
+:root {
+  @include docs.docs-tokens;
+}
+
+:root,
+:root[data-nxv-type='aquila'] {
+  @include type.aquila;
+}
+
+:root[data-nxv-type='a1'] {
+  @include type.a1;
+}
+
+:root[data-nxv-type='ndbx'] {
+  @include type.ndbx;
+}
 
 // TODO maybe remove if ABS is removed
 // for the abs theme

@@ -1,23 +1,34 @@
 <button
-  nxButton="tertiary small"
-  class="nx-margin-bottom-0"
+  nxPlainButton
+  variant="secondary"
+  size="small"
+  [inverse]="inverse()"
+  type="button"
   [nxContextMenuTriggerFor]="nxvVersionSelect"
   (contextMenuOpened)="_versionSelectIsOpened = true"
   (contextMenuClosed)="_versionSelectIsOpened = false"
+  [attr.aria-label]="'Version ' + versionLabel() + ', switch version'"
 >
-  <span class="desktop-label">{{ formatVersion(_selected) }}</span>
-  <span class="mobile-label">{{ mobileFormatVersion(_selected) }}</span>
+  {{ versionLabel() }}
   <nx-icon
-    name="chevron-down"
+    name="chevron-down-small"
     nxIconPositionEnd
+    aria-hidden="true"
     [class.icon-rotated]="_versionSelectIsOpened"
   ></nx-icon>
 </button>
 
 <nx-context-menu #nxvVersionSelect="nxContextMenu">
   @for (channel of versions.channels; track channel) {
-    <button nxContextMenuItem type="button" (click)="changeVersion(channel)" [value]="channel.name">
-      {{ channel.name }}
+    <button
+      nxContextMenuItem
+      type="button"
+      selectable="single"
+      [selected]="channel.name === _selected"
+      (click)="changeVersion(channel)"
+      [value]="channel.name"
+    >
+      {{ formatVersion(channel.name) }}
     </button>
   }
 </nx-context-menu>

@@ -1,7 +1,14 @@
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxContextMenuModule } from '@allianz/ng-aquila/context-menu';
-import { NxIconModule, NxIconRegistry } from '@allianz/ng-aquila/icon';
-import { ChangeDetectionStrategy, Component, inject, input, model } from '@angular/core';
+import { NxIconModule } from '@allianz/ng-aquila/icon';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+  model,
+} from '@angular/core';
 
 import { Theme, ThemeSwitcherService } from './theme-switcher.service';
 
@@ -16,6 +23,8 @@ export class NxvThemeSwitcherComponent {
   _themeSwitchIsOpened = false;
 
   readonly themes = input<Theme[]>([]);
+  /** Whether the switch sits on a dark (inverse) surface. */
+  readonly inverse = input(false, { transform: booleanAttribute });
 
   readonly selectedTheme = model.required<Theme>();
   readonly selectedGridType = model<'default' | 'functional'>('default');
@@ -23,11 +32,6 @@ export class NxvThemeSwitcherComponent {
 
   private readonly _themeSwitcherService = inject(ThemeSwitcherService);
   readonly isThemeLoading = this._themeSwitcherService.isThemeLoading;
-
-  constructor(private readonly iconRegistry: NxIconRegistry) {
-    this.iconRegistry.registerFont('fa', 'fas', 'fa-');
-    this.iconRegistry.addFontIcon('fill-drip', 'fill-drip', 'fa');
-  }
 
   select(theme: Theme) {
     this.selectedTheme.set(theme);

@@ -1,15 +1,14 @@
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxIconModule } from '@allianz/ng-aquila/icon';
-import { NxLinkModule } from '@allianz/ng-aquila/link';
-import { NxTabGroupComponent, NxTabsModule } from '@allianz/ng-aquila/tabs';
 import { NxTooltipModule } from '@allianz/ng-aquila/tooltip';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
+  inject,
   Input,
   QueryList,
-  ViewChild,
   ViewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -26,9 +25,12 @@ interface ExampleConfig {
   hideHeader?: boolean;
   hideStackblitzButton?: boolean;
   privateExample?: boolean;
+  /** Shows the example on a stage without toolbar, meant for a showcase at the top of a page. */
+  stage?: boolean;
 }
 
 let nextFestiveVariant = 0;
+let nextSourceId = 0;
 
 @Component({
   selector: 'nxv-example-viewer',
@@ -38,31 +40,32 @@ let nextFestiveVariant = 0;
   imports: [
     NxButtonModule,
     NxIconModule,
-    NxLinkModule,
     NxTooltipModule,
     RouterLink,
     StackBlitzButton,
-    NxTabsModule,
     DocViewerComponent,
     LazyExampleOutletComponent,
   ],
 })
 export class ExampleViewerComponent {
   protected readonly _festiveVariant = nextFestiveVariant++ % 6;
+  protected readonly _sourceId = `nxv-example-source-${nextSourceId++}`;
+  private readonly _cdr = inject(ChangeDetectorRef);
   moduleId!: string;
   showSourceCode = false;
+  activeType = 'html';
+  copied = false;
+  private readonly _lineCounts: { [key: string]: number } = {};
   exampleData!: ComponentExample;
   exampleDescriptor!: ExampleDescriptor;
   examplePortal!: ComponentPortal<any>;
   exampleDescriptorTypes = [
     { type: 'html', label: 'html' },
-    { type: 'ts', label: 'typescript' },
+    { type: 'ts', label: 'ts' },
     { type: 'css', label: 'css' },
   ];
-  copyButtonText = 'copy';
 
   @ViewChildren(DocViewerComponent) docViewers!: QueryList<DocViewerComponent>;
-  @ViewChild(NxTabGroupComponent) tabGroup!: NxTabGroupComponent;
 
   exampleComponent = null;
   exampleModuleFactory = null;
@@ -92,18 +95,31 @@ export class ExampleViewerComponent {
   }
 
   copySourceCode() {
-    const currentTabType = this.exampleDescriptorTypes[this.tabGroup.selectedIndex].type;
-    const currentContent = this.docViewers
-      .toArray()
-      .filter((viewer) => viewer.id === currentTabType)
-      .pop()?.content;
-    this.copyButtonText = 'copied!';
+    const currentContent = this._viewer(this.activeType)?.content;
+    this.copied = true;
 
     setTimeout(() => {
-      this.copyButtonText = 'copy';
-    }, 500);
+      this.copied = false;
+      this._cdr.markForCheck();
+    }, 1500);
 
     this.copyService.copyText(currentContent);
+  }
+
+  onSourceLoaded() {
+    for (const { type } of this.exampleDescriptorTypes) {
+      const content: string | undefined = this._viewer(type)?.content;
+      this._lineCounts[type] = content ? content.replace(/\n$/, '').split('\n').length : 0;
+    }
+    this._cdr.markForCheck();
+  }
+
+  protected _lines(type: string) {
+    return Array.from({ length: this._lineCounts[type] ?? 0 });
+  }
+
+  private _viewer(type: string) {
+    return this.docViewers?.find((viewer) => viewer.id === type);
   }
 
   getExampleSourceUrl(type: string, url: string) {

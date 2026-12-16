@@ -1,5 +1,7 @@
 ---
 title: Schematics
+category: get-started
+order: 5
 ---
 
 # Schematics

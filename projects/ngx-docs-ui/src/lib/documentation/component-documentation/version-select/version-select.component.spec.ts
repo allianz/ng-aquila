@@ -86,13 +86,13 @@ describe('NxvVersionSelectComponent', () => {
     expect(channels[0].textContent).toContain('old');
   }));
 
-  it('should show the version on the current channel', fakeAsync(() => {
+  it('should show the current version on the trigger', fakeAsync(() => {
     createTestComponent(BasicVersionSelect);
     openContextMenu();
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     flush();
-    expect(button.innerText).toBe('next (7.4.0-beta.0)');
+    expect(button.innerText).toBe('v7.4.0-beta.0');
   }));
 });
 

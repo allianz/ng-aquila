@@ -1,48 +1,15 @@
 :host {
   display: flex;
-  height: 100%;
-}
-
-::ng-deep .docs-sidebar .nx-sidebar__toggle-button {
-  // css workaround until the sidebar has the option to hide the toggle
-  display: none;
-}
-
-main {
-  overflow: auto;
-  height: 100%;
-  width: 100%;
-  display: flex;
   flex-direction: column;
-}
-
-.documentation__wrapper {
   flex: 1 0 auto;
 }
 
-:host ::ng-deep {
-  .docs-a1,
-  .docs-ndbx {
-    display: none;
-  }
+.nxv-page {
+  flex: 1 0 auto;
+  padding: var(--nxv-content-inset-top) var(--nxv-content-inset);
 
-  .theme-a1 {
-    .docs-a1 {
-      display: block;
-    }
-
-    .docs-hide-a1 {
-      display: none;
-    }
-  }
-
-  .theme-ndbx {
-    .docs-ndbx {
-      display: block;
-    }
-
-    .docs-hide-ndbx {
-      display: none;
-    }
+  @media (max-width: 703px) {
+    padding-top: 24px;
+    padding-bottom: 24px;
   }
 }

@@ -1,5 +1,7 @@
 ---
 title: Trusted Types
+category: resources
+order: 1
 ---
 
 # Trusted Types

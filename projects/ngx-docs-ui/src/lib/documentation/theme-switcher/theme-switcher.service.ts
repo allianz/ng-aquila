@@ -3,10 +3,15 @@ import { Router } from '@angular/router';
 
 import { NxvVersionHashService } from '../../core/version-hash';
 
+/** Type system a theme belongs to, it decides the docs typography and the rail color context. */
+export type ThemeFamily = 'a1' | 'ndbx' | 'aquila';
+
 export interface Theme {
   name: string;
   displayName: string;
   url: string;
+  /** `aquila` if not set. */
+  family?: ThemeFamily;
   /** Left out of the selectable list until `unlockHiddenThemes()` is called. */
   hidden?: boolean;
 }
@@ -122,6 +127,7 @@ export class ThemeSwitcherService {
         // Remove the old theme only after the new CSS has loaded to avoid a flash
         // of unstyled content caused by the gap between removal and new CSS paint.
         oldEl?.parentNode?.removeChild(oldEl);
+        document.documentElement.dataset['nxvType'] = newTheme.family ?? 'aquila';
         this.isThemeLoading.set(false);
       },
       { once: true },

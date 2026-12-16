@@ -1,32 +1,78 @@
-<div class="component-overview__header-container" [class.a1-themed]="!aquilaThemeActive()">
-  <h1 nxHeadline class="component-overview__header" size="2xl">{{ componentDescriptor?.title }}</h1>
-  @if (!aquilaThemeActive()) {
-    @let isNdbxOnly =
-      $safeNavigationMigration(componentDescriptor?.a1) !== undefined && !componentDescriptor?.a1;
-    @let hasAnyA1 =
-      componentDescriptor?.a1Light ||
-      componentDescriptor?.a1Densities ||
-      componentDescriptor?.a1Full;
-    @if (isNdbxOnly) {
-      <nx-badge type="critical" class="icon-badge-baseline-offset">
-        <div class="badge-content-centered">
-          <nx-icon name="exclamation-circle-warning" size="auto"></nx-icon>
-          NDBX Only
-        </div>
-      </nx-badge>
+<header class="nxv-page-header">
+  <h1 class="nxv-page-header__title">
+    {{ componentDescriptor?.title }}
+  </h1>
+  <div class="nxv-page-header__badges">
+    @if (!aquilaThemeActive()) {
+      @let isNdbxOnly =
+        $safeNavigationMigration(componentDescriptor?.a1) !== undefined && !componentDescriptor?.a1;
+      @let hasAnyA1 =
+        componentDescriptor?.a1Light ||
+        componentDescriptor?.a1Densities ||
+        componentDescriptor?.a1Full;
+      @if (isNdbxOnly) {
+        <nx-badge type="critical">
+          <span class="nxv-badge-content">
+            <nx-icon name="exclamation-circle-warning" size="auto" aria-hidden="true"></nx-icon>
+            NDBX Only
+          </span>
+        </nx-badge>
+      }
+      @if (isNdbxOnly && hasAnyA1) {
+        <nx-badge accentColor="gray" prominence="subtle">A1 Light</nx-badge>
+      } @else if (componentDescriptor?.a1Full) {
+        <nx-badge type="positive">A1 Full</nx-badge>
+      } @else if (componentDescriptor?.a1Densities) {
+        <nx-badge type="info">A1 Ready</nx-badge>
+      } @else if (componentDescriptor?.a1Light) {
+        <nx-badge accentColor="gray" prominence="subtle">A1 Light</nx-badge>
+      }
     }
-    @if (isNdbxOnly && hasAnyA1) {
-      <nx-badge accentColor="gray" prominence="subtle">A1 Light</nx-badge>
-    } @else if (componentDescriptor?.a1Full) {
-      <nx-badge type="positive">A1 Full</nx-badge>
-    } @else if (componentDescriptor?.a1Densities) {
-      <nx-badge type="info">A1 Ready</nx-badge>
-    } @else if (componentDescriptor?.a1Light) {
-      <nx-badge accentColor="gray" prominence="subtle">A1 Light</nx-badge>
+    @if (componentDescriptor?.deprecated) {
+      <nx-badge type="critical">Deprecated</nx-badge>
     }
+  </div>
+  @if (componentDescriptor?.guidelines || componentDescriptor?.figma || sourceUrl()) {
+    <div class="nxv-page-header__links">
+      @if (componentDescriptor?.guidelines; as guidelines) {
+        <a nxPlainButton size="small" [href]="guidelines" target="_blank" rel="noopener">
+          {{ aquilaThemeActive() ? 'Guidelines' : 'A1 guidelines' }}
+          <nx-icon name="nxv-launch" nxIconPositionEnd aria-hidden="true"></nx-icon>
+          <span class="cdk-visually-hidden">(opens in a new tab)</span>
+        </a>
+      }
+      @if (componentDescriptor?.figma; as figma) {
+        <a
+          nxPlainButton
+          variant="secondary"
+          size="small"
+          [href]="figma"
+          target="_blank"
+          rel="noopener"
+        >
+          Figma
+          <nx-icon name="nxv-launch" nxIconPositionEnd aria-hidden="true"></nx-icon>
+          <span class="cdk-visually-hidden">(opens in a new tab)</span>
+        </a>
+      }
+      @if (sourceUrl(); as source) {
+        <a
+          nxPlainButton
+          variant="secondary"
+          size="small"
+          [href]="source"
+          target="_blank"
+          rel="noopener"
+        >
+          Source
+          <nx-icon name="nxv-launch" nxIconPositionEnd aria-hidden="true"></nx-icon>
+          <span class="cdk-visually-hidden">(opens in a new tab)</span>
+        </a>
+      }
+    </div>
   }
-</div>
-<nx-tab-nav-bar class="component-overview__navigation" appearance="expert">
+</header>
+<nx-tab-nav-bar class="nxv-page-tabs" appearance="expert">
   @for (tab of activeTabs; track tab) {
     <a
       nxTabLink
@@ -34,6 +80,7 @@
       routerLinkActive
       #rla="routerLinkActive"
       [active]="rla.isActive"
+      queryParamsHandling="preserve"
     >
       {{ tab.label }}
     </a>

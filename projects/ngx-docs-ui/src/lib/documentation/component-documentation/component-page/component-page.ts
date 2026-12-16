@@ -1,17 +1,18 @@
 import { NxBadgeModule } from '@allianz/ng-aquila/badge';
-import { NxHeadlineComponent } from '@allianz/ng-aquila/headline';
+import { NxPlainButtonComponent } from '@allianz/ng-aquila/button';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
 import { NxMessageModule } from '@allianz/ng-aquila/message';
 import { NxTabsModule } from '@allianz/ng-aquila/tabs';
-import { ThemeSwitcherService } from '@allianz/ngx-docs-ui';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   Inject,
+  inject,
   isDevMode,
   OnDestroy,
   Optional,
+  signal,
 } from '@angular/core';
 import {
   ActivatedRoute,
@@ -24,9 +25,10 @@ import { Subject } from 'rxjs';
 import { filter, map, takeUntil } from 'rxjs/operators';
 
 import { ComponentDescriptor } from '../../../core/manifest';
-import { NXV_FEEDBACK_LINKS } from '../../../core/tokens';
+import { NX_DOCS_GITHUB_LINK, NXV_FEEDBACK_LINKS } from '../../../core/tokens';
 import { ComponentService } from '../../../service/component.service';
 import { ManifestService } from '../../../service/manifest.service';
+import { ThemeSwitcherService } from '../../theme-switcher/theme-switcher.service';
 
 export interface DocItem {
   id: string;
@@ -47,8 +49,8 @@ export interface DocItem {
     RouterLinkActive,
     RouterLink,
     RouterOutlet,
+    NxPlainButtonComponent,
     NxIconComponent,
-    NxHeadlineComponent,
   ],
 })
 export class NxvComponentPage implements OnDestroy {
@@ -56,26 +58,31 @@ export class NxvComponentPage implements OnDestroy {
 
   tabs = [
     {
-      label: 'overview',
+      label: 'Overview',
       path: 'overview',
       show: true,
     },
     {
-      label: 'api',
+      label: 'API',
       path: 'api',
       show: true,
     },
     {
-      label: 'slots',
+      label: 'Slots',
       path: 'slots',
       show: false,
     },
-    {
-      label: 'examples',
-      path: 'examples',
-      show: true,
-    },
   ];
+
+  private readonly _githubLink = inject(NX_DOCS_GITHUB_LINK, { optional: true });
+
+  private readonly _componentId = signal<string | null>(null);
+
+  protected readonly sourceUrl = computed(() => {
+    const id = this._componentId();
+    const template = this._githubLink?.componentSourceUrl;
+    return id && template ? template.replace('{id}', id) : null;
+  });
 
   private readonly _destroyed = new Subject<void>();
 
@@ -114,11 +121,12 @@ export class NxvComponentPage implements OnDestroy {
       )
       .subscribe((component) => {
         this.componentDescriptor = component;
-        const apiTab = this.tabs.find((tab) => tab.label === 'api');
+        this._componentId.set(component?.id ?? null);
+        const apiTab = this.tabs.find((tab) => tab.path === 'api');
         if (apiTab) {
           apiTab.show = !component?.noApi;
         }
-        const slotsTab = this.tabs.find((tab) => tab.label === 'slots');
+        const slotsTab = this.tabs.find((tab) => tab.path === 'slots');
         if (slotsTab) {
           // Only entry points with at least one <ng-content> get a generated slots page.
           slotsTab.show = !component?.noApi && this.manifestService.hasSlots(component!.id);

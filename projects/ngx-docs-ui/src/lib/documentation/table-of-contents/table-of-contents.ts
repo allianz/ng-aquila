@@ -1,3 +1,4 @@
+import { NxPlainButtonComponent } from '@allianz/ng-aquila/button';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -6,13 +7,17 @@ import {
   DOCUMENT,
   Inject,
   input,
+  NgZone,
   OnDestroy,
+  signal,
 } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { fromEvent, Subject } from 'rxjs';
+import { auditTime, takeUntil } from 'rxjs/operators';
 
 const DOCS_PRIVATE_CLASS_SELECTOR = '.docs-private';
+/** The shell's scroll container, see `documentation-frame.component.html`. */
+const SCROLL_CONTAINER_SELECTOR = 'main';
 const DOCS_PUBLIC_CLASS_SELECTOR = '.docs-public';
 const DOCS_SECTION_VISIBILITY_CLASSES = [
   'docs-a1',
@@ -46,12 +51,15 @@ export interface Link {
   styleUrls: ['./table-of-contents.scss'],
   templateUrl: './table-of-contents.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [NxPlainButtonComponent, RouterLink],
 })
 export class NxvTableOfContentsComponent implements OnDestroy, AfterViewInit {
   readonly container = input.required<string>();
 
   links: Link[] = [];
+
+  /** Id of the section that is currently read, highlighted in the list. */
+  protected readonly _activeId = signal<string | null>(null);
 
   _rootUrl = this._router.url.split('#')[0];
 
@@ -68,6 +76,7 @@ export class NxvTableOfContentsComponent implements OnDestroy, AfterViewInit {
     private readonly _route: ActivatedRoute,
     @Inject(DOCUMENT) private readonly _document: Document,
     private readonly _cdr: ChangeDetectorRef,
+    private readonly _ngZone: NgZone,
   ) {
     this._router.events.pipe(takeUntil(this._destroyed)).subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -85,10 +94,25 @@ export class NxvTableOfContentsComponent implements OnDestroy, AfterViewInit {
       return;
     }
     this._document.getElementById(id)?.scrollIntoView();
+    // the last sections can't scroll up to the header, so the click decides
+    this._activeId.set(id);
+  }
+
+  scrollToTop() {
+    this._scrollContainer()?.scrollTo({ top: 0 });
   }
 
   ngAfterViewInit(): void {
     Promise.resolve().then(() => this.refresh());
+
+    const container = this._scrollContainer();
+    if (container) {
+      this._ngZone.runOutsideAngular(() =>
+        fromEvent(container, 'scroll', { passive: true })
+          .pipe(auditTime(50), takeUntil(this._destroyed))
+          .subscribe(() => this._updateActiveLink()),
+      );
+    }
   }
 
   ngOnDestroy(): void {
@@ -100,7 +124,38 @@ export class NxvTableOfContentsComponent implements OnDestroy, AfterViewInit {
     this.links = this.createLinks();
 
     this.scrollIntoview(this._route.snapshot.fragment);
+    this._updateActiveLink();
     this._cdr.detectChanges();
+  }
+
+  private _scrollContainer(): HTMLElement | null {
+    return this._document.querySelector(SCROLL_CONTAINER_SELECTOR);
+  }
+
+  /** The active section is the last visible heading that has scrolled past the sticky header. */
+  private _updateActiveLink() {
+    const container = this._scrollContainer();
+    if (!container || !this.links.length) {
+      this._activeId.set(null);
+      return;
+    }
+    const threshold =
+      container.getBoundingClientRect().top +
+      parseFloat(getComputedStyle(container).scrollPaddingTop || '0') +
+      8;
+    let activeId = this.links[0].id;
+    for (const link of this.links) {
+      const header = this._document.getElementById(link.id);
+      // headers of sections hidden for the current theme have no layout box
+      if (!header?.offsetParent) {
+        continue;
+      }
+      if (header.getBoundingClientRect().top > threshold) {
+        break;
+      }
+      activeId = link.id;
+    }
+    this._activeId.set(activeId);
   }
 
   private createLinks(): Link[] {

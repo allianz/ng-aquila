@@ -4,6 +4,11 @@ import { map, toArray } from 'rxjs/operators';
 
 import { MarkdownFile } from '../shared/markdown-file';
 
+// The changelog is picked up from the repository root and has no front matter of its own.
+const DEFAULTS_BY_ID: Record<string, object> = {
+  CHANGELOG: { title: 'Changelog', category: 'resources', order: 100 },
+};
+
 // Generate a json with all component folders we found in lib/
 // This will work as our our grouping in the viewer navigation
 export const manifest = ({ key }) =>
@@ -17,6 +22,7 @@ export const manifest = ({ key }) =>
         id: defaultID,
         title: defaultID,
         file: `lib-viewer/guides/${defaultID}.html`,
+        ...DEFAULTS_BY_ID[defaultID],
         ...attributes,
       };
 

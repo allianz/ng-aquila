@@ -1,32 +1,33 @@
-<nav aria-label="sidebar navigation">
-  <nx-tree [dataSource]="_dataSource" [treeControl]="_treeControl">
+<nav aria-label="Documentation">
+  <nx-tree [dataSource]="_dataSource" [treeControl]="_treeControl" [trackBy]="_trackBy">
     <nx-tree-node *nxTreeNodeDef="let node">
-      <button
-        class="docs-action"
+      <a
         nxAction
+        nxTreeNodeActionItem
         nxTreeNodePadding
-        nxTreeNodeActionItem
-        nxTreeNodePaddingIndent="16"
+        class="nxv-nav__item"
+        [routerLink]="node.link"
         routerLinkActive="is-selected"
-        routerLink="{{ node.component.id }}"
+        ariaCurrentWhenActive="page"
         queryParamsHandling="preserve"
-        title="{{ node.label }}"
+        >{{ node.label }}</a
       >
-        {{ node.label }}
-      </button>
     </nx-tree-node>
-    <nx-tree-node *nxTreeNodeDef="let node; when: _hasChild">
+    <nx-tree-node *nxTreeNodeDef="let node; when: _isSection">
       <button
-        class="docs-action"
         nxAction
-        nxTreeNodeToggle
         nxTreeNodeActionItem
+        nxTreeNodeToggle
         nxTreeNodePadding
         expandable
+        class="nxv-nav__section"
+        type="button"
         [expanded]="_treeControl.isExpanded(node)"
-        title="{{ node.label }}"
       >
-        {{ node.label }}
+        <span class="nxv-nav__section-content">
+          <span>{{ node.label }}</span>
+          <span class="nxv-nav__count" aria-hidden="true">{{ node.count }}</span>
+        </span>
       </button>
     </nx-tree-node>
   </nx-tree>

@@ -1,5 +1,7 @@
 ---
 title: Getting started
+category: get-started
+order: 1
 ---
 
 # Getting started

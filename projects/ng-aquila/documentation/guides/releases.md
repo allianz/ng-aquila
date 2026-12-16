@@ -1,5 +1,7 @@
 ---
 title: Releases and updating
+category: get-started
+order: 3
 ---
 
 # Releases and updating

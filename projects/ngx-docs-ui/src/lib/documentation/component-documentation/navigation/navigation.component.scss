@@ -1,12 +1,51 @@
+@use '../../../styles/docs-type' as type;
+
 :host {
   display: block;
+  --action-button-border-radius: var(--nxv-rail-item-radius);
+  --action-focus-radius: var(--nxv-rail-item-radius);
+  // Only sections expand, and an open section keeps its heading weight.
+  --action-expand-font-weight: 700;
+  --action-font-family: var(--nxv-text-chrome-family);
+  --action-font-size: var(--nxv-text-chrome-size);
+  --action-line-height: var(--nxv-text-chrome-line-height);
+  --action-letter-spacing: var(--nxv-text-chrome-letter-spacing);
+  padding: 0 var(--nxv-rail-inset);
 }
 
-button.docs-action {
-  font-size: 0.875rem;
-  padding: 4px 8px;
+// nxAction has no inverse variant, so on the inverse rail its colors come from the rail tokens.
+:host(.nxv-nav--inverse) {
+  --action-color: var(--nxv-rail-text);
+  --action-hover-color: var(--nxv-rail-text);
+  --action-background-color: transparent;
+  --action-hover-background-color: var(--nxv-rail-item-hover-background);
+  --action-button-background-color-active: var(--nxv-rail-item-hover-background);
+  --action-selected-color: var(--nxv-rail-item-selected-text);
+  --action-selected-background-color: var(--nxv-rail-item-selected-background);
+  --action-button-background-color-selected-hover: var(--nxv-rail-item-selected-hover-background);
+  --action-button-background-color-selected-active: var(--nxv-rail-item-selected-active-background);
+}
 
-  ::ng-deep .nx-action__label {
-    line-height: 1.5rem;
+// Sections read as small uppercase headings, so their pages stand out as the content.
+.nxv-nav__section.nx-action {
+  @include type.text(label);
+  color: var(--nxv-rail-text-secondary);
+
+  &:hover {
+    color: var(--nxv-rail-text);
   }
+}
+
+.nxv-nav__section-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nxv-nav__count {
+  font-weight: var(--nxv-text-meta-weight);
+}
+
+.nxv-nav__item {
+  text-decoration: none;
 }

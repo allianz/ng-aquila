@@ -1,0 +1,133 @@
+// Typography of the docs, by role. Components only use `text($role)`; each brand family
+// fills the role tokens from its own type system, selected via `data-nxv-type` on <html>.
+
+$roles: title, lead, section, subsection, minor, body, compact, chrome, meta, label;
+
+@mixin text($role) {
+  font-family: var(--nxv-text-#{$role}-family);
+  font-size: var(--nxv-text-#{$role}-size);
+  line-height: var(--nxv-text-#{$role}-line-height);
+  font-weight: var(--nxv-text-#{$role}-weight);
+  letter-spacing: var(--nxv-text-#{$role}-letter-spacing);
+
+  @if $role == label {
+    text-transform: uppercase;
+  }
+}
+
+@mixin _role($role, $family, $size, $line-height, $weight, $letter-spacing: 0) {
+  --nxv-text-#{$role}-family: #{$family};
+  --nxv-text-#{$role}-size: #{$size};
+  --nxv-text-#{$role}-line-height: #{$line-height};
+  --nxv-text-#{$role}-weight: #{$weight};
+  --nxv-text-#{$role}-letter-spacing: #{$letter-spacing};
+}
+
+// A1: the semantic typography tokens. Deviations are marked.
+@mixin _a1-headline($role, $size) {
+  @include _role(
+    $role,
+    var(--semantic-font-family-headline),
+    var(--semantic-font-size-headline-#{$size}),
+    var(--semantic-line-height-headline-#{$size}),
+    var(--semantic-font-weight-headline-#{$size}),
+    var(--semantic-letter-spacing-headline-#{$size})
+  );
+}
+
+@mixin _a1-body($role, $size, $line-height-size: $size) {
+  @include _role(
+    $role,
+    var(--semantic-font-family-body),
+    var(--semantic-font-size-body-#{$size}),
+    var(--semantic-line-height-body-#{$line-height-size}),
+    var(--semantic-font-weight-body),
+    var(--semantic-letter-spacing-body-#{$size})
+  );
+}
+
+@mixin a1 {
+  @include _a1-headline(title, 3xl);
+  @include _a1-body(lead, l);
+  @include _a1-headline(section, xl);
+  @include _a1-headline(subsection, l);
+  @include _a1-headline(minor, m);
+  // Deviation: body-m reads tight for long text, so it takes the line height of body-l.
+  @include _a1-body(body, m, l);
+  @include _a1-body(compact, s);
+  @include _role(
+    chrome,
+    var(--semantic-font-family-utility),
+    var(--semantic-font-size-utility-s),
+    var(--semantic-line-height-utility-s),
+    var(--semantic-font-weight-utility-default),
+    var(--semantic-letter-spacing-utility-s)
+  );
+  // Deviation: A1 has no 14px text in spacious; the denser densities shrink utility-s below it.
+  @include _role(
+    meta,
+    var(--semantic-font-family-utility),
+    min(0.875rem, var(--semantic-font-size-utility-s)),
+    var(--semantic-line-height-utility-s),
+    var(--semantic-font-weight-utility-default),
+    var(--semantic-letter-spacing-utility-s)
+  );
+  @include _role(
+    label,
+    var(--semantic-font-family-utility),
+    min(0.875rem, var(--semantic-font-size-utility-s)),
+    var(--semantic-line-height-utility-s),
+    var(--semantic-font-weight-utility-attention),
+    0.02em
+  );
+  --nxv-text-strong-weight: var(--semantic-font-weight-utility-attention);
+  --nxv-text-link-decoration: var(--semantic-text-decoration-action-emphasis);
+}
+
+// NDBX: its own type styles, light headings included.
+@mixin _ndbx-style($role, $style, $line-height-style: $style, $weight: null) {
+  @if not $weight {
+    $weight: var(--#{$style}-font-weight);
+  }
+  @include _role(
+    $role,
+    var(--font-family),
+    var(--#{$style}-font-size),
+    var(--#{$line-height-style}-line-height),
+    $weight,
+    var(--#{$style}-letter-spacing)
+  );
+}
+
+@mixin ndbx {
+  @include _ndbx-style(title, heading-01);
+  @include _ndbx-style(lead, paragraph-01);
+  @include _ndbx-style(section, heading-03);
+  // heading-04 is too close to heading-03 to read as the next level.
+  @include _ndbx-style(subsection, heading-05);
+  @include _ndbx-style(minor, heading-06);
+  @include _ndbx-style(body, paragraph-02, paragraph-01);
+  @include _ndbx-style(compact, paragraph-03);
+  @include _ndbx-style(chrome, paragraph-03);
+  @include _ndbx-style(meta, paragraph-04, $weight: var(--paragraph-03-font-weight));
+  @include _ndbx-style(label, paragraph-04);
+  --nxv-text-strong-weight: 700;
+  --nxv-text-link-decoration: underline;
+}
+
+// Aquila: no type tokens of its own to follow, so A1's proportions set in Public Sans.
+@mixin aquila {
+  $family: var(--font-family);
+  @include _role(title, $family, 3rem, 3.5rem, 600, -0.01em);
+  @include _role(lead, $family, 1.25rem, 1.875rem, 400);
+  @include _role(section, $family, 1.875rem, 2.25rem, 600);
+  @include _role(subsection, $family, 1.375rem, 1.75rem, 600);
+  @include _role(minor, $family, 1.125rem, 1.625rem, 600);
+  @include _role(body, $family, 1.0625rem, 1.75rem, 400);
+  @include _role(compact, $family, 1rem, 1.5rem, 400);
+  @include _role(chrome, $family, 1rem, 1.25rem, 400);
+  @include _role(meta, $family, 0.875rem, 1.25rem, 400);
+  @include _role(label, $family, 0.875rem, 1.25rem, 600, 0.02em);
+  --nxv-text-strong-weight: 600;
+  --nxv-text-link-decoration: underline;
+}

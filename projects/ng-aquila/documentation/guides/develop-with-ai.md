@@ -1,5 +1,7 @@
 ---
 title: Develop with AI
+category: get-started
+order: 4
 ---
 
 # Develop with AI

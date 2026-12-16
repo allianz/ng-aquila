@@ -22,12 +22,21 @@ export interface ComponentDescriptor {
   a1Densities?: boolean;
   alias?: string;
   group?: string | string[];
+  description?: string;
+  /** Design guidelines of the component, from the front matter. */
+  guidelines?: string;
+  /** Figma file of the component, from the front matter. */
+  figma?: string;
 }
 
 export interface GuideDescriptor {
   id: string;
   title: string;
   file: string;
+  /** Rail section of the guide, from the front matter. `resources` if not set. */
+  category?: string;
+  /** Position within its section, from the front matter. Guides without one follow sorted by title. */
+  order?: number;
 }
 
 export interface ApiDescriptor {

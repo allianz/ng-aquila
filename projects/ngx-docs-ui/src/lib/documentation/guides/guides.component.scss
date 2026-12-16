@@ -1,26 +1,15 @@
-main {
-  overflow: auto;
-  height: 100%;
-  width: 100%;
+:host {
   display: flex;
   flex-direction: column;
-}
-
-h1 {
-  padding-top: 40px;
-}
-
-.guide__wrapper {
   flex: 1 0 auto;
 }
 
-:host {
-  display: flex;
-  height: 100%;
-}
+.nxv-page {
+  flex: 1 0 auto;
+  padding: var(--nxv-content-inset-top) var(--nxv-content-inset);
 
-.guide__content {
-  width: 100%;
-  height: 100%;
-  padding-top: 32px;
+  @media (max-width: 703px) {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
 }

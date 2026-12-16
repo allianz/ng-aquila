@@ -4,59 +4,99 @@ import {
   NxFlatTreeNode,
   NxTreeFlatDataSource,
   NxTreeModule,
+  NxTreeNode,
 } from '@allianz/ng-aquila/tree';
-import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Subject } from 'rxjs';
 
-import { ComponentDescriptor } from '../../../core/manifest';
-import { Category, ManifestService } from '../../../service/manifest.service';
+import { NxvDocsNavigationService } from '../../../service/docs-navigation.service';
 
-export interface NxTreeNode {
-  children?: NxTreeNode[];
+interface NavNode extends NxTreeNode {
   label: string;
-  component?: ComponentDescriptor;
+  /** Section id, only set on sections. */
+  sectionId?: string;
+  /** Page link, only set on pages. */
+  link?: string;
+  count?: number;
+  children?: NavNode[];
 }
 
-class MyFlatTreeNode {
-  constructor(
-    readonly label: string,
-    readonly expandable: boolean,
-    readonly level: number,
-    readonly component?: ComponentDescriptor,
-  ) {}
+interface FlatNavNode extends NxFlatTreeNode {
+  label: string;
+  sectionId?: string;
+  link?: string;
+  count?: number;
 }
 
 @Component({
   selector: 'nxv-navigation',
   templateUrl: 'navigation.component.html',
   styleUrls: ['./navigation.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NxTreeModule, NxActionModule, RouterLinkActive, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NxActionModule, NxTreeModule, RouterLinkActive, RouterLink],
+  host: { '[class.nxv-nav--inverse]': 'inverse()' },
 })
-export class NavigationComponent implements OnDestroy {
-  _treeControl: NxFlatTreeControl<MyFlatTreeNode>;
+export class NavigationComponent {
+  /** Whether the navigation sits on a dark (inverse) surface. */
+  readonly inverse = input(false, { transform: booleanAttribute });
 
-  _dataSource: NxTreeFlatDataSource<any, any>;
+  private readonly _navigation = inject(NxvDocsNavigationService);
 
-  private readonly _destroyed = new Subject<void>();
+  protected readonly _treeControl = new NxFlatTreeControl<FlatNavNode>();
+  protected readonly _dataSource = new NxTreeFlatDataSource<NavNode, FlatNavNode>(
+    this._treeControl,
+  );
 
-  shownComponents = signal<Category[]>([]);
+  // The flattener creates new nodes on every data change, so expansion is kept by section id.
+  private readonly _expandedSections = new Set<string>();
 
-  constructor(readonly manifestService: ManifestService) {
-    this._treeControl = new NxFlatTreeControl();
-    this._dataSource = new NxTreeFlatDataSource(this._treeControl);
+  protected readonly _isSection = (_: number, node: FlatNavNode) => node.expandable;
+  protected readonly _trackBy = (_: number, node: FlatNavNode) => node.sectionId ?? node.link;
 
-    manifestService.manifest.subscribe(() => {
-      this._dataSource.data = this.manifestService.groupedComponents();
-      this._treeControl.expandAll();
+  constructor() {
+    const expansion = this._treeControl.expansionModel.changed.subscribe(({ added, removed }) => {
+      added.forEach((node) => node.sectionId && this._expandedSections.add(node.sectionId));
+      removed.forEach((node) => node.sectionId && this._expandedSections.delete(node.sectionId));
+    });
+    inject(DestroyRef).onDestroy(() => expansion.unsubscribe());
+
+    effect(() => {
+      const sections = this._navigation.sections();
+      untracked(() => {
+        this._dataSource.data = sections.map((section) => ({
+          label: section.label,
+          sectionId: section.id,
+          count: section.items.length,
+          children: section.items.map((item) => ({ label: item.label, link: item.link })),
+        }));
+        const expanded = this._treeControl.dataNodes.filter(
+          (node) => node.sectionId && this._expandedSections.has(node.sectionId),
+        );
+        this._treeControl.expansionModel.select(...expanded);
+      });
+    });
+
+    // Opens the section of the current page, without closing the ones the user opened.
+    effect(() => {
+      const sectionId = this._navigation.active()?.section.id;
+      if (!this._navigation.sections().length) {
+        return;
+      }
+      untracked(() => {
+        const node = this._treeControl.dataNodes.find((n) => n.sectionId === sectionId);
+        if (node) {
+          this._treeControl.expand(node);
+        }
+      });
     });
   }
-
-  ngOnDestroy(): void {
-    this._destroyed.next();
-    this._destroyed.complete();
-  }
-
-  _hasChild = (_: number, node: NxFlatTreeNode) => node.expandable;
 }

@@ -1,193 +1,300 @@
-@import '../../../../ng-aquila/src/shared-styles/index.scss';
-@import '../styles/viewer-styles.scss';
+@use '../../../../ng-aquila/src/shared-styles/index' as *;
+@use '../styles/docs-type' as type;
 
-$sidebar-hidden-breakpoint: 991px;
+$drawer-breakpoint: 991px;
 $toc-hidden-breakpoint: 1280px;
-$toc-width: 200px;
 
 :host {
   display: block;
-  font-size: 1rem;
   height: 100vh;
-  line-height: 1.5rem;
-  background: v(ui-background);
-  color: v(text-01);
-  padding-top: var(--header-height);
-
-  @media (max-width: $sidebar-hidden-breakpoint) {
-    padding-top: calc(2 * var(--header-height));
-  }
-}
-
-:host(.hide-nav) {
-  padding-top: 0;
-}
-
-.nx-header {
-  position: fixed;
-  top: 0;
-  width: 100%;
   font-size: 1rem;
   line-height: 1.5rem;
+  background: var(--nxv-page-background);
+  color: var(--nxv-text);
+}
+
+.nxv-shell {
+  display: flex;
+  height: 100%;
+}
+
+// Rail
+
+.nxv-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  width: var(--nxv-rail-width);
+  height: 100%;
+  padding-bottom: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nxv-rail-background);
+  color: var(--nxv-rail-text);
+  border-inline-end: 1px solid var(--nxv-rail-border);
+}
+
+.nxv-rail__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: var(--nxv-header-height);
+  padding: 0 16px;
+}
+
+.nxv-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--nxv-radius-s);
+
+  &:focus-visible {
+    @include focus-style;
+  }
+}
+
+.nxv-brand__logo {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.nxv-brand__logo--with-title {
+  width: auto;
+  max-width: 160px;
+  height: 31px;
+  filter: var(--documentation-svg-filter, none);
+}
+
+.nxv-brand__logo--monochrome {
+  background-color: var(--nxv-logo-color, currentColor);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  @media screen and (forced-colors: active) {
+    background-color: LinkText;
+  }
+}
+
+.nxv-brand__festive-logo {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.nxv-brand__rangoli-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.nxv-brand__product {
+  @include type.text(chrome);
+  font-weight: var(--nxv-text-strong-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nxv-rail__brand .nxv-rail__close {
+  margin: 0;
+
+  @media (min-width: $drawer-breakpoint + 1) {
+    display: none;
+  }
+}
+
+.nxv-rail__search {
+  display: block;
+  flex: none;
+  padding: 0 16px 8px;
+}
+
+.nxv-rail__nav {
+  flex: none;
+}
+
+// On small screens the settings move from the content header to the top of the drawer.
+.nxv-rail__settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 16px;
+
+  @media (min-width: $drawer-breakpoint + 1) {
+    display: none;
+  }
+}
+
+.nxv-shell__backdrop {
+  display: none;
+}
+
+@media (max-width: $drawer-breakpoint) {
+  .nxv-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    max-width: calc(100vw - 48px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+
+    [dir='rtl'] & {
+      inset: 0 0 0 auto;
+      transform: translateX(100%);
+    }
+  }
+
+  .nxv-shell--drawer-open {
+    .nxv-rail {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.2s ease;
+    }
+
+    .nxv-shell__backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      background: rgb(0 0 0 / 0.4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nxv-rail,
+    .nxv-shell--drawer-open .nxv-rail {
+      transition: none;
+    }
+  }
+}
+
+// The landing page has no rail; below the drawer breakpoint it still opens as the drawer.
+@media (min-width: $drawer-breakpoint + 1) {
+  .nxv-shell--landing .nxv-rail {
+    display: none;
+  }
+}
+
+// Content
+
+.nxv-shell__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  // Keeps anchor targets visible below the sticky content header.
+  scroll-padding-top: calc(var(--nxv-header-height) + 16px);
+}
+
+.nxv-announcement {
+  padding: 8px var(--nxv-content-inset);
+}
+
+.nxv-content-header {
+  position: sticky;
+  top: 0;
   z-index: 20;
+  gap: 24px;
+  flex: none;
 
-  .nx-header__brand {
-    margin-right: 32px;
-
-    img {
-      filter: v(documentation-svg-filter);
-    }
-
-    .documentation-header__main-logo--dark {
-      filter: brightness(0) invert(1);
-    }
-
-    .documentation-header__festive-logo {
-      font-size: 2rem;
-      line-height: 1;
-    }
-
-    .documentation-header__rangoli-logo {
-      width: 40px;
-      height: 40px;
-    }
-
-    @media (max-width: 703px) {
-      margin-right: 16px;
-    }
-  }
-
-  figure {
-    display: flex;
-    align-items: center;
-  }
-
-  img {
-    height: 31px;
-  }
-
-  ul {
-    list-style-type: none;
-    display: flex;
-  }
-}
-
-// quickfix: vertically center header links
-nx-header-navigation ::ng-deep .nx-header__link {
-  line-height: 1.6875rem;
-}
-
-.hidden-with-sidebar {
-  @media (max-width: $sidebar-hidden-breakpoint) {
-    display: none;
-  }
-}
-
-.nx-header__row {
   @media (max-width: 703px) {
-    padding: 1px 16px 0 16px;
+    gap: 8px;
   }
 }
 
-.nx-mobile-navigation {
-  position: relative;
+.nxv-content-header .nxv-content-header__brand {
+  flex: none;
+  // The header's brand margin is sized for navigation links, too wide before the search.
+  margin-inline-end: 0;
+  color: var(--nxv-text);
+}
 
-  @media (min-width: $sidebar-hidden-breakpoint) {
+.nxv-content-header__search {
+  width: 280px;
+
+  @media (max-width: $drawer-breakpoint) {
     display: none;
   }
+}
 
-  @media (max-width: $sidebar-hidden-breakpoint) {
-    ul,
-    li {
-      display: flex;
-      flex: 1;
-    }
+.nxv-content-header .nxv-content-header__menu {
+  margin: 0;
 
-    li {
-      justify-content: center;
-
-      a {
-        margin-left: 3px;
-        margin-right: 3px;
-      }
-
-      &:first-child a {
-        margin-left: 0;
-      }
-
-      &:last-child a {
-        margin-right: 0;
-      }
-    }
+  @media (min-width: $drawer-breakpoint + 1) {
+    display: none;
   }
 }
 
-.toc {
-  position: relative;
-  width: $toc-width;
+.nxv-breadcrumb {
+  min-width: 0;
+  color: var(--nxv-text-secondary);
+  @include type.text(chrome);
 
-  nxv-table-of-contents {
-    position: sticky;
-    top: 24px;
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    @media (max-width: 785px) {
+  li:not(:last-child)::after {
+    content: '/';
+    margin: 0 8px;
+  }
+}
+
+.nxv-content-header__actions {
+  gap: 24px;
+  margin-inline-start: auto;
+
+  @media (max-width: $drawer-breakpoint) {
+    nxv-theme-switch,
+    nxv-version-select,
+    .nxv-content-header__link {
       display: none;
     }
   }
-
-  @media (max-width: 785px) {
-    display: none;
-  }
-}
-
-.documentation-header__github-logo {
-  margin: 4px;
-  vertical-align: middle;
 }
 
 .documentation-header__diya {
-  margin-left: 8px;
   font-size: 1.5rem;
   line-height: 1;
   pointer-events: none;
   user-select: none;
 }
 
-::ng-deep nx-sidebar.docs-sidebar {
-  width: 240px;
+// Shared layout of the pages that come with a table of contents.
 
-  .nx-sidebar__toggle-button {
-    display: none;
-  }
-
-  &.mobile-sidebar--visible {
-    position: absolute;
-    z-index: 10;
-  }
-
-  &:not(.mobile-sidebar--visible) {
-    @media (max-width: $sidebar-hidden-breakpoint) {
-      display: none !important;
-    }
-  }
+::ng-deep .docs-component-page-content {
+  flex: 1;
+  min-width: 0;
 }
 
 ::ng-deep .docs-toc {
-  position: relative;
-  width: $toc-width;
-  margin-left: 16px;
+  flex: none;
+  width: var(--nxv-toc-width);
+  margin-inline-start: 40px;
 
   nxv-table-of-contents {
     position: sticky;
-    display: inline-flex;
-    top: 24px;
-    width: $toc-width;
-    height: calc(100vh - 84px);
+    top: calc(var(--nxv-header-height) + 24px);
+    max-height: calc(100vh - var(--nxv-header-height) - 48px);
     overflow-y: auto;
-
-    @media (max-width: $toc-hidden-breakpoint) {
-      display: none;
-    }
   }
 
   @media (max-width: $toc-hidden-breakpoint) {
@@ -195,69 +302,30 @@ nx-header-navigation ::ng-deep .nx-header__link {
   }
 }
 
-@media screen and (forced-colors: active) {
-  .documentation-header__main-logo,
-  .documentation-header__github-logo {
-    g {
-      fill: buttonText;
-    }
-  }
-}
-
-nx-header-actions > :not(:first-child) {
-  margin-left: 4px;
-}
-
-// on small screens the inline search in the top header row doesn't fit alongside
-// the logo and header navigation. On mobile it is replaced by a search-icon
-// trigger in the mobile nav row that expands into a full-width overlay on top
-// of the nav items (see .nx-mobile-search__* below).
-nx-header-navigation nxv-search {
-  @media (max-width: 592px) {
-    display: none !important;
-  }
-}
-
-// Search trigger icon + expandable overlay inside the mobile navigation row.
-
-.nx-mobile-search__trigger {
-  @media (min-width: 593px) {
-    display: none !important;
-  }
-}
-
-.nx-mobile-search__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  background: v(header-background-color);
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.18s ease,
-    visibility 0s linear 0.18s;
-  z-index: 2;
-
-  @media (min-width: 593px) {
+// Sections only meant for some themes, see the `docs-a1` and `docs-ndbx` wrappers in the markdown.
+:host ::ng-deep {
+  .docs-a1,
+  .docs-ndbx {
     display: none;
   }
 
-  &.is-open {
-    visibility: visible;
-    opacity: 1;
-    transition:
-      opacity 0.18s ease,
-      visibility 0s;
+  .theme-a1 {
+    .docs-a1 {
+      display: block;
+    }
+
+    .docs-hide-a1 {
+      display: none;
+    }
   }
 
-  nxv-search {
-    flex: 1;
-    display: block;
-  }
+  .theme-ndbx {
+    .docs-ndbx {
+      display: block;
+    }
 
-  ::ng-deep .search-input {
-    margin-right: 0;
+    .docs-hide-ndbx {
+      display: none;
+    }
   }
 }

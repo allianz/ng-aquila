@@ -1,50 +1,62 @@
 @use '../../../../../ng-aquila/src/shared-styles/index' as *;
+@use '../../styles/docs-type' as type;
 
 :host {
-  font-size: 0.875rem;
-  padding-left: 4px;
-  display: inline-flex;
-  position: sticky;
-  padding: 16px;
+  display: block;
+  @include type.text(meta);
 }
 
 .docs-toc-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   width: 100%;
-  max-width: 200px;
 }
 
 .docs-toc-heading {
+  font-weight: var(--nxv-text-strong-weight);
+  color: var(--nxv-text-secondary);
+}
+
+.docs-toc-list {
   margin: 0;
   padding: 0;
-  font-size: 0.875rem;
-  font-weight: bolder;
+  list-style: none;
 }
 
-a {
-  line-height: 1rem;
-  margin: 8px 0 0;
-  position: relative;
-  text-decoration: none;
+.docs-toc-link {
   display: block;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+  padding: 4px 16px;
+  border-inline-start: 1px solid var(--nxv-border);
+  color: var(--nxv-text-secondary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 
-nav a:last-child {
-  margin-bottom: 16px;
+  &:hover {
+    color: var(--nxv-text);
+  }
+
+  &:focus-visible {
+    @include focus-style-inset;
+  }
+
+  &.is-active {
+    // the wider rule is drawn inside the padding so the label doesn't shift
+    padding-inline-start: 14px;
+    border-inline-start: 3px solid var(--nxv-accent);
+    color: var(--nxv-accent);
+    font-weight: var(--nxv-text-strong-weight);
+  }
 }
 
 .docs-level-h4 {
-  margin-left: 12px;
+  padding-inline-start: 28px;
+
+  &.is-active {
+    padding-inline-start: 26px;
+  }
 }
 
-.docs-link {
-  transition: color 100ms;
-  font-weight: 400;
-}
-
-.docs-link:hover {
-  color: v(hover-link);
-  font-weight: 600;
+.docs-toc-top {
+  align-self: flex-start;
 }

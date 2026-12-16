@@ -1,63 +1,53 @@
-$toc-hidden-breakpoint: 1280px;
-$toc-width: 200px;
+@use '../../../../../../ng-aquila/src/shared-styles/index' as *;
+@use '../../../styles/docs-type' as type;
 
 :host {
   display: block;
 }
 
-::ng-deep .docs-component-page-content {
-  font-size: 1rem;
-  line-height: 1.5rem;
-  width: calc(100% - #{$toc-width});
-
-  // Remove this when the sidebar issues on mobile are solved.
-  @media (max-width: $toc-hidden-breakpoint) {
-    width: 100%;
-  }
-}
-
-.component-overview__navigation {
-  padding: 0;
-  margin-bottom: 24px;
-  justify-content: flex-start;
-}
-
-.component-overview__header-container {
+.nxv-page-header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-
-  nx-badge {
-    top: -6px;
-    position: relative;
-  }
-
-  &.a1-themed {
-    justify-content: unset;
-    gap: 16px;
-  }
-
-  .component-overview__header {
-    margin: var(--semantic-inset-all-surface-linear-800, 32px) 0
-      var(--semantic-inset-all-surface-linear-400, 16px);
-  }
-}
-
-.sticky-banner {
-  position: sticky;
-  top: 4px;
-  z-index: 1000;
-}
-
-.icon-badge-baseline-offset {
-  transform: translateY(3px); // required to align with text baseline properly
-}
-
-.badge-content-centered {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  column-gap: 16px;
+  row-gap: 8px;
+  margin-bottom: 24px;
+}
+
+.nxv-page-header__title {
+  @include type.text(title);
+  color: v(headline-color);
+  margin: 0;
+}
+
+.nxv-page-header__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.nxv-page-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+
+.nxv-badge-content {
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
-  margin-left: 2px;
-  margin-right: 2px;
+}
+
+.nxv-page-tabs {
+  justify-content: flex-start;
+  margin-bottom: 32px;
+  padding: 0;
+  border-bottom: 1px solid var(--nxv-border);
 }

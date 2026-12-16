@@ -11,7 +11,6 @@ import { DocViewerModule } from '../../../doc-viewer/doc-viewer.module';
 import { ExampleLoaderModule } from '../../../example-loader/example-loader.module';
 import { NxvTableOfContentsModule } from '../../table-of-contents/table-of-contents.module';
 import { ComponentApi } from './component-api';
-import { ComponentExamples } from './component-examples';
 import { ComponentOverview } from './component-overview';
 import { NxvComponentPage } from './component-page';
 import { ComponentSlots } from './component-slots';
@@ -31,7 +30,6 @@ import { ComponentSlots } from './component-slots';
     ComponentOverview,
     ComponentApi,
     ComponentSlots,
-    ComponentExamples,
   ],
   providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())],
 })

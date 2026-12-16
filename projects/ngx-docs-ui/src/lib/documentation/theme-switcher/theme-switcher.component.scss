@@ -9,21 +9,4 @@
       transform: rotate(-180deg);
     }
   }
-
-  @media (max-width: 703px) {
-    button {
-      padding-left: 6px;
-      padding-right: 6px;
-    }
-  }
-
-  @media (max-width: 991px) {
-    .label-text {
-      display: none;
-    }
-  }
-}
-
-.label-text {
-  margin-left: 4px;
 }

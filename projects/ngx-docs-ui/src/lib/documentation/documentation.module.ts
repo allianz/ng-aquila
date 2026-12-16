@@ -17,6 +17,7 @@ import {
   ROUTES,
 } from '@angular/router';
 
+import { provideDocsIcons } from '../core/docs-icons';
 import { ExampleFullScreenModule } from '../example-full-screen/example-full-screen.module';
 import { ComponentService } from '../service/component.service';
 import { ManifestService } from '../service/manifest.service';
@@ -102,6 +103,7 @@ export class NxvDocumentationModule {
         { provide: RouteReuseStrategy, useClass: DestroyComponentPageRouteReuseStrategy },
         { provide: ROUTES, useValue: createViewerRoutes(args), multi: true },
         { provide: NXV_FOOTER, useValue: args.footerComponent },
+        provideDocsIcons(),
         {
           provide: NX_FOCUS_OPTIONS,
           useFactory: () => ({

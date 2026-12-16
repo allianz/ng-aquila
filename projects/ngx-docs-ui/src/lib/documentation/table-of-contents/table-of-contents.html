@@ -1,19 +1,33 @@
 @if (links.length) {
-  <div class="docs-toc-container">
-    <div class="docs-toc-heading">Content</div>
-    <nav>
+  <nav class="docs-toc-container" aria-labelledby="nxv-toc-heading">
+    <div class="docs-toc-heading" id="nxv-toc-heading">On this page</div>
+    <ul class="docs-toc-list">
       @for (link of links; track link; let i = $index) {
-        <a
-          [routerLink]="_rootUrl"
-          [fragment]="link.id"
-          [class]="`docs-level-${link.type} docs-link ${link.visibility ?? ''}`"
-          [class.docs-private]="link.private"
-          [class.docs-public]="link.public"
-          (click)="scrollIntoview(link.id)"
-        >
-          {{ link.name }}
-        </a>
+        <li [class.docs-private]="link.private" [class.docs-public]="link.public">
+          <a
+            [routerLink]="_rootUrl"
+            [fragment]="link.id"
+            [class]="`docs-level-${link.type} docs-toc-link ${link.visibility ?? ''}`"
+            [class.docs-private]="link.private"
+            [class.docs-public]="link.public"
+            [class.is-active]="link.id === _activeId()"
+            [attr.aria-current]="link.id === _activeId() ? 'location' : null"
+            (click)="scrollIntoview(link.id)"
+          >
+            {{ link.name }}
+          </a>
+        </li>
       }
-    </nav>
-  </div>
+    </ul>
+    <button
+      nxPlainButton
+      variant="secondary"
+      size="small"
+      type="button"
+      class="docs-toc-top"
+      (click)="scrollToTop()"
+    >
+      Back to top
+    </button>
+  </nav>
 }

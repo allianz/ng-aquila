@@ -1,21 +1,30 @@
-<div class="search-input">
-  <nx-formfield>
+<div class="search-input" role="search">
+  <nx-formfield
+    appearance="outline"
+    size="s"
+    inline
+    label="Search the documentation"
+    [negative]="inverse() ? 'negative' : ''"
+  >
+    <nx-icon nxFormfieldPrefix name="nxv-search" aria-hidden="true"></nx-icon>
     <input
       #searchInput
-      placeholder="Search"
       nxInput
+      type="search"
+      placeholder="Search docs"
       (keyup)="onSearchKeyUp($event)"
       [(ngModel)]="searchTerm"
     />
-    @if (searchTerm || mobile()) {
+    @if (searchTerm) {
       <button
-        nxPlainButton
+        nxFormfieldSuffix
+        nxIconButton="tertiary small"
+        [inverse]="inverse()"
         type="button"
-        class="search-input__clear"
+        aria-label="Clear search"
         (click)="resetSearchInput()"
-        [attr.aria-label]="mobile() && !searchTerm ? 'Close search' : 'Clear search'"
       >
-        <nx-icon name="close" aria-hidden="true"></nx-icon>
+        <nx-icon name="nxv-close" aria-hidden="true"></nx-icon>
       </button>
     }
   </nx-formfield>

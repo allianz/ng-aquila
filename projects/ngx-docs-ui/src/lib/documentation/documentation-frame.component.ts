@@ -1,10 +1,11 @@
 import { NxErrorModule } from '@allianz/ng-aquila/base';
 import { NxButtonModule } from '@allianz/ng-aquila/button';
 import { NxHeaderModule } from '@allianz/ng-aquila/header';
-import { NxIconModule, NxIconRegistry } from '@allianz/ng-aquila/icon';
+import { NxIconModule } from '@allianz/ng-aquila/icon';
 import { NxLinkModule } from '@allianz/ng-aquila/link';
 import { NxMessageModule, NxMessageToastService } from '@allianz/ng-aquila/message';
-import { AsyncPipe, DOCUMENT, NgComponentOutlet } from '@angular/common';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { AsyncPipe, DOCUMENT, NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -21,15 +22,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  ActivatedRoute,
-  NavigationEnd,
-  NavigationStart,
-  Router,
-  RouterLink,
-  RouterLinkActive,
-  RouterOutlet,
-} from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { fromEvent, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -40,7 +33,9 @@ import {
   NX_DOCS_LOGO_PATH,
 } from '../core/tokens';
 import { GithubLinkConfig, LogoPath, NxAnnouncement } from '../core/types';
+import { NxvDocsNavigationService } from '../service/docs-navigation.service';
 import { ManifestService } from '../service/manifest.service';
+import { NavigationComponent } from './component-documentation/navigation/navigation.component';
 import { NxVersionSelectComponent } from './component-documentation/version-select/version-select.component';
 import { CssVarSidebarComponent } from './css-vars-sandbox/css-var-sidebar-component';
 import { Egg } from './egg';
@@ -80,7 +75,6 @@ const isHalloweenTheme = (theme: Theme) => theme.name.includes('halloween');
   styleUrls: ['./documentation-frame.scss'],
   host: {
     '[class.hide-nav]': 'hideNavigation',
-    '[style.padding-top.px]': 'showAnnouncement ? 120 : null',
   },
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
@@ -89,8 +83,10 @@ const isHalloweenTheme = (theme: Theme) => theme.name.includes('halloween');
     NxLinkModule,
     NxMessageModule,
     RouterLink,
-    RouterLinkActive,
     NxvSearchInputComponent,
+    NavigationComponent,
+    NgTemplateOutlet,
+    CdkScrollable,
     NxvThemeSwitcherComponent,
     NxVersionSelectComponent,
     NgComponentOutlet,
@@ -105,24 +101,21 @@ const isHalloweenTheme = (theme: Theme) => theme.name.includes('halloween');
 })
 export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
   manifestFile!: Blob;
-  mobileSidebar = false;
+
+  /** Whether the rail is open as a drawer on small screens. */
+  readonly drawerOpen = signal(false);
 
   showThemingSwitcher = false;
   // TODO set this according to the calling application (injection token?), always there right now
   showThemingSidebar = false;
-
-  showMobileMenuButton = false;
 
   showAnnouncement = false;
 
   hideNavigation = false;
 
   cssVarSidebar = viewChild(CssVarSidebarComponent);
-  mobileSearch = viewChild<NxvSearchInputComponent>('mobileSearch');
   private readonly _hiddenThemeToast = viewChild.required<TemplateRef<unknown>>('hiddenThemeToast');
   private readonly _diwaliToast = viewChild.required<TemplateRef<unknown>>('diwaliToast');
-
-  readonly mobileSearchOpen = signal(false);
 
   protected readonly _showHalloweenFlyby = signal(false);
   private readonly _halloweenFlybyReplays = signal(0);
@@ -134,20 +127,22 @@ export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
   private _diwaliShowTimeout?: ReturnType<typeof setTimeout>;
   private _diwaliGreeted = false;
 
-  openMobileSearch() {
-    this.mobileSearchOpen.set(true);
-    // Focus after the overlay is rendered so the keyboard opens on touch devices.
-    queueMicrotask(() => this.mobileSearch()?.focusInput());
-  }
-
-  closeMobileSearch() {
-    this.mobileSearchOpen.set(false);
-  }
+  protected readonly _isA1 = computed(
+    () => this._themeSwitcherService.selectedTheme().family === 'a1',
+  );
+  /** A1 draws the rail in the inverse color context, see `--nxv-rail-background`. */
+  protected readonly _railInverse = this._isA1;
 
   readonly isA1DarkTheme = computed(() => {
     const name = this._themeSwitcherService.selectedTheme().name;
     return name.includes('allianz-one') && name.includes('dark');
   });
+
+  private readonly _isAquila = computed(
+    () => (this._themeSwitcherService.selectedTheme().family ?? 'aquila') === 'aquila',
+  );
+  protected readonly _railDark = computed(() => this._isA1() || this._isAquila());
+  protected readonly _pageDark = computed(() => this.isA1DarkTheme() || this._isAquila());
 
   protected readonly _isHalloweenTheme = computed(() =>
     isHalloweenTheme(this._themeSwitcherService.selectedTheme()),
@@ -160,6 +155,8 @@ export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
 
   private readonly _document = inject(DOCUMENT);
 
+  protected readonly _navigation = inject(NxvDocsNavigationService);
+
   private readonly _messageToast = inject(NxMessageToastService);
 
   private readonly _destroyed = new Subject<void>();
@@ -170,7 +167,6 @@ export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
     private readonly _route: ActivatedRoute,
     private readonly _router: Router,
     protected readonly _themeSwitcherService: ThemeSwitcherService,
-    private readonly iconRegistry: NxIconRegistry,
     @Optional() @Inject(NX_DOCS_FEATURE_FLAGS) private readonly _featureFlags: NxDocFeatures | null,
     @Inject(NX_DOCS_LOGO_PATH) readonly logoPath: LogoPath,
     @Inject(NX_DOCS_GITHUB_LINK) readonly githubLinkConfig: GithubLinkConfig,
@@ -219,6 +215,7 @@ export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
         if (event.key === 'Escape') {
           this._showHalloweenFlyby.set(false);
           this._stopDiwaliShow();
+          this.drawerOpen.set(false);
           return;
         }
         if (event.key.length !== 1) {
@@ -285,17 +282,9 @@ export class DocumentationFrameComponent implements OnDestroy, AfterViewInit {
       }
     });
 
-    this.iconRegistry.registerFont('fa', 'fas', 'fa-');
-    this.iconRegistry.addFontIcon('bars', 'bars', 'fa');
-
-    this._router.events.forEach((event) => {
-      // hide the mobile sidebar every time the route changes
+    this._router.events.pipe(takeUntil(this._destroyed)).subscribe((event) => {
       if (event instanceof NavigationStart) {
-        this.mobileSidebar = false;
-      }
-      // show the mobile menu button only when a documenation or a guide page is shown
-      if (event instanceof NavigationEnd) {
-        this.showMobileMenuButton = !!this._router.url.match(/^\/documentation|guides\//);
+        this.drawerOpen.set(false);
       }
     });
   }
