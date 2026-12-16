@@ -52,6 +52,7 @@ import {
   DoCheck,
   effect,
   ElementRef,
+  EnvironmentInjector,
   EventEmitter,
   Inject,
   inject,
@@ -324,6 +325,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
 {
   private readonly _defaultOptions = inject(DROPDOWN_DEFAULT_OPTIONS, { optional: true });
   private readonly _injector = inject(Injector);
+  private readonly _environmentInjector = inject(EnvironmentInjector);
 
   /** Whether the dropdown is readonly. */
   @Input() set readonly(value: BooleanInput) {
@@ -746,6 +748,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
   private _closedDropdownLabel!: TemplateRef<any>;
 
   private readonly _destroyed = new Subject<void>();
+  private _isDestroyed = false;
 
   private _keyManager!: ActiveDescendantKeyManager<NxDropdownItemComponent>;
 
@@ -1057,6 +1060,8 @@ export class NxDropdownComponent<S = NxDropdownOption>
   }
 
   ngOnDestroy(): void {
+    this._isDestroyed = true;
+    this._tooltipUpdateRef?.destroy();
     this._clearCloseAnimationTimeout();
     this._destroyed.next();
     this._destroyed.complete();
@@ -2241,6 +2246,11 @@ export class NxDropdownComponent<S = NxDropdownOption>
   private _tooltipUpdateRef: AfterRenderRef | null = null;
 
   private _scheduleTooltipUpdate() {
+    // The environment injector can be destroyed before ngOnDestroy runs, e.g. on TestBed teardown.
+    if (this._isDestroyed || this._environmentInjector.destroyed) {
+      return;
+    }
+
     this._tooltipUpdateRef?.destroy();
     this._tooltipUpdateRef = afterNextRender(
       () => {

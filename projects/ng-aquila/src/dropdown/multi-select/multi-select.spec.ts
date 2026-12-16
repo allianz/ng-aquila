@@ -32,7 +32,10 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  createComponent,
+  createEnvironmentInjector,
   Directive,
+  EnvironmentInjector,
   NgZone,
   signal,
   Type,
@@ -1912,6 +1915,25 @@ describe('NxMultiSelectComponent', () => {
       fixture.destroy();
 
       expect(() => flush()).not.toThrow();
+    }));
+
+    it('does not schedule an update for a value written before its environment injector is destroyed', fakeAsync(() => {
+      const environmentInjector = createEnvironmentInjector(
+        [],
+        TestBed.inject(EnvironmentInjector),
+      );
+      const componentRef = createComponent(BasicMultiSelectComponent, {
+        environmentInjector,
+        hostElement: document.createElement('div'),
+      });
+      componentRef.changeDetectorRef.detectChanges();
+      tick();
+
+      componentRef.instance.multiSelect.options = ['BMW', 'Audi'];
+      environmentInjector.destroy();
+
+      expect(() => flush()).not.toThrow();
+      componentRef.destroy();
     }));
   });
 });

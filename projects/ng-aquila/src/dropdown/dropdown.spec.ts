@@ -26,7 +26,10 @@ import { AsyncPipe, CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  createComponent,
+  createEnvironmentInjector,
   Directive,
+  EnvironmentInjector,
   Inject,
   QueryList,
   Type,
@@ -2162,6 +2165,42 @@ describe('NxDropdownComponent', () => {
         dropdownInstance._tooltipText(),
         'tooltip should clear after reverting to short value',
       ).toBe('');
+    }));
+
+    it('does not schedule an update for the initial selection when destroyed before it runs', fakeAsync(() => {
+      createTestComponent(TooltipProgrammaticUpdateComponent);
+      fixture.destroy();
+
+      expect(() => flush()).not.toThrow();
+    }));
+
+    it('does not schedule an update for a value written before destroy', fakeAsync(() => {
+      createTestComponent(TooltipProgrammaticUpdateComponent);
+      flush();
+
+      (testInstance as TooltipProgrammaticUpdateComponent).form.controls['car'].setValue('LONG');
+      fixture.destroy();
+
+      expect(() => flush()).not.toThrow();
+    }));
+
+    it('does not schedule an update for a value written before its environment injector is destroyed', fakeAsync(() => {
+      const environmentInjector = createEnvironmentInjector(
+        [],
+        TestBed.inject(EnvironmentInjector),
+      );
+      const componentRef = createComponent(TooltipProgrammaticUpdateComponent, {
+        environmentInjector,
+        hostElement: document.createElement('div'),
+      });
+      componentRef.changeDetectorRef.detectChanges();
+      flush();
+
+      componentRef.instance.form.controls['car'].setValue('LONG');
+      environmentInjector.destroy();
+
+      expect(() => flush()).not.toThrow();
+      componentRef.destroy();
     }));
   });
 

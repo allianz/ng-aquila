@@ -36,6 +36,7 @@ import {
   computed,
   DoCheck,
   ElementRef,
+  EnvironmentInjector,
   EventEmitter,
   inject,
   Injector,
@@ -399,6 +400,7 @@ export class NxMultiSelectComponent<S, T>
 
   id = inject(IdGenerationService).nextId('nx-multi-select');
   private readonly _injector = inject(Injector);
+  private readonly _environmentInjector = inject(EnvironmentInjector);
 
   _comboboxId = `${this.id}-combobox`;
 
@@ -1118,7 +1120,8 @@ export class NxMultiSelectComponent<S, T>
   private _tooltipUpdateRef: AfterRenderRef | null = null;
 
   private _scheduleTooltipUpdate() {
-    if (this._isDestroyed) {
+    // The environment injector can be destroyed before ngOnDestroy runs, e.g. on TestBed teardown.
+    if (this._isDestroyed || this._environmentInjector.destroyed) {
       return;
     }
 
