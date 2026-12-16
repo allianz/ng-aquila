@@ -885,8 +885,8 @@ export class NxDropdownComponent<S = NxDropdownOption>
     return this._dir && this._dir.value === 'rtl' ? 'rtl' : 'ltr';
   }
 
-  /** Active value from key manager (traditional mode) */
-  protected readonly _keyManagerActiveValue = signal<unknown>(null);
+  // The instance, not its value: a reopen or re-render keeps the value but changes the id.
+  private readonly _keyManagerActiveItem = signal<NxDropdownItemComponent | null>(null);
 
   /** ViewChild reference to virtual viewport component */
   readonly virtualViewport = viewChild<NxVirtualViewportComponent>('virtualViewport');
@@ -901,25 +901,18 @@ export class NxDropdownComponent<S = NxDropdownOption>
     return index >= 0 && index < options.length ? options[index].value : null;
   });
 
-  /** Unified active value - switches based on mode */
-  protected readonly _activeValue = computed(() =>
-    this.virtualScroll() ? this._virtualActiveValue() : this._keyManagerActiveValue(),
-  );
-
   /** Computed ID for aria-activedescendant, works for both modes */
   protected readonly activeDescendantId = computed(() => {
-    const value = this._activeValue();
+    if (!this.virtualScroll()) {
+      return this._keyManagerActiveItem()?.idSignal() ?? null;
+    }
+
+    const value = this._virtualActiveValue();
     if (value === null) {
       return null;
     }
-
-    if (this.virtualScroll()) {
-      const index = this._filteredOptions().findIndex((opt) => this.compareWith(opt.value, value));
-      return index >= 0 ? `${this.modalId}-option-${index}` : null;
-    }
-
-    const item = this.dropdownItems?.find((i) => this.compareWith(i.value, value));
-    return item?.id ?? null;
+    const index = this._filteredOptions().findIndex((opt) => this.compareWith(opt.value, value));
+    return index >= 0 ? `${this.modalId}-option-${index}` : null;
   });
 
   /** Filtered options for virtual mode (respects filter) */
@@ -1126,7 +1119,33 @@ export class NxDropdownComponent<S = NxDropdownOption>
       } else if (!this._panelOpen && !this.isMultiSelect() && this._keyManager.activeItem) {
         this._keyManager.activeItem._selectViaInteraction();
       }
-      this._keyManagerActiveValue.set(this._keyManager.activeItem?.value ?? null);
+      this._keyManagerActiveItem.set(this._keyManager.activeItem);
+    });
+
+    // The key manager keeps a removed item active, re-target the same value among the new items.
+    this.dropdownItems.changes.pipe(takeUntil(this._destroyed)).subscribe(() => {
+      const active = this._keyManager.activeItem;
+      if (
+        this.virtualScroll() ||
+        !this._panelOpen ||
+        !active ||
+        this.dropdownItems.toArray().includes(active)
+      ) {
+        return;
+      }
+      const replacement = this.dropdownItems.find((item) =>
+        item.value === null || active.value === null
+          ? item.value === active.value
+          : this._safeCompareWith(item.value, active.value),
+      );
+      if (replacement) {
+        this._keyManager.setActiveItem(replacement);
+      } else {
+        this._keyManager.setFirstItemActive();
+      }
+      if (this._keyManager.activeItem === active) {
+        this._keyManager.setActiveItem(-1);
+      }
     });
   }
 
@@ -1256,24 +1275,26 @@ export class NxDropdownComponent<S = NxDropdownOption>
    * Finds and selects and option based on its value.
    */
   private _selectValue(value: any) {
-    const filterFn = (o: NxDropdownOption) => {
-      try {
-        // Treat null as a special reset value.
-        return o.value !== null && this.compareWith(o.value, value);
-      } catch (error) {
-        if (isDevMode()) {
-          // Notify developers of errors in their comparator.
-          console.warn(error);
-        }
-        return false;
-      }
-    };
-
     const options = this._isLazy ? (this._optionViews() ?? []) : this.dropdownItems.toArray();
-    const option = options.find(filterFn);
+    // Treat null as a special reset value.
+    const option = options.find(
+      (o: NxDropdownOption) => o.value !== null && this._safeCompareWith(o.value, value),
+    );
 
     if (option) {
       this._selectionModel.select(option);
+    }
+  }
+
+  private _safeCompareWith(optionValue: unknown, value: unknown): boolean {
+    try {
+      return this.compareWith(optionValue, value);
+    } catch (error) {
+      if (isDevMode()) {
+        // Notify developers of errors in their comparator.
+        console.warn(error);
+      }
+      return false;
     }
   }
 
@@ -1925,7 +1946,7 @@ export class NxDropdownComponent<S = NxDropdownOption>
       this._propagateChanges();
     }
 
-    // Update active index and sync _activeValue
+    // Update active index
     this._virtualActiveIndex.set(index);
 
     this._tooltipText.set('');

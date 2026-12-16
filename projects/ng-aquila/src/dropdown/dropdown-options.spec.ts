@@ -7,7 +7,12 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
 import { dispatchFakeEvent, dispatchKeyboardEvent } from '../cdk-test-utils';
-import { NxDropdownComponent, NxDropdownFilterFn, NxDropdownOption } from './dropdown';
+import {
+  NxDropdownCompareWithFn,
+  NxDropdownComponent,
+  NxDropdownFilterFn,
+  NxDropdownOption,
+} from './dropdown';
 import { NxDropdownModule } from './dropdown.module';
 
 interface Car {
@@ -353,6 +358,89 @@ describe('NxDropdownComponent with options', () => {
       expect(query('nx-dropdown-item')[1]).toBe(items[1]);
       expect(query('nx-dropdown-item')[3]).toBe(items[2]);
       expect(query('nx-dropdown-item')[4]).toBe(items[3]);
+    }));
+  });
+
+  describe('aria-activedescendant', () => {
+    function activeDescendant(): HTMLElement | null {
+      const id = query('.nx-dropdown__panel-body')[0].getAttribute('aria-activedescendant');
+      return id ? document.getElementById(id) : null;
+    }
+
+    function createWithVolvo(): CustomKeysDropdown {
+      const testInstance = create(CustomKeysDropdown);
+      testInstance.model = 'volvo';
+      fixture.detectChanges();
+      flush();
+      open();
+      return testInstance;
+    }
+
+    it('references the rendered option after reopening', fakeAsync(() => {
+      const testInstance = createWithVolvo();
+      testInstance.dropdown.closePanel();
+      fixture.detectChanges();
+      flush();
+
+      open();
+
+      expect(activeDescendant()?.textContent!.trim()).toBe('Volvo');
+    }));
+
+    it('references the re-created option when the options are replaced', fakeAsync(() => {
+      const testInstance = createWithVolvo();
+      const volvo = activeDescendant();
+
+      testInstance.cars = createCars();
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      expect(activeDescendant()).not.toBe(volvo);
+      expect(activeDescendant()?.textContent!.trim()).toBe('Volvo');
+      expect(activeLabel()).toBe('Volvo');
+    }));
+
+    it('uses compareWith to find the re-created option', fakeAsync(() => {
+      const testInstance = create(WholeObjectDropdown);
+      testInstance.compareWith = (a: Car, b: Car) => a.id === b.id;
+      fixture.detectChanges();
+      open();
+      dispatchKeyboardEvent(query('.nx-dropdown__panel')[0], 'keydown', DOWN_ARROW);
+      fixture.detectChanges();
+      expect(activeDescendant()?.textContent!.trim()).toBe('Audi');
+
+      testInstance.cars = createCars();
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      expect(activeDescendant()?.textContent!.trim()).toBe('Audi');
+    }));
+
+    it('moves to the first option when the active option is removed', fakeAsync(() => {
+      const testInstance = createWithVolvo();
+
+      testInstance.cars = testInstance.cars.filter((car) => car.id !== 'volvo');
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      expect(activeDescendant()?.textContent!.trim()).toBe('BMW');
+      expect(activeLabel()).toBe('BMW');
+    }));
+
+    it('is removed when all options are removed', fakeAsync(() => {
+      const testInstance = createWithVolvo();
+
+      testInstance.cars = [];
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      expect(query('.nx-dropdown__panel-body')[0].hasAttribute('aria-activedescendant')).toBe(
+        false,
+      );
     }));
   });
 
@@ -745,6 +833,7 @@ class SelectorFunctionDropdown extends OptionsDropdownTest {
       [options]="cars"
       selectValue=""
       selectLabel="name"
+      [compareWith]="compareWith"
       [(ngModel)]="model"
     ></nx-dropdown>
   </nx-formfield>`,
@@ -753,6 +842,7 @@ class SelectorFunctionDropdown extends OptionsDropdownTest {
 })
 class WholeObjectDropdown extends OptionsDropdownTest {
   cars = createCars();
+  compareWith?: NxDropdownCompareWithFn;
 }
 
 @Component({

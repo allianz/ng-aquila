@@ -63,6 +63,7 @@ import { createFakeEvent, dispatchFakeEvent, dispatchKeyboardEvent } from '../cd
 import {
   DROPDOWN_DEFAULT_OPTIONS,
   NX_DROPDOWN_SCROLL_STRATEGY,
+  NxDropdownCompareWithFn,
   NxDropdownComponent,
   NxDropdownIntl,
   NxDropdownPanelMinWidth,
@@ -1751,6 +1752,64 @@ describe('NxDropdownComponent', () => {
       );
     }));
 
+    it('should set aria-activedescendant to the re-created option when the items are replaced', fakeAsync(() => {
+      createTestComponent(DynamicDropdownComponent);
+      openDropdownByClick();
+      fixture.detectChanges();
+      const bmw = overlayContainer.getContainerElement().querySelector('nx-dropdown-item')!;
+
+      testInstance.items = testInstance.items.map((item) => ({ ...item }));
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      const items = overlayContainer.getContainerElement().querySelectorAll('nx-dropdown-item');
+      expect(items.item(0)).not.toBe(bmw);
+      expect(dropdownInstance.panelBody?.nativeElement.getAttribute('aria-activedescendant')).toBe(
+        items.item(0).id,
+      );
+    }));
+
+    it('should not pass the null reset value to compareWith when the items are replaced', fakeAsync(() => {
+      createTestComponent(DynamicDropdownComponent);
+      const dynamicInstance = testInstance as DynamicDropdownComponent;
+      dynamicInstance.compareWith = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+      dynamicInstance.items = [{ value: 'BMW' }, { value: null, label: 'None' }];
+      dynamicInstance.selected = '';
+      fixture.detectChanges();
+      flush();
+      openDropdownByClick();
+      dispatchKeyboardEvent(getDropdown()!, 'keydown', DOWN_ARROW);
+      fixture.detectChanges();
+
+      dynamicInstance.items = dynamicInstance.items.map((item) => ({ ...item }));
+      fixture.detectChanges();
+      flush();
+      fixture.detectChanges();
+
+      const items = overlayContainer.getContainerElement().querySelectorAll('nx-dropdown-item');
+      expect(dropdownInstance.panelBody?.nativeElement.getAttribute('aria-activedescendant')).toBe(
+        items.item(1).id,
+      );
+    }));
+
+    it('should not change the value when the items are replaced while closed', fakeAsync(() => {
+      createTestComponent(DynamicDropdownComponent);
+      openDropdownByClick();
+      dropdownInstance.closePanel();
+      fixture.detectChanges();
+      flush();
+      const selectionChange = vi.fn();
+      dropdownInstance.selectionChange.subscribe(selectionChange);
+
+      testInstance.items = [{ value: 'Audi' }, { value: 'Volvo' }];
+      fixture.detectChanges();
+      flush();
+
+      expect(testInstance.selected).toBe('BMW');
+      expect(selectionChange).not.toHaveBeenCalled();
+    }));
+
     it('should highlight options via UP/DOWN arrows', fakeAsync(() => {
       createTestComponent(SimpleDropdownComponent);
       openDropdownByKeyboard();
@@ -3321,7 +3380,7 @@ describe('NxDropdownComponent', () => {
 });
 
 interface DropdownTestItem {
-  value: string;
+  value: string | null;
   label?: string;
 }
 
@@ -3517,6 +3576,7 @@ class CustomClosedLabelComponent extends DropdownTest {
     [(ngModel)]="selected"
     [placeholder]="placeholder"
     [panelMinWidth]="panelMinWidth"
+    [compareWith]="compareWith"
   >
     @for (item of items; track item) {
       <nx-dropdown-item [value]="item.value">{{ item.label }}</nx-dropdown-item>
@@ -3525,7 +3585,9 @@ class CustomClosedLabelComponent extends DropdownTest {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxDropdownModule, FormsModule],
 })
-class DynamicDropdownComponent extends DropdownTest {}
+class DynamicDropdownComponent extends DropdownTest {
+  compareWith?: NxDropdownCompareWithFn;
+}
 
 @Component({
   selector: 'test-multi-select-dropdown-component',
