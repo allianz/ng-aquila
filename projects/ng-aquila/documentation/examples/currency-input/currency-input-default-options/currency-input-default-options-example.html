@@ -1,0 +1,26 @@
+<div class="toggles">
+  <nx-radio-toggle [ngModel]="locale()" (ngModelChange)="locale.set($event)">
+    <nx-radio-toggle-button value="de-DE">de-DE</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="en-GB">en-GB</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="fr-FR">fr-FR</nx-radio-toggle-button>
+  </nx-radio-toggle>
+
+  <nx-radio-toggle
+    [ngModel]="currency()"
+    (ngModelChange)="currency.set($event)"
+  >
+    <nx-radio-toggle-button value="">Default (EUR)</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="GBP">GBP</nx-radio-toggle-button>
+    <nx-radio-toggle-button value="CHF">CHF</nx-radio-toggle-button>
+  </nx-radio-toggle>
+</div>
+
+<nx-formfield label="Monthly contribution">
+  <nx-currency-input
+    [(ngModel)]="value"
+    [locale]="locale()"
+    [currency]="currency()"
+  />
+</nx-formfield>
+
+<nx-price [value]="value ?? 0" [locale]="locale()" [currency]="currency()" />

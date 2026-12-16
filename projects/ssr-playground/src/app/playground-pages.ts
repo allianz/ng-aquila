@@ -15,6 +15,7 @@ import { CodeExamplesModule } from '../../../ng-aquila/documentation/examples/co
 import { ComparisonExamplesModule } from '../../../ng-aquila/documentation/examples/comparison-table/comparison-table-examples.module';
 import { ContextExamplesModule } from '../../../ng-aquila/documentation/examples/context-menu/context-menu-examples.module';
 import { CopytextExamplesModule } from '../../../ng-aquila/documentation/examples/copytext/copytext-examples.module';
+import { CurrencyInputExamplesModule } from '../../../ng-aquila/documentation/examples/currency-input/currency-input-examples.module';
 import { DataDisplayExamplesModule } from '../../../ng-aquila/documentation/examples/data-display/data-display-examples.module';
 import { DatefieldExamplesModule } from '../../../ng-aquila/documentation/examples/datefield/datefield-examples.module';
 import { DividerExamplesModule } from '../../../ng-aquila/documentation/examples/divider/divider-examples.module';
@@ -212,6 +213,12 @@ export const PLAYGROUND_PAGES: readonly PlaygroundPage[] = [
     title: 'Mask',
     group: 'form-controls',
     examples: pick(MaskExamplesModule, 'mask'),
+  },
+  {
+    id: 'currency-input',
+    title: 'Currency Input',
+    group: 'form-controls',
+    examples: pick(CurrencyInputExamplesModule, 'currency-input-basic', 'currency-input-locale'),
   },
   {
     id: 'phone-input',

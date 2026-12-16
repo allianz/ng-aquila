@@ -1,0 +1,12 @@
+@use '../shared-styles/index' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+// The formfield spaces its own prefix and suffix with the gap of its input container.
+:host-context(.nx-formfield.has-outline) {
+  gap: v(formfield-outline-gap);
+}

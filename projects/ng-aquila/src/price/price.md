@@ -22,7 +22,7 @@ Provide `NX_CURRENCY_DEFAULT_OPTIONS` from `@allianz/ng-aquila/utils` to set the
 providers: [{ provide: NX_CURRENCY_DEFAULT_OPTIONS, useValue: { currency: 'EUR' } }];
 ```
 
-To read the default currency in your own code, use `inject(NX_CURRENCY_DEFAULT_OPTIONS).currency`.
+To read the default currency in your own code, use `inject(NX_CURRENCY_DEFAULT_OPTIONS).currency`. The options are shared with the [currency input](./documentation/currency-input/overview).
 
 **Examples:**
 

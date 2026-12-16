@@ -1,0 +1,28 @@
+@if (!_currencyAfterValue()) {
+  <span class="nx-formfield__prefix" aria-hidden="true">{{ _currencySymbol() }}</span>
+}
+<!-- Not nxInput: it would read its error state from an NgControl this inner input does not have -->
+<input
+  #input
+  class="c-input nx-input"
+  [class.is-disabled]="_disabled()"
+  type="text"
+  inputmode="decimal"
+  autocomplete="off"
+  [id]="idInput()"
+  [value]="_text()"
+  (input)="_onInput(input.value)"
+  (focus)="_onFocus()"
+  (blur)="_onBlur()"
+  [disabled]="_disabled()"
+  [readOnly]="_readonly()"
+  [attr.placeholder]="placeholderInput() || null"
+  [attr.aria-label]="_ariaLabel() || null"
+  [attr.aria-describedby]="_describedBy()"
+  [attr.aria-invalid]="_errorState()"
+  [attr.aria-required]="required"
+/>
+@if (_currencyAfterValue()) {
+  <span class="nx-formfield__suffix" aria-hidden="true">{{ _currencySymbol() }}</span>
+}
+<span [id]="_currencyNameId()" hidden>{{ _currencyName() }}</span>

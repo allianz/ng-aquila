@@ -107,7 +107,7 @@ If fewer than 7 values are provided, the last one repeats for the remaining brea
 | pagination | `nx-pagination` |
 
 ## Find Components by Use Case
-- **form**: autocomplete, checkbox, circle-toggle, code-input, datefield, dropdown, file-uploader, formfield, input, natural-language-form, phone-input, radio-toggle, rating, slider, switcher, timefield
+- **form**: autocomplete, checkbox, circle-toggle, code-input, currency-input, datefield, dropdown, file-uploader, formfield, input, natural-language-form, phone-input, radio-toggle, rating, slider, switcher, timefield
 - **navigation**: breadcrumb, header, menu, tabs, pagination
 - **table**: comparison-table, dynamic-table, table
 - **feedback**: badge, indicator, message, modal, notification-panel, progress-stepper, progressbar, spinner, tooltip
