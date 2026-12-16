@@ -3,6 +3,7 @@ import { NX_SURFACE } from '@allianz/ng-aquila/surface';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { NgClass, NgStyle } from '@angular/common';
 import {
+  AnimationCallbackEvent,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -247,7 +248,8 @@ export class NxTooltipComponent implements OnDestroy {
     this._closeOnInteraction = true;
   }
 
-  protected onLeave(): void {
+  protected onLeave(event: AnimationCallbackEvent): void {
     this._onHide.next();
+    event.animationComplete();
   }
 }

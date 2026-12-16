@@ -6,7 +6,7 @@
     [class.fade-out]="visibility === 'hidden'"
     [style.opacity]="visibility === 'initial' ? 0 : null"
     (animate.enter)="onEnter()"
-    (animate.leave)="onLeave()"
+    (animate.leave)="onLeave($event)"
     (mouseenter)="_handleMouseenter()"
     (mouseleave)="_handleMouseleave()"
     (click)="$event.stopPropagation()"
