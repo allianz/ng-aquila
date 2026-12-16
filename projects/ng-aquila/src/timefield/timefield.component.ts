@@ -660,6 +660,8 @@ export class NxTimefieldComponent
 
   closeOverlay() {
     this.isOpen = false;
+    // The options are destroyed with the overlay, the inputs would keep referencing a removed one.
+    this._keyManager?.setActiveItem(-1);
     this._onTouchedCallback();
   }
 

@@ -854,7 +854,7 @@ describe('NxTimefieldComponent', () => {
       expect(getPickerListElement()).toBeFalsy();
     });
 
-    it('should be possible to select via keyboard when input is focused', () => {
+    it('should be possible to select via keyboard when input is focused', async () => {
       createTestComponent(ConfigurableTimefield);
       fixture.componentInstance.withTimepicker = true;
       fixture.detectChanges();
@@ -872,6 +872,7 @@ describe('NxTimefieldComponent', () => {
       expect(getPickerListElement()).toBeFalsy();
       dispatchKeyboardEvent(inputElementHours, 'keydown', 49, '1');
       fixture.detectChanges();
+      await fixture.whenStable();
       dispatchKeyboardEvent(inputElementHours, 'keydown', DOWN_ARROW, 'ArrowDown');
       fixture.detectChanges();
       dispatchKeyboardEvent(inputElementHours, 'keydown', ENTER, 'Enter');
@@ -879,6 +880,48 @@ describe('NxTimefieldComponent', () => {
       expect(inputElementHours.value).toBe('00');
       expect(inputElementMinutes.value).toBe('30');
       expect(getPickerListElement()).toBeFalsy();
+    });
+
+    it('should not reference an option in aria-activedescendant once closed', () => {
+      createTestComponent(ConfigurableTimefield);
+      fixture.componentInstance.withTimepicker = true;
+      fixture.detectChanges();
+      getToggleButton().click();
+      fixture.detectChanges();
+      dispatchKeyboardEvent(inputElementHours, 'keydown', DOWN_ARROW, 'ArrowDown');
+      fixture.detectChanges();
+      expect(inputElementHours.getAttribute('aria-activedescendant')).toBeTruthy();
+
+      dispatchKeyboardEvent(inputElementHours, 'keydown', ENTER, 'Enter');
+      fixture.detectChanges();
+
+      expect(getPickerListElement()).toBeFalsy();
+      expect(inputElementHours.hasAttribute('aria-activedescendant')).toBe(false);
+      expect(inputElementMinutes.hasAttribute('aria-activedescendant')).toBe(false);
+    });
+
+    it('should reference a rendered option in aria-activedescendant after reopening', async () => {
+      createTestComponent(ConfigurableTimefield);
+      fixture.componentInstance.withTimepicker = true;
+      fixture.detectChanges();
+      getToggleButton().click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(inputElementHours.getAttribute('aria-activedescendant')).toBeTruthy();
+      getPickerOptions()[2].click();
+      fixture.detectChanges();
+
+      getToggleButton().click();
+      fixture.detectChanges();
+      expect(inputElementHours.hasAttribute('aria-activedescendant')).toBe(false);
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const id = inputElementHours.getAttribute('aria-activedescendant');
+      expect(document.getElementById(id!)?.textContent?.trim()).toBe(
+        getPickerOptions()[2].textContent?.trim(),
+      );
     });
 
     it('should be possible to select via click when toggle button is focused', () => {
