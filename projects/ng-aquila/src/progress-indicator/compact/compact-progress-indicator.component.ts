@@ -128,8 +128,10 @@ export class NxCompactProgressIndicatorComponent {
     return this._intl.stepCounterLabel()(index, this._steps().length);
   });
 
+  private readonly _destroyRef = inject(DestroyRef);
+
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
+    this._destroyRef.onDestroy(() => {
       this.close();
       this._keyManager.destroy();
     });
@@ -187,7 +189,9 @@ export class NxCompactProgressIndicatorComponent {
         }
         this._overlayRef = null;
         this._isOpen.set(false);
-        this.openedChange.emit(false);
+        if (!this._destroyRef.destroyed) {
+          this.openedChange.emit(false);
+        }
       });
 
     this._isOpen.set(true);

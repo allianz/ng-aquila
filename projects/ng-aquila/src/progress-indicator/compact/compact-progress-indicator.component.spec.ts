@@ -542,6 +542,7 @@ describe('NxCompactProgressIndicatorComponent', () => {
   });
 
   it('closes the panel when the indicator is destroyed', () => {
+    const warn = vi.spyOn(console, 'warn');
     createTestComponent(BASIC_TEMPLATE);
     indicator.open();
     fixture.detectChanges();
@@ -550,6 +551,7 @@ describe('NxCompactProgressIndicatorComponent', () => {
     fixture.destroy();
 
     expect(panel()).toBeNull();
+    expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG0953'));
   });
 });
 
