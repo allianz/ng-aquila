@@ -315,6 +315,20 @@ describe('NxYearView', () => {
 
           activeDateEquals(2018, FEB, 28);
         });
+
+        it('should render new cells when going to another year', () => {
+          const warn = vi.spyOn(console, 'warn');
+          const activeCellBefore = calendarBodyEl.querySelector('.nx-calendar-body-active')!;
+
+          dispatchKeyboardEvent(calendarBodyEl, 'keydown', PAGE_DOWN);
+          fixture.detectChanges();
+
+          expect(activeCellBefore.isConnected).toBe(false);
+          expect(calendarBodyEl.querySelector('.nx-calendar-body-active')!.textContent).toBe(
+            activeCellBefore.textContent,
+          );
+          expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG0956'));
+        });
       });
     });
   });

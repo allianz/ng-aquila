@@ -112,6 +112,9 @@ export class NxCalendarBodyComponent implements AfterViewInit, OnDestroy, AfterV
    */
   private _focusActiveCellAfterViewChecked = false;
 
+  // A new date needs a new cell so moving focus to it is announced; `track item` would do the same but logs NG0956.
+  protected readonly _trackCell = (cell: NxCalendarCell) => cell;
+
   private readonly _destroyed = new Subject<void>();
 
   constructor(

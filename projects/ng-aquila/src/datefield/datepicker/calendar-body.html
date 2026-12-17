@@ -12,7 +12,7 @@
         <td aria-hidden="true"></td>
       }
     }
-    @for (item of row; track item; let colIndex = $index) {
+    @for (item of row; track _trackCell(item); let colIndex = $index) {
       <td
         role="gridcell"
         class="nx-calendar-body-cell"
