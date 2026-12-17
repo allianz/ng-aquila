@@ -2,6 +2,104 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 22.9.0 (2026-12-17)
+
+### Highlights
+
+* new currency input (`nx-currency-input`) that formats amounts for the locale on blur, places the currency symbol on the correct side and works with signal forms. set an app-wide default currency for it and `nx-price` with `NX_CURRENCY_DEFAULT_OPTIONS`
+* you can show the focus ring for mouse, touch and programmatic focus too, not only for keyboard, with `provideNxFocusOptions({ alwaysVisible: true })`
+* opening the datepicker is noticeably faster
+
+### Notes
+
+* New entry points: `@allianz/ng-aquila/grid-type` (`NX_GRID_TYPE`, `provideGridType()`), `@allianz/ng-aquila/utils/style-loader` and `@allianz/ng-aquila/config/focus` (`provideNxFocusOptions()`). Use `provideNxFocusOptions({ alwaysVisible: true })` to show the focus ring for all focus origins outside A1 too.
+
+### Features ✨
+
+* **card:** add aria inputs to selectable card ([68988e5](https://github.com/allianz/ng-aquila/commit/68988e570ad50dc9fdfcb8306644026599d53944))
+* **currency-input:** add currency input ([acd8275](https://github.com/allianz/ng-aquila/commit/acd8275baa02c91506ae7c58d8038e0f49fe2a1a))
+* **focus:** add an option to always show the focus ring ([d66b36d](https://github.com/allianz/ng-aquila/commit/d66b36d528c9780315c60ea236a6bf3076e3b9f3))
+* **multi-select:** implement NxAbstractControl ([8651bf7](https://github.com/allianz/ng-aquila/commit/8651bf7c14cbe3177fbca14f52ec930c5d2179b0))
+* **price:** add NX_CURRENCY_DEFAULT_OPTIONS for the default currency ([895ec83](https://github.com/allianz/ng-aquila/commit/895ec8359032a213020e79f919edcbd2a6f8760b))
+* **radio-toggle:** emit an event when the user selects a button ([73bb4f1](https://github.com/allianz/ng-aquila/commit/73bb4f133e52486cd81064798542130b5dc75754))
+
+### Bug Fixes 🐛
+
+* **accordion:** stop clipping focus outlines of controls in the body ([ffc371a](https://github.com/allianz/ng-aquila/commit/ffc371a585dc7e8951475566048c5d26d8f6db65))
+* **autocomplete:** float the formfield label after a deferred writeValue without zone.js ([19610d0](https://github.com/allianz/ng-aquila/commit/19610d0d7f53103227be3e81739f18e10ea0f02f))
+* **avatar:** stop avatar icon size from overriding the indicator icon ([d1a8bbb](https://github.com/allianz/ng-aquila/commit/d1a8bbb06382ee57df46f3d80e511b05a21c6f53))
+* **card, licence-plate:** add theming tokens for card states and season gap ([8ba078c](https://github.com/allianz/ng-aquila/commit/8ba078c9f176982f8778cf3f797e3dec8b5d13bd))
+* **code-input:** hide the caret in disabled fields ([3b89aa4](https://github.com/allianz/ng-aquila/commit/3b89aa4bc68ed34d6a4ac53118b13fc436aa343e))
+* **config:** apply the A1 defaults in the components, so provideA1Theme() no longer pulls them into the main bundle ([6b07e10](https://github.com/allianz/ng-aquila/commit/6b07e10a2d04ff8cb16309c960ed85a39b8fb125))
+* **context-menu:** finish the close animation on transitionend ([3093fa1](https://github.com/allianz/ng-aquila/commit/3093fa1e37e9af818c0ad43042f773bb9af7a756))
+* **datefield:** prevent typing into a disabled datemask after clicking it ([be9b9fc](https://github.com/allianz/ng-aquila/commit/be9b9fc6355b284275df012a3422538bdcc3568a))
+* **datepicker, grid:** open the datepicker faster ([1e166ef](https://github.com/allianz/ng-aquila/commit/1e166eff95ac3070e117e4f40f700cea1c568c2e))
+* **datepicker:** stop logging NG0956 when the calendar renders new cells ([dabea69](https://github.com/allianz/ng-aquila/commit/dabea693b9a1519e5393eb99bff6492dcc674b81))
+* **dropdown, multi-select:** skip the tooltip update once the component or its injector is destroyed ([417a00b](https://github.com/allianz/ng-aquila/commit/417a00b92e64a9a1c55fa9e328b0a4f4bca1992b))
+* **dropdown:** clear the active option when the panel closes ([1a612ce](https://github.com/allianz/ng-aquila/commit/1a612cec44966d446e6b25a32d49eaaff7c90792))
+* **dropdown:** give the filter input an accessible name in outline form fields ([ac03e7e](https://github.com/allianz/ng-aquila/commit/ac03e7e48567f948e7221adea9faabc2cdf23a64))
+* **dropdown:** keep aria-activedescendant on a rendered option ([9399699](https://github.com/allianz/ng-aquila/commit/93996993912a51a6f35e8b60a9d72a3f8b8a6362))
+* **dropdown:** stop emitting the panel keyframes into every component stylesheet ([2ec3a21](https://github.com/allianz/ng-aquila/commit/2ec3a21a2cd28368e35060b0e09a04e4e0aae17a))
+* **file-uploader:** resolve the file size color when the theme tokens are loaded with @use ([4e182d2](https://github.com/allianz/ng-aquila/commit/4e182d2b2ec612b4052b1178dde515dac1873c36))
+* **formfield:** drop the label for on controls without a labelable element ([ae776b6](https://github.com/allianz/ng-aquila/commit/ae776b6f9004f5062ca5169baf4323c4c6e9746b))
+* **message:** let headline, list and text follow the message text color ([d80220b](https://github.com/allianz/ng-aquila/commit/d80220b8dabc379954d753a0fd76b78253e91318))
+* **modal, message, overlay:** accept partial config objects in open methods ([232c009](https://github.com/allianz/ng-aquila/commit/232c0094c85a645190b61aabe8a8886f2c5b06ed))
+* **modal:** remove the overlay when open() fails to create the content ([719d8e0](https://github.com/allianz/ng-aquila/commit/719d8e0deffc958deb4761ac525f6602e1e1cacc))
+* **multi-select:** improve options tracking ([7c09dcc](https://github.com/allianz/ng-aquila/commit/7c09dcc6704190c2b7658862a12d23ac5a32ce78))
+* **multi-select:** stop warning about a stale model when the options change ([88c610f](https://github.com/allianz/ng-aquila/commit/88c610f2668872e0e019d336b8be832200be1413))
+* **popover:** cancel the pending initial focus when the popover closes ([a902d61](https://github.com/allianz/ng-aquila/commit/a902d6152551a0b3c47c21df148a9088d9e19a9c))
+* **product-tile:** drop the empty promotion strip on tiles without a promotion ([d583184](https://github.com/allianz/ng-aquila/commit/d583184c910c3bf516a0e9fefc2a2c7795cfe5b9))
+* **progress-indicator:** stop emitting openedChange after destroy ([511db70](https://github.com/allianz/ng-aquila/commit/511db700f48c2be086cdbabc0b05f3247129539e))
+* **timefield:** clear aria-activedescendant when the timepicker closes ([1217167](https://github.com/allianz/ng-aquila/commit/1217167a1b56f6ebf59e033d55d42a2797bec505))
+* **tooltip:** finish the leave animation when the tooltip is hidden ([5106506](https://github.com/allianz/ng-aquila/commit/510650678fc1def570822227b94274c5d11be020))
+
+### Documentation 📚
+
+* **docs:** redesign the documentation shell ([a63f013](https://github.com/allianz/ng-aquila/commit/a63f013b29565d3eaa3e9d52a28d3bad7c0c9b75))
+
+### Deprecations ⚠️
+
+* **config:** importing `StyleLoaderService` and `LoadableStyle` from `@allianz/ng-aquila/config` is deprecated. Import them from `@allianz/ng-aquila/utils/style-loader` instead.
+* **grid:** `LAYOUT_DEFAULT_OPTIONS` and `LayoutDefaultOptions` are deprecated. Use `provideGridType()` from `@allianz/ng-aquila/grid-type` instead. `LAYOUT_DEFAULT_OPTIONS` keeps working until 23.0.0.
+* **grid:** importing `GridStylesLoaderComponent` from `@allianz/ng-aquila/grid` is deprecated. Import it from `@allianz/ng-aquila/grid-type` instead.
+* All existing deprecations now name 23.0.0 as the version that removes them.
+
+### Figma Code Connect
+
+* **accordion:** add Figma Code Connect templates for the accordion and its item ([320c020](https://github.com/allianz/ng-aquila/commit/320c0206cf9bd786a6a9d1b0207790d862d632e7))
+* **avatar:** add Figma Code Connect template for avatar icon ([6ddc479](https://github.com/allianz/ng-aquila/commit/6ddc479643d3313d1e2c8fd581d442934f27b7cc))
+* **avatar:** add Figma Code Connect template for avatar image ([72365a9](https://github.com/allianz/ng-aquila/commit/72365a9f8f63e0d7f0e5f6df85671f8ce1defc38))
+* **avatar:** add Figma Code Connect template for avatar initial ([c98d263](https://github.com/allianz/ng-aquila/commit/c98d263eed8ee7ebfd61f4881a25f9e3b2f662fd))
+* **breadcrumb:** add Figma Code Connect templates for the breadcrumb and its item ([d0a879d](https://github.com/allianz/ng-aquila/commit/d0a879d6a900e961edd86a9f1b4b7b278cb8a1d8))
+* **checkbox:** add Figma Code Connect templates for the checkbox and the group ([a2e60c4](https://github.com/allianz/ng-aquila/commit/a2e60c44d4dd5022ec712220eeac3d308f5317a6))
+* **context-menu:** add Figma Code Connect template ([7508c28](https://github.com/allianz/ng-aquila/commit/7508c28f411b329316888cf6d6920df4f22c3a9f))
+* **dropdown:** add Figma Code Connect template ([e526017](https://github.com/allianz/ng-aquila/commit/e5260174f7db2a082fc63e7e0097e550dcbb22be))
+* **dropdown:** add Figma Code Connect template for the inline dropdown ([62c803a](https://github.com/allianz/ng-aquila/commit/62c803afdfeac8e9238463578b104a60f6620f21))
+* **file-uploader:** add Figma Code Connect template ([3c0d8bb](https://github.com/allianz/ng-aquila/commit/3c0d8bb934816c4669a7aea08476cc028ce892a8))
+* **footer:** add Figma Code Connect template ([35e875e](https://github.com/allianz/ng-aquila/commit/35e875e528909af3377c0ee0ba436b75447d55bc))
+* **forms:** show non-error Figma messages with the message template in Code Connect ([ce3919e](https://github.com/allianz/ng-aquila/commit/ce3919e075c855597faafe27d34a558c7a506e8a))
+* **forms:** use status for non-error Figma messages in the datefield and licence plate inline templates ([27e0015](https://github.com/allianz/ng-aquila/commit/27e00150974f3c41995fe99ecb47f7f5011b502e))
+* **header:** add Figma Code Connect templates for the header ([78cb95f](https://github.com/allianz/ng-aquila/commit/78cb95faccaa6e97e717032b6e804ef2de4d0606))
+* **image:** add Figma Code Connect templates for the figure ([d800d6f](https://github.com/allianz/ng-aquila/commit/d800d6f2ac47e9df2794d4b4a43f86301d595c0a))
+* **indicator:** add Figma Code Connect template for the icon indicator ([e3749b4](https://github.com/allianz/ng-aquila/commit/e3749b4db433ef7d2f9b92b6bc9e28b001cc8b56))
+* **input:** add Figma Code Connect template for the inline text input ([06cca1c](https://github.com/allianz/ng-aquila/commit/06cca1cc5b922d2397f5fed914ec60a31174e732))
+* **message:** add Figma Code Connect template for the toast message ([24ca14f](https://github.com/allianz/ng-aquila/commit/24ca14f5809b3b8a4b9e14d1a00c4a7536b20b25))
+* **modal:** add Figma Code Connect template for the fullscreen modal ([cec9c1c](https://github.com/allianz/ng-aquila/commit/cec9c1c8f4968109519cf6154506d7b8596ba3c9))
+* **notification-panel:** add Figma Code Connect template ([910b7dc](https://github.com/allianz/ng-aquila/commit/910b7dcc1eda66328bdcef6512447fb590db1f36))
+* **pagination:** add Figma Code Connect template ([24f6ab4](https://github.com/allianz/ng-aquila/commit/24f6ab41c22c9d7214a5bd1b9b6e394de643cdef))
+* **price:** add Figma Code Connect template ([52bdefc](https://github.com/allianz/ng-aquila/commit/52bdefc1f0399343839b57602ab2faf92143480c))
+* **radio-toggle:** add Figma Code Connect template ([3007958](https://github.com/allianz/ng-aquila/commit/300795808a2f6e800d566defc8a9d4cd5a0e82d0))
+* **rating:** add Figma Code Connect template for the interactive rating ([aef4f9b](https://github.com/allianz/ng-aquila/commit/aef4f9b9b985ef4963d2e7f6006987814f74e16e))
+* **sidebar:** add Figma Code Connect templates for the side navigation ([87a1f1a](https://github.com/allianz/ng-aquila/commit/87a1f1a164b48fadc9c4a380d13babf890443f62))
+* **sidepanel:** add Figma Code Connect template ([2cd0a9b](https://github.com/allianz/ng-aquila/commit/2cd0a9b73a0e568e45abcad633c925579e96c7fc))
+* **small-stage:** add Figma Code Connect template ([f1b08b8](https://github.com/allianz/ng-aquila/commit/f1b08b87e66483f3cb4495d75cb387d12a2b9157))
+* **table:** add Figma Code Connect template ([5b4bb68](https://github.com/allianz/ng-aquila/commit/5b4bb68c7f7ff1a20a4920715a46e9d05cd78202))
+* **tabs:** add Figma Code Connect templates for the tab and the tab group ([af4dbe9](https://github.com/allianz/ng-aquila/commit/af4dbe98f51dc077a8ae2049901e805cd8623dd6))
+* **tag:** add Figma Code Connect templates ([8da1327](https://github.com/allianz/ng-aquila/commit/8da1327cec369c89f23504ecd2d3f6a5b01dd430))
+* **tile:** add Figma Code Connect template for tile Group ([eb2dfe1](https://github.com/allianz/ng-aquila/commit/eb2dfe1265be16b0161d7b10cbf0cea014c9b3e0))
+* **tile:** add Figma Code Connect templates ([10a20cd](https://github.com/allianz/ng-aquila/commit/10a20cd29c5eb0d71dc084713e93ba28273a1cef))
+* **toolbar:** add Figma Code Connect template ([8fbbc91](https://github.com/allianz/ng-aquila/commit/8fbbc91ef4a139be72d1016e746dea0df6659e1c))
+
 ## 22.8.0 (2026-11-25)
 
 
