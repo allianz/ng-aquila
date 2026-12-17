@@ -1181,6 +1181,23 @@ describe('NxMultiSelectComponent', () => {
         expect(testInstance.model).toEqual(selectionBefore);
         expect(multiSelectInstance.value).toEqual(selectionBefore);
       });
+
+      it('keeps the rendered options when options object references change', () => {
+        const warn = vi.spyOn(console, 'warn');
+        const renderedBefore = Array.from(document.querySelectorAll('nx-multi-select-option'));
+
+        testInstance.options = [
+          { label: 'Apple', id: 1, otherLabel: 'A' },
+          { label: 'Orange', id: 2, otherLabel: 'B' },
+          { label: 'Cherry', id: 3, otherLabel: 'C' },
+        ];
+        fixture.detectChanges();
+
+        const rendered = Array.from(document.querySelectorAll('nx-multi-select-option'));
+        expect(rendered).toHaveLength(3);
+        expect(rendered.every((option) => renderedBefore.includes(option))).toBe(true);
+        expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG0956'));
+      });
     });
 
     describe('and using selectValue with a function', () => {
