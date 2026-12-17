@@ -13,6 +13,8 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 
 import { dispatchMouseEvent } from '../../cdk-test-utils';
+import { NxHeadlineComponent } from '../../headline/headline.component';
+import { NxSurface } from '../../surface/surface';
 import { NxMessageModule } from '../message.module';
 import {
   BANNER_ACTION_LAYOUT,
@@ -421,3 +423,29 @@ class NonClosableMessageBannerComponent extends MessageBannerTest {}
 class BannerWithActionsComponent extends MessageBannerTest {
   actionLayout: BANNER_ACTION_LAYOUT = 'horizontal';
 }
+
+describe('NxMessageBannerComponent on a surface', () => {
+  it('does not pass an enclosing surface on to its content', () => {
+    const fixture = TestBed.createComponent(MessageBannerOnSurfaceComponent);
+    fixture.detectChanges();
+    const outside = fixture.nativeElement.querySelector('.outside');
+    const banner = fixture.nativeElement.querySelector('nx-message-banner');
+    expect(outside).toHaveClass('nx-heading--inverse');
+    expect(banner.querySelector('[nxHeadline]')).not.toHaveClass('nx-heading--inverse');
+  });
+});
+
+@Component({
+  selector: 'test-message-banner-on-surface-component',
+  template: `
+    <div nxSurface="attention">
+      <h3 nxHeadline size="s" class="outside">Outside</h3>
+      <nx-message-banner>
+        <h3 nxHeadline size="s">Headline</h3>
+      </nx-message-banner>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxMessageModule, NxSurface, NxHeadlineComponent],
+})
+class MessageBannerOnSurfaceComponent {}

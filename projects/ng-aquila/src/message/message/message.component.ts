@@ -8,7 +8,7 @@ import {
   input,
 } from '@angular/core';
 
-import { NxMessageBase } from '../message-base';
+import { _MESSAGE_SURFACE_RESET, NxMessageBase } from '../message-base';
 
 export { CONTEXT, ResolvedContext } from '../message-base';
 
@@ -33,6 +33,7 @@ const A1ICONS: { readonly [k: string]: string } = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   exportAs: 'nxMessage',
   imports: [NxIconModule, NxButtonModule],
+  providers: [_MESSAGE_SURFACE_RESET],
   host: {
     '[class.nx-message--plain]': '!contained()',
   },

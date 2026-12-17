@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 
-import { NxMessageBase } from '../message-base';
+import { _MESSAGE_SURFACE_RESET, NxMessageBase } from '../message-base';
 
 /**
  * The contextual type of a message banner. Banners take every message context but `'regular'`.
@@ -39,6 +39,7 @@ export class NxMessageBannerActions {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   exportAs: 'nxMessageBanner',
   imports: [NxIconModule, NxButtonModule],
+  providers: [_MESSAGE_SURFACE_RESET],
   host: {
     '[class.nx-message-banner--actions-horizontal]': 'actionLayout() === "horizontal"',
     '[class.nx-message-banner--actions-vertical]': 'actionLayout() === "vertical"',

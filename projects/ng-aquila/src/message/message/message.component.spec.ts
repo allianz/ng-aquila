@@ -12,6 +12,11 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 
 import { dispatchMouseEvent } from '../../cdk-test-utils';
+import { NxHeadlineComponent } from '../../headline/headline.component';
+import { NxListComponent } from '../../list/list.component';
+import { NxSurface } from '../../surface/surface';
+import { NxBodyTextComponent } from '../../text/body-text/body-text.component';
+import { NxUtilityTextComponent } from '../../text/utility-text/utility-text.component';
 import { NxMessageModule } from '../message.module';
 import { CONTEXT, NxMessageComponent, ResolvedContext } from './message.component';
 
@@ -72,6 +77,8 @@ describe('NxMessageComponent', () => {
         PlainClosableMessageComponent,
         A1MessageComponent,
         ShowContextIconMessageComponent,
+        MessageContentColorComponent,
+        MessageOnSurfaceComponent,
       ],
     }).compileComponents();
   }));
@@ -199,6 +206,50 @@ describe('NxMessageComponent', () => {
       fixture.detectChanges();
       expect(componentInstance.contained()).toBe(false);
       expect(fixture.nativeElement.querySelector('nx-message')).toHaveClass('nx-message--plain');
+    });
+  });
+
+  describe('content color', () => {
+    const color = (el: Element) => getComputedStyle(el).color;
+    const bulletColor = (el: Element) => getComputedStyle(el, '::before').backgroundColor;
+
+    beforeEach(() => createTestComponent(MessageContentColorComponent));
+
+    it('keeps the content colors outside of a message', () => {
+      for (const el of fixture.nativeElement.querySelectorAll('.outside')) {
+        expect(color(el)).toBe('rgb(0, 0, 255)');
+      }
+    });
+
+    it('lets the content follow the text color of the message context', () => {
+      const message = fixture.nativeElement.querySelector('nx-message.context-error');
+      expect(color(message)).toBe('rgb(255, 0, 0)');
+      expect(color(message.querySelector('[nxHeadline]'))).toBe('rgb(255, 0, 0)');
+      expect(color(message.querySelector('ul'))).toBe('rgb(255, 0, 0)');
+      expect(bulletColor(message.querySelector('li'))).toBe('rgb(255, 0, 0)');
+      expect(color(message.querySelector('[nxBodyText]'))).toBe('rgb(255, 0, 0)');
+      expect(color(message.querySelector('[nxUtilityText]'))).toBe('rgb(255, 0, 0)');
+    });
+
+    it('lets the content follow the text color of a plain message', () => {
+      const message = fixture.nativeElement.querySelector('nx-message.nx-message--plain');
+      expect(color(message)).toBe('rgb(0, 128, 0)');
+      expect(color(message.querySelector('[nxHeadline]'))).toBe('rgb(0, 128, 0)');
+      expect(color(message.querySelector('ul'))).toBe('rgb(0, 128, 0)');
+      expect(bulletColor(message.querySelector('li'))).toBe('rgb(0, 128, 0)');
+      expect(color(message.querySelector('[nxBodyText]'))).toBe('rgb(0, 128, 0)');
+      expect(color(message.querySelector('[nxUtilityText]'))).toBe('rgb(0, 128, 0)');
+    });
+  });
+
+  describe('surface', () => {
+    it('does not pass an enclosing surface on to its content', () => {
+      createTestComponent(MessageOnSurfaceComponent);
+      const outside = fixture.nativeElement.querySelector('.outside');
+      const message = fixture.nativeElement.querySelector('nx-message');
+      expect(outside).toHaveClass('nx-heading--inverse');
+      expect(message.querySelector('[nxHeadline]')).not.toHaveClass('nx-heading--inverse');
+      expect(message.querySelector('[nxBodyText]')).not.toHaveClass('nx-body-text--inverse');
     });
   });
 
@@ -356,3 +407,65 @@ class A1MessageComponent extends MessageTest {}
 class ShowContextIconMessageComponent extends MessageTest {
   showContextIcon = signal(false);
 }
+
+@Component({
+  selector: 'test-message-content-color-component',
+  template: `
+    <div
+      style="
+        --headline-color: rgb(0, 0, 255);
+        --list-text-color: rgb(0, 0, 255);
+        --list-icon-color: rgb(0, 0, 255);
+        --body-text-color: rgb(0, 0, 255);
+        --utility-text-color: rgb(0, 0, 255);
+        --message-error-text-color: rgb(255, 0, 0);
+        --message-success-icon-color: rgb(0, 128, 0);
+      "
+    >
+      <h3 nxHeadline size="s" class="outside">Outside</h3>
+      <p nxBodyText class="outside">Outside</p>
+      <p nxUtilityText class="outside">Outside</p>
+      <nx-message context="error">
+        <h3 nxHeadline size="s">Headline</h3>
+        <ul nxList="small">
+          <li>Item</li>
+        </ul>
+        <p nxBodyText>Body</p>
+        <p nxUtilityText>Utility</p>
+      </nx-message>
+      <nx-message context="success" [contained]="false">
+        <h3 nxHeadline size="s">Headline</h3>
+        <ul nxList="small">
+          <li>Item</li>
+        </ul>
+        <p nxBodyText>Body</p>
+        <p nxUtilityText>Utility</p>
+      </nx-message>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    NxMessageModule,
+    NxHeadlineComponent,
+    NxListComponent,
+    NxBodyTextComponent,
+    NxUtilityTextComponent,
+  ],
+})
+class MessageContentColorComponent extends MessageTest {}
+
+@Component({
+  selector: 'test-message-on-surface-component',
+  template: `
+    <div nxSurface="attention">
+      <h3 nxHeadline size="s" class="outside">Outside</h3>
+      <nx-message context="info">
+        <h3 nxHeadline size="s">Headline</h3>
+        <p nxBodyText>Body</p>
+      </nx-message>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NxMessageModule, NxSurface, NxHeadlineComponent, NxBodyTextComponent],
+})
+class MessageOnSurfaceComponent extends MessageTest {}

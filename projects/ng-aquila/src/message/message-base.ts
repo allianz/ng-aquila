@@ -1,4 +1,5 @@
 import { ALLIANZ_ONE } from '@allianz/ng-aquila/config/allianz-one/token';
+import { NX_SURFACE } from '@allianz/ng-aquila/surface';
 import { IdGenerationService, nxOptionalBooleanAttribute } from '@allianz/ng-aquila/utils';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import {
@@ -14,8 +15,12 @@ import {
   OnDestroy,
   Output,
   signal,
+  StaticProvider,
   ViewChild,
 } from '@angular/core';
+
+// A message paints its own background, so its content must not adapt to an enclosing `nxSurface`.
+export const _MESSAGE_SURFACE_RESET: StaticProvider = { provide: NX_SURFACE, useValue: undefined };
 
 /**
  * @deprecated Use a specific context ('info', 'critical', 'positive', 'warning') instead.

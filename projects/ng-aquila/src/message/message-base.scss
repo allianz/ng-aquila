@@ -6,6 +6,13 @@
   color: v(message-regular-text-color);
   border-color: v(message-regular-border-color);
   background-color: v(message-regular-background-color);
+
+  // `currentColor` resolves where the token is used, so content follows every context and the plain variant.
+  --headline-color: currentColor;
+  --list-text-color: currentColor;
+  --list-icon-color: currentColor;
+  --body-text-color: currentColor;
+  --utility-text-color: currentColor;
 }
 
 :host(.context-info) {
