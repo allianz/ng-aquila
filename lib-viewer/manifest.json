@@ -645,7 +645,7 @@
               ]
             }
           ],
-          "title": "The `nxButton` attribute applies button styles based on the provided type."
+          "title": "The `nxButton` attribute applies button styles based on the provided type:\n`'primary'` (default), `'secondary'`, `'tertiary'`, `'cta'`, `'emphasis'` or `'attention'`."
         },
         {
           "name": "NxIconButtonComponent",
@@ -877,6 +877,9 @@
           ],
           "inputs": [
             "appearance",
+            "ariaDescribedBy",
+            "ariaLabel",
+            "ariaLabelledBy",
             "checked",
             "disabled",
             "elevated",
@@ -1506,10 +1509,6 @@
         {
           "name": "NxConfigurationService",
           "title": "Service for switching values of the defaultOptions injection tokens at runtime.\nWARNING: This service should not be used in actual applications!\nIt is only meant to showcase different options for documentation purposes."
-        },
-        {
-          "name": "StyleLoaderService",
-          "title": ""
         }
       ],
       "classes": [],
@@ -1519,7 +1518,7 @@
           "title": ""
         },
         {
-          "name": "LoadableStyle",
+          "name": "NxFocusOptions",
           "title": ""
         },
         {
@@ -1755,6 +1754,37 @@
           "title": ""
         }
       ],
+      "typeAlias": []
+    },
+    {
+      "id": "currency-input",
+      "hasSlots": false,
+      "directive": [],
+      "component": [
+        {
+          "name": "NxCurrencyInputComponent",
+          "directiveSelectors": [
+            "nx-currency-input"
+          ],
+          "inputs": [
+            "currency",
+            "decimals",
+            "disabled",
+            "id",
+            "locale",
+            "placeholder",
+            "readonly",
+            "required",
+            "value"
+          ],
+          "outputs": [],
+          "inputValues": [],
+          "title": ""
+        }
+      ],
+      "services": [],
+      "classes": [],
+      "interface": [],
       "typeAlias": []
     },
     {
@@ -2892,6 +2922,37 @@
       ]
     },
     {
+      "id": "grid-type",
+      "hasSlots": false,
+      "directive": [],
+      "component": [
+        {
+          "name": "GridStylesLoaderComponent",
+          "directiveSelectors": [
+            "nx-grid-styles-loader"
+          ],
+          "inputs": [],
+          "outputs": [],
+          "inputValues": [],
+          "title": ""
+        }
+      ],
+      "services": [],
+      "classes": [],
+      "interface": [
+        {
+          "name": "LayoutDefaultOptions",
+          "title": ""
+        }
+      ],
+      "typeAlias": [
+        {
+          "name": "NxGridType",
+          "title": "Grid layout of the application: `'functional'` uses the denser spacing for task-oriented interfaces."
+        }
+      ]
+    },
+    {
       "id": "grid",
       "ngModule": "NxGridModule",
       "hasSlots": true,
@@ -2908,16 +2969,6 @@
             "colOffset",
             "colOrder"
           ],
-          "outputs": [],
-          "inputValues": [],
-          "title": ""
-        },
-        {
-          "name": "GridStylesLoaderComponent",
-          "directiveSelectors": [
-            "nx-grid-styles-loader"
-          ],
-          "inputs": [],
           "outputs": [],
           "inputValues": [],
           "title": ""
@@ -2954,12 +3005,7 @@
       ],
       "services": [],
       "classes": [],
-      "interface": [
-        {
-          "name": "LayoutDefaultOptions",
-          "title": ""
-        }
-      ],
+      "interface": [],
       "typeAlias": [
         {
           "name": "ColSelfAlignment",
@@ -5427,7 +5473,9 @@
             "name",
             "variant"
           ],
-          "outputs": [],
+          "outputs": [
+            "groupValueChange"
+          ],
           "inputValues": [
             {
               "name": "size",
@@ -5450,13 +5498,20 @@
             "{ transform: booleanAttribute }",
             "selected"
           ],
-          "outputs": [],
+          "outputs": [
+            "valueChange"
+          ],
           "inputValues": [],
           "title": ""
         }
       ],
       "services": [],
-      "classes": [],
+      "classes": [
+        {
+          "name": "NxRadioToggleButtonChange",
+          "title": "The change event object emitted by the radio toggle and radio toggle button."
+        }
+      ],
       "interface": [],
       "typeAlias": [
         {
@@ -6467,6 +6522,10 @@
       ],
       "typeAlias": [
         {
+          "name": "FigmaImport",
+          "title": ""
+        },
+        {
           "name": "SortDirection",
           "title": ""
         }
@@ -7389,6 +7448,10 @@
         {
           "name": "NxViewportService",
           "title": "Service subscribing to window resize events and providing breakpoint matching functions."
+        },
+        {
+          "name": "StyleLoaderService",
+          "title": ""
         }
       ],
       "classes": [
@@ -7401,7 +7464,20 @@
           "title": "Helper ScrollStrategy to be used in tests to test overriding the default scroll strategy.\n\nExample usage:\nTestBed.resetTestingModule()\n.configureTestingModule({\nimports: [ScrollStrategyOverrideComponent, NxAutocompleteModule, NxInputModule],\nproviders: [\n{\n provide: NX_AUTOCOMPLETE_SCROLL_STRATEGY,\n useFactory: () => fakeScrollStrategyFunction,\n},\n],\n})\n.compileComponents();\ncreateTestComponent(ScrollStrategyOverrideComponent);\nexpect((testInstance as ScrollStrategyOverrideComponent).scrollStrategy).toBe(fakeScrollStrategyFunction);"
         }
       ],
-      "interface": [],
+      "interface": [
+        {
+          "name": "NxCurrencyDefaultOptions",
+          "title": "App-wide defaults for components that format amounts of money, e.g. `nx-price`."
+        },
+        {
+          "name": "NxCurrencyParts",
+          "title": "A formatted amount split into the parts that are rendered separately, e.g. by `nx-price`."
+        },
+        {
+          "name": "LoadableStyle",
+          "title": ""
+        }
+      ],
       "typeAlias": []
     },
     {
@@ -7525,30 +7601,82 @@
   ],
   "components": [
     {
-      "id": "action",
-      "title": "Action",
+      "id": "accordion",
+      "title": "Accordion",
       "examples": [
         {
-          "name": "action",
+          "name": "accordion-standalone",
           "config": {}
         },
         {
-          "name": "action-with-router",
+          "name": "accordion",
           "config": {}
         },
         {
-          "name": "action-indicator",
+          "name": "accordion-multi",
+          "config": {}
+        },
+        {
+          "name": "accordion-inverse",
+          "config": {}
+        },
+        {
+          "name": "accordion-light",
+          "config": {}
+        },
+        {
+          "name": "accordion-light-inverse",
+          "config": {}
+        },
+        {
+          "name": "accordion-extra-light",
+          "config": {}
+        },
+        {
+          "name": "accordion-extra-light-inverse",
+          "config": {}
+        },
+        {
+          "name": "accordion-flush",
+          "config": {}
+        },
+        {
+          "name": "accordion-lazy",
+          "config": {}
+        },
+        {
+          "name": "accordion-error",
+          "config": {}
+        },
+        {
+          "name": "accordion-scroll-smooth",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/action.html",
-      "overviewFile": "lib-viewer/overview/action.html",
-      "slotsFile": "lib-viewer/slots/action.html",
-      "description": "Clickable action items for navigation or menus",
-      "alias": "menu",
+      "apiFile": "lib-viewer/api/accordion.html",
+      "overviewFile": "lib-viewer/overview/accordion.html",
+      "slotsFile": "lib-viewer/slots/accordion.html",
+      "description": "Expandable panels for collapsible content sections",
+      "alias": "expansion panel, collapse",
       "a1Full": true,
-      "group": "Actions"
+      "group": "Layout"
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "examples": [
+        {
+          "name": "accessibility-high-contrast-svg",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/accessibility.html",
+      "overviewFile": "lib-viewer/overview/accessibility.html",
+      "slotsFile": "lib-viewer/slots/accessibility.html",
+      "noApi": true,
+      "a1Full": true
     },
     {
       "id": "autocomplete",
@@ -7592,20 +7720,30 @@
       "group": "Forms & Inputs"
     },
     {
-      "id": "accessibility",
-      "title": "Accessibility",
+      "id": "action",
+      "title": "Action",
       "examples": [
         {
-          "name": "accessibility-high-contrast-svg",
+          "name": "action",
+          "config": {}
+        },
+        {
+          "name": "action-with-router",
+          "config": {}
+        },
+        {
+          "name": "action-indicator",
           "config": {}
         }
       ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/accessibility.html",
-      "overviewFile": "lib-viewer/overview/accessibility.html",
-      "slotsFile": "lib-viewer/slots/accessibility.html",
-      "noApi": true,
-      "a1Full": true
+      "category": "components",
+      "apiFile": "lib-viewer/api/action.html",
+      "overviewFile": "lib-viewer/overview/action.html",
+      "slotsFile": "lib-viewer/slots/action.html",
+      "description": "Clickable action items for navigation or menus",
+      "alias": "menu",
+      "a1Full": true,
+      "group": "Actions"
     },
     {
       "id": "avatar",
@@ -7683,136 +7821,6 @@
       ]
     },
     {
-      "id": "breadcrumb",
-      "title": "Breadcrumb",
-      "examples": [
-        {
-          "name": "breadcrumb",
-          "config": {}
-        },
-        {
-          "name": "breadcrumb-link",
-          "config": {}
-        },
-        {
-          "name": "breadcrumb-type",
-          "config": {}
-        },
-        {
-          "name": "breadcrumb-context-menu",
-          "config": {}
-        },
-        {
-          "name": "breadcrumb-responsive",
-          "config": {}
-        },
-        {
-          "name": "breadcrumb-negative",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/breadcrumb.html",
-      "overviewFile": "lib-viewer/overview/breadcrumb.html",
-      "slotsFile": "lib-viewer/slots/breadcrumb.html",
-      "description": "Navigation breadcrumb trail",
-      "alias": "location",
-      "a1Full": true,
-      "group": "Navigation"
-    },
-    {
-      "id": "base",
-      "title": "Base Components",
-      "examples": [
-        {
-          "name": "error",
-          "config": {}
-        },
-        {
-          "name": "error-inverse",
-          "config": {}
-        },
-        {
-          "name": "label",
-          "config": {}
-        },
-        {
-          "name": "label-info-icon",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/base.html",
-      "overviewFile": "lib-viewer/overview/base.html",
-      "slotsFile": "lib-viewer/slots/base.html",
-      "description": "Base label and error message components",
-      "alias": "label, error",
-      "a1Full": true,
-      "group": "Layout"
-    },
-    {
-      "id": "accordion",
-      "title": "Accordion",
-      "examples": [
-        {
-          "name": "accordion-standalone",
-          "config": {}
-        },
-        {
-          "name": "accordion",
-          "config": {}
-        },
-        {
-          "name": "accordion-multi",
-          "config": {}
-        },
-        {
-          "name": "accordion-inverse",
-          "config": {}
-        },
-        {
-          "name": "accordion-light",
-          "config": {}
-        },
-        {
-          "name": "accordion-light-inverse",
-          "config": {}
-        },
-        {
-          "name": "accordion-extra-light",
-          "config": {}
-        },
-        {
-          "name": "accordion-extra-light-inverse",
-          "config": {}
-        },
-        {
-          "name": "accordion-flush",
-          "config": {}
-        },
-        {
-          "name": "accordion-lazy",
-          "config": {}
-        },
-        {
-          "name": "accordion-error",
-          "config": {}
-        },
-        {
-          "name": "accordion-scroll-smooth",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/accordion.html",
-      "overviewFile": "lib-viewer/overview/accordion.html",
-      "slotsFile": "lib-viewer/slots/accordion.html",
-      "description": "Expandable panels for collapsible content sections",
-      "alias": "expansion panel, collapse",
-      "a1Full": true,
-      "group": "Layout"
-    },
-    {
       "id": "badge",
       "title": "Badge",
       "examples": [
@@ -7865,6 +7873,151 @@
       "alias": "chip",
       "a1Full": true,
       "group": "Data Display"
+    },
+    {
+      "id": "base",
+      "title": "Base Components",
+      "examples": [
+        {
+          "name": "error",
+          "config": {}
+        },
+        {
+          "name": "error-inverse",
+          "config": {}
+        },
+        {
+          "name": "label",
+          "config": {}
+        },
+        {
+          "name": "label-info-icon",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/base.html",
+      "overviewFile": "lib-viewer/overview/base.html",
+      "slotsFile": "lib-viewer/slots/base.html",
+      "description": "Base label and error message components",
+      "alias": "label, error",
+      "a1Full": true,
+      "group": "Layout"
+    },
+    {
+      "id": "breadcrumb",
+      "title": "Breadcrumb",
+      "examples": [
+        {
+          "name": "breadcrumb",
+          "config": {}
+        },
+        {
+          "name": "breadcrumb-link",
+          "config": {}
+        },
+        {
+          "name": "breadcrumb-type",
+          "config": {}
+        },
+        {
+          "name": "breadcrumb-context-menu",
+          "config": {}
+        },
+        {
+          "name": "breadcrumb-responsive",
+          "config": {}
+        },
+        {
+          "name": "breadcrumb-negative",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/breadcrumb.html",
+      "overviewFile": "lib-viewer/overview/breadcrumb.html",
+      "slotsFile": "lib-viewer/slots/breadcrumb.html",
+      "description": "Navigation breadcrumb trail",
+      "alias": "location",
+      "a1Full": true,
+      "group": "Navigation"
+    },
+    {
+      "id": "card",
+      "title": "Cards",
+      "examples": [
+        {
+          "name": "card",
+          "config": {}
+        },
+        {
+          "name": "elevated-card",
+          "config": {}
+        },
+        {
+          "name": "highlight-card",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-basic",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-radio",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-product",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-states",
+          "config": {}
+        },
+        {
+          "name": "elevated-selectable-card",
+          "config": {}
+        },
+        {
+          "name": "highlight-selectable-card",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-reactive",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-dynamic",
+          "config": {}
+        },
+        {
+          "name": "clickable-card",
+          "config": {}
+        },
+        {
+          "name": "clickable-card-disabled",
+          "config": {}
+        },
+        {
+          "name": "clickable-card-raised-content",
+          "config": {}
+        },
+        {
+          "name": "selectable-card-expert",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/card.html",
+      "overviewFile": "lib-viewer/overview/card.html",
+      "slotsFile": "lib-viewer/slots/card.html",
+      "description": "Content card containers",
+      "alias": "card, selectable card",
+      "a1Full": true,
+      "group": [
+        "Data Display",
+        "Forms & Inputs"
+      ]
     },
     {
       "id": "button",
@@ -7958,83 +8111,6 @@
       "group": "Actions"
     },
     {
-      "id": "card",
-      "title": "Cards",
-      "examples": [
-        {
-          "name": "card",
-          "config": {}
-        },
-        {
-          "name": "elevated-card",
-          "config": {}
-        },
-        {
-          "name": "highlight-card",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-basic",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-radio",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-product",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-states",
-          "config": {}
-        },
-        {
-          "name": "elevated-selectable-card",
-          "config": {}
-        },
-        {
-          "name": "highlight-selectable-card",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-reactive",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-dynamic",
-          "config": {}
-        },
-        {
-          "name": "clickable-card",
-          "config": {}
-        },
-        {
-          "name": "clickable-card-disabled",
-          "config": {}
-        },
-        {
-          "name": "clickable-card-raised-content",
-          "config": {}
-        },
-        {
-          "name": "selectable-card-expert",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/card.html",
-      "overviewFile": "lib-viewer/overview/card.html",
-      "slotsFile": "lib-viewer/slots/card.html",
-      "description": "Content card containers",
-      "alias": "card, selectable card",
-      "a1Full": true,
-      "group": [
-        "Data Display",
-        "Forms & Inputs"
-      ]
-    },
-    {
       "id": "checkbox",
       "title": "Checkbox",
       "examples": [
@@ -8108,77 +8184,6 @@
       "group": "Forms & Inputs"
     },
     {
-      "id": "circle-toggle",
-      "title": "Circle Toggle",
-      "examples": [
-        {
-          "name": "circle-toggle-standalone",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-group",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-responsive",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-text",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-negative",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-group-expert",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-expert",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-layout",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-simple-binding",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-template-driven",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-reactive",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-reactive-disabled",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-readonly",
-          "config": {}
-        },
-        {
-          "name": "circle-toggle-validation",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/circle-toggle.html",
-      "overviewFile": "lib-viewer/overview/circle-toggle.html",
-      "slotsFile": "lib-viewer/slots/circle-toggle.html",
-      "description": "Circular toggle buttons for option selection",
-      "alias": "button, radio, toggle, checkbox",
-      "a1Light": true,
-      "a1": false,
-      "group": "Forms & Inputs"
-    },
-    {
       "id": "code-input",
       "title": "Code Input",
       "examples": [
@@ -8228,6 +8233,31 @@
       "alias": "otp, pin input",
       "a1Densities": true,
       "group": "Forms & Inputs"
+    },
+    {
+      "id": "copytext",
+      "title": "Copytext",
+      "examples": [
+        {
+          "name": "copytext-sizes",
+          "config": {}
+        },
+        {
+          "name": "copytext-a1",
+          "config": {}
+        },
+        {
+          "name": "copytext-negative",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/copytext.html",
+      "overviewFile": "lib-viewer/overview/copytext.html",
+      "slotsFile": "lib-viewer/slots/copytext.html",
+      "description": "Body text with consistent typography",
+      "a1Full": true,
+      "group": "Data Display"
     },
     {
       "id": "config",
@@ -8326,24 +8356,6 @@
       "group": "Data Display"
     },
     {
-      "id": "divider",
-      "title": "Divider",
-      "examples": [
-        {
-          "name": "divider",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/divider.html",
-      "overviewFile": "lib-viewer/overview/divider.html",
-      "slotsFile": "lib-viewer/slots/divider.html",
-      "description": "Horizontal divider line",
-      "alias": "separator",
-      "a1Full": true,
-      "group": "Layout"
-    },
-    {
       "id": "data-display",
       "title": "Data Display",
       "examples": [
@@ -8386,29 +8398,33 @@
       "group": "Data Display"
     },
     {
-      "id": "copytext",
-      "title": "Copytext",
+      "id": "currency-input",
+      "title": "Currency Input",
       "examples": [
         {
-          "name": "copytext-sizes",
+          "name": "currency-input-basic",
           "config": {}
         },
         {
-          "name": "copytext-a1",
+          "name": "currency-input-locale",
           "config": {}
         },
         {
-          "name": "copytext-negative",
+          "name": "currency-input-decimals",
+          "config": {}
+        },
+        {
+          "name": "currency-input-default-options",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/copytext.html",
-      "overviewFile": "lib-viewer/overview/copytext.html",
-      "slotsFile": "lib-viewer/slots/copytext.html",
-      "description": "Body text with consistent typography",
+      "apiFile": "lib-viewer/api/currency-input.html",
+      "overviewFile": "lib-viewer/overview/currency-input.html",
+      "slotsFile": "lib-viewer/slots/currency-input.html",
+      "description": "Input for amounts of money with locale-aware formatting",
       "a1Full": true,
-      "group": "Data Display"
+      "group": "Forms & Inputs"
     },
     {
       "id": "context-menu",
@@ -8493,6 +8509,24 @@
       "group": "Overlays"
     },
     {
+      "id": "divider",
+      "title": "Divider",
+      "examples": [
+        {
+          "name": "divider",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/divider.html",
+      "overviewFile": "lib-viewer/overview/divider.html",
+      "slotsFile": "lib-viewer/slots/divider.html",
+      "description": "Horizontal divider line",
+      "alias": "separator",
+      "a1Full": true,
+      "group": "Layout"
+    },
+    {
       "id": "dynamic-table",
       "title": "Dynamic Tables",
       "examples": [
@@ -8526,6 +8560,128 @@
       "a1Light": true,
       "a1Densities": true,
       "group": "Data Display"
+    },
+    {
+      "id": "dropdown",
+      "title": "Dropdown",
+      "examples": [
+        {
+          "name": "dropdown-standard",
+          "config": {}
+        },
+        {
+          "name": "dropdown-simple-binding",
+          "config": {}
+        },
+        {
+          "name": "dropdown-template-driven",
+          "config": {}
+        },
+        {
+          "name": "dropdown-reactive",
+          "config": {}
+        },
+        {
+          "name": "dropdown-virtual-viewport",
+          "config": {}
+        },
+        {
+          "name": "dropdown-item-template",
+          "config": {}
+        },
+        {
+          "name": "dropdown-lazy",
+          "config": {}
+        },
+        {
+          "name": "dropdown-placeholder",
+          "config": {}
+        },
+        {
+          "name": "dropdown-panelgrow",
+          "config": {}
+        },
+        {
+          "name": "dropdown-rendering-items",
+          "config": {}
+        },
+        {
+          "name": "dropdown-custom-label",
+          "config": {}
+        },
+        {
+          "name": "dropdown-negative",
+          "config": {}
+        },
+        {
+          "name": "dropdown-filter",
+          "config": {}
+        },
+        {
+          "name": "dropdown-filter-custom",
+          "config": {}
+        },
+        {
+          "name": "dropdown-group",
+          "config": {}
+        },
+        {
+          "name": "dropdown-group-options",
+          "config": {}
+        },
+        {
+          "name": "dropdown-multi-select",
+          "config": {}
+        },
+        {
+          "name": "multi-select-group",
+          "config": {}
+        },
+        {
+          "name": "multi-select-virtual-scroll",
+          "config": {}
+        },
+        {
+          "name": "dropdown-disabled-items",
+          "config": {}
+        },
+        {
+          "name": "dropdown-outline",
+          "config": {}
+        },
+        {
+          "name": "multi-select",
+          "config": {}
+        },
+        {
+          "name": "dropdown-scroll-strategy-provider",
+          "config": {}
+        },
+        {
+          "name": "dropdown-default-options",
+          "config": {}
+        },
+        {
+          "name": "multi-select-intl",
+          "config": {}
+        },
+        {
+          "name": "dropdown-focus-out",
+          "config": {}
+        },
+        {
+          "name": "dropdown-select-on-focus",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/dropdown.html",
+      "overviewFile": "lib-viewer/overview/dropdown.html",
+      "slotsFile": "lib-viewer/slots/dropdown.html",
+      "description": "Select dropdown for single or multi-selection",
+      "alias": "select, multi select, combobox, picker",
+      "a1Densities": true,
+      "group": "Forms & Inputs"
     },
     {
       "id": "datefield",
@@ -8645,6 +8801,50 @@
       "a1Full": true,
       "desc": "This component requires a date adapter module. Choose one:\n\n| Module               | Date Type                   | Locale Support                          | Dependency | Import From                             |\n| -------------------- | --------------------------- | --------------------------------------- | ---------- | --------------------------------------- |\n| `NxNativeDateModule` | `Date`                      | `en-US` only                            | None       | `@aposin/ng-aquila/datefield`           |\n| `NxMomentDateModule` | `Moment`                    | [Moment locales](https://momentjs.com/) | Moment.js  | `@aposin/ng-aquila/moment-date-adapter` |\n| `NxIsoDateModule`    | ISO `string` (`YYYY-MM-DD`) | [dayjs locales](https://day.js.org/)    | dayjs      | `@aposin/ng-aquila/iso-date-adapter`    |\n",
       "group": "Forms & Inputs"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error handling",
+      "examples": [
+        {
+          "name": "error",
+          "config": {}
+        },
+        {
+          "name": "error-inverse",
+          "config": {}
+        },
+        {
+          "name": "error-custom-matcher-formfield",
+          "config": {}
+        },
+        {
+          "name": "error-reset",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/error-handling.html",
+      "overviewFile": "lib-viewer/overview/error-handling.html",
+      "slotsFile": "lib-viewer/slots/error-handling.html",
+      "noApi": true,
+      "a1Full": true
+    },
+    {
+      "id": "focus",
+      "title": "Focus",
+      "examples": [
+        {
+          "name": "focus-always-visible",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/focus.html",
+      "overviewFile": "lib-viewer/overview/focus.html",
+      "slotsFile": "lib-viewer/slots/focus.html",
+      "noApi": true,
+      "a1Full": true
     },
     {
       "id": "eyebrow",
@@ -8847,156 +9047,6 @@
       "group": "Forms & Inputs"
     },
     {
-      "id": "error-handling",
-      "title": "Error handling",
-      "examples": [
-        {
-          "name": "error",
-          "config": {}
-        },
-        {
-          "name": "error-inverse",
-          "config": {}
-        },
-        {
-          "name": "error-custom-matcher-formfield",
-          "config": {}
-        },
-        {
-          "name": "error-reset",
-          "config": {}
-        }
-      ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/error-handling.html",
-      "overviewFile": "lib-viewer/overview/error-handling.html",
-      "slotsFile": "lib-viewer/slots/error-handling.html",
-      "noApi": true,
-      "a1Full": true
-    },
-    {
-      "id": "dropdown",
-      "title": "Dropdown",
-      "examples": [
-        {
-          "name": "dropdown-standard",
-          "config": {}
-        },
-        {
-          "name": "dropdown-simple-binding",
-          "config": {}
-        },
-        {
-          "name": "dropdown-template-driven",
-          "config": {}
-        },
-        {
-          "name": "dropdown-reactive",
-          "config": {}
-        },
-        {
-          "name": "dropdown-virtual-viewport",
-          "config": {}
-        },
-        {
-          "name": "dropdown-item-template",
-          "config": {}
-        },
-        {
-          "name": "dropdown-lazy",
-          "config": {}
-        },
-        {
-          "name": "dropdown-placeholder",
-          "config": {}
-        },
-        {
-          "name": "dropdown-panelgrow",
-          "config": {}
-        },
-        {
-          "name": "dropdown-rendering-items",
-          "config": {}
-        },
-        {
-          "name": "dropdown-custom-label",
-          "config": {}
-        },
-        {
-          "name": "dropdown-negative",
-          "config": {}
-        },
-        {
-          "name": "dropdown-filter",
-          "config": {}
-        },
-        {
-          "name": "dropdown-filter-custom",
-          "config": {}
-        },
-        {
-          "name": "dropdown-group",
-          "config": {}
-        },
-        {
-          "name": "dropdown-group-options",
-          "config": {}
-        },
-        {
-          "name": "dropdown-multi-select",
-          "config": {}
-        },
-        {
-          "name": "multi-select-group",
-          "config": {}
-        },
-        {
-          "name": "multi-select-virtual-scroll",
-          "config": {}
-        },
-        {
-          "name": "dropdown-disabled-items",
-          "config": {}
-        },
-        {
-          "name": "dropdown-outline",
-          "config": {}
-        },
-        {
-          "name": "multi-select",
-          "config": {}
-        },
-        {
-          "name": "dropdown-scroll-strategy-provider",
-          "config": {}
-        },
-        {
-          "name": "dropdown-default-options",
-          "config": {}
-        },
-        {
-          "name": "multi-select-intl",
-          "config": {}
-        },
-        {
-          "name": "dropdown-focus-out",
-          "config": {}
-        },
-        {
-          "name": "dropdown-select-on-focus",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/dropdown.html",
-      "overviewFile": "lib-viewer/overview/dropdown.html",
-      "slotsFile": "lib-viewer/slots/dropdown.html",
-      "description": "Select dropdown for single or multi-selection",
-      "alias": "select, multi select, combobox, picker",
-      "a1Densities": true,
-      "group": "Forms & Inputs"
-    },
-    {
       "id": "grid",
       "title": "Grid",
       "examples": [
@@ -9068,37 +9118,6 @@
       "group": "Layout"
     },
     {
-      "id": "image",
-      "title": "Images",
-      "examples": [
-        {
-          "name": "image-default",
-          "config": {}
-        },
-        {
-          "name": "image-fixed-ratios",
-          "config": {}
-        },
-        {
-          "name": "image-attribute",
-          "config": {}
-        },
-        {
-          "name": "image-rounded",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/image.html",
-      "overviewFile": "lib-viewer/overview/image.html",
-      "slotsFile": "lib-viewer/slots/image.html",
-      "description": "Responsive image component",
-      "a1Full": true,
-      "a1Light": true,
-      "a1Densities": true,
-      "group": "Data Display"
-    },
-    {
       "id": "headline",
       "title": "Headline",
       "examples": [
@@ -9155,6 +9174,77 @@
       "a1Light": true,
       "a1Densities": true,
       "group": "Data Display"
+    },
+    {
+      "id": "circle-toggle",
+      "title": "Circle Toggle",
+      "examples": [
+        {
+          "name": "circle-toggle-standalone",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-group",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-responsive",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-text",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-negative",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-group-expert",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-expert",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-layout",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-simple-binding",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-template-driven",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-reactive",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-reactive-disabled",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-readonly",
+          "config": {}
+        },
+        {
+          "name": "circle-toggle-validation",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/circle-toggle.html",
+      "overviewFile": "lib-viewer/overview/circle-toggle.html",
+      "slotsFile": "lib-viewer/slots/circle-toggle.html",
+      "description": "Circular toggle buttons for option selection",
+      "alias": "button, radio, toggle, checkbox",
+      "a1Light": true,
+      "a1": false,
+      "group": "Forms & Inputs"
     },
     {
       "id": "formfield",
@@ -9279,6 +9369,509 @@
       "group": "Forms & Inputs"
     },
     {
+      "id": "header",
+      "title": "Header",
+      "examples": [
+        {
+          "name": "header",
+          "config": {}
+        },
+        {
+          "name": "header-two-rows",
+          "config": {}
+        },
+        {
+          "name": "header-icons",
+          "config": {}
+        },
+        {
+          "name": "header-cobranding",
+          "config": {}
+        },
+        {
+          "name": "header-icons-responsive",
+          "config": {}
+        },
+        {
+          "name": "header-two-rows-responsive",
+          "config": {}
+        },
+        {
+          "name": "header-with-side-navigation",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/header.html",
+      "overviewFile": "lib-viewer/overview/header.html",
+      "slotsFile": "lib-viewer/slots/header.html",
+      "description": "Application header/navigation bar",
+      "alias": "toolbar, navbar, app bar, navigation bar",
+      "a1Full": true,
+      "group": "Navigation"
+    },
+    {
+      "id": "image",
+      "title": "Images",
+      "examples": [
+        {
+          "name": "image-default",
+          "config": {}
+        },
+        {
+          "name": "image-fixed-ratios",
+          "config": {}
+        },
+        {
+          "name": "image-attribute",
+          "config": {}
+        },
+        {
+          "name": "image-rounded",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/image.html",
+      "overviewFile": "lib-viewer/overview/image.html",
+      "slotsFile": "lib-viewer/slots/image.html",
+      "description": "Responsive image component",
+      "a1Full": true,
+      "a1Light": true,
+      "a1Densities": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "indicator",
+      "title": "Indicator",
+      "examples": [
+        {
+          "name": "indicator",
+          "config": {}
+        },
+        {
+          "name": "indicator-sizes",
+          "config": {}
+        },
+        {
+          "name": "indicator-types",
+          "config": {}
+        },
+        {
+          "name": "indicator-positions",
+          "config": {}
+        },
+        {
+          "name": "action-indicator",
+          "config": {}
+        },
+        {
+          "name": "context-menu-indicator",
+          "config": {}
+        },
+        {
+          "name": "context-menu-indicator-a1",
+          "config": {}
+        },
+        {
+          "name": "button-icon-indicator",
+          "config": {}
+        },
+        {
+          "name": "avatar-indicator",
+          "config": {}
+        },
+        {
+          "name": "tabs-with-indicator",
+          "config": {}
+        },
+        {
+          "name": "tabs-nav-bar-with-indicator",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/indicator.html",
+      "overviewFile": "lib-viewer/overview/indicator.html",
+      "slotsFile": "lib-viewer/slots/indicator.html",
+      "description": "Status indicator dots",
+      "alias": "badge",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "info-icon",
+      "title": "Info Icon",
+      "examples": [
+        {
+          "name": "info-icon",
+          "config": {}
+        },
+        {
+          "name": "info-icon-inline",
+          "config": {}
+        },
+        {
+          "name": "info-icon-inverse",
+          "config": {}
+        },
+        {
+          "name": "info-icon-modal",
+          "config": {}
+        },
+        {
+          "name": "info-icon-closeable",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/info-icon.html",
+      "overviewFile": "lib-viewer/overview/info-icon.html",
+      "slotsFile": "lib-viewer/slots/info-icon.html",
+      "description": "Icon button that reveals contextual information via a popover",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "layout",
+      "title": "Layout",
+      "examples": [
+        {
+          "name": "margin-sizes",
+          "config": {
+            "hideHeader": true
+          }
+        },
+        {
+          "name": "margin-usage",
+          "config": {}
+        },
+        {
+          "name": "hidden-classes",
+          "config": {
+            "hideHeader": true
+          }
+        },
+        {
+          "name": "viewport-change",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/layout.html",
+      "overviewFile": "lib-viewer/overview/layout.html",
+      "slotsFile": "lib-viewer/slots/layout.html",
+      "noApi": true,
+      "a1Full": true
+    },
+    {
+      "id": "licence-plate",
+      "title": "Licence Plate",
+      "examples": [
+        {
+          "name": "licence-plate-standard",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-seasonal",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-special",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-euro",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-other",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-ngmodel",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-reactive",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-disabled",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-expert",
+          "config": {}
+        },
+        {
+          "name": "licence-plate-expert-states",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/licence-plate.html",
+      "overviewFile": "lib-viewer/overview/licence-plate.html",
+      "slotsFile": "lib-viewer/slots/licence-plate.html",
+      "description": "Vehicle licence plate input",
+      "a1Full": true,
+      "group": "Forms & Inputs"
+    },
+    {
+      "id": "input",
+      "title": "Input Field",
+      "examples": [
+        {
+          "name": "input-without-formfield",
+          "config": {}
+        },
+        {
+          "name": "input",
+          "config": {}
+        },
+        {
+          "name": "formfield-appearance",
+          "config": {}
+        },
+        {
+          "name": "input-mode",
+          "config": {}
+        },
+        {
+          "name": "input-autoresize",
+          "config": {}
+        },
+        {
+          "name": "input-standalone",
+          "config": {}
+        },
+        {
+          "name": "input-template-driven",
+          "config": {}
+        },
+        {
+          "name": "input-reactive",
+          "config": {}
+        },
+        {
+          "name": "formfield-password-visibility",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/input.html",
+      "overviewFile": "lib-viewer/overview/input.html",
+      "slotsFile": "lib-viewer/slots/input.html",
+      "description": "Text input directive (used inside formfield)",
+      "a1Full": true,
+      "group": "Forms & Inputs"
+    },
+    {
+      "id": "link",
+      "title": "Link",
+      "examples": [
+        {
+          "name": "link-default",
+          "config": {}
+        },
+        {
+          "name": "link-size",
+          "config": {}
+        },
+        {
+          "name": "link-type",
+          "config": {}
+        },
+        {
+          "name": "link-prominence",
+          "config": {}
+        },
+        {
+          "name": "link-icons",
+          "config": {}
+        },
+        {
+          "name": "link-black",
+          "config": {}
+        },
+        {
+          "name": "link-negative",
+          "config": {}
+        },
+        {
+          "name": "link-multiple",
+          "config": {}
+        },
+        {
+          "name": "link-within-text",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/link.html",
+      "overviewFile": "lib-viewer/overview/link.html",
+      "slotsFile": "lib-viewer/slots/link.html",
+      "description": "Styled link component",
+      "a1Full": true,
+      "group": [
+        "Navigation",
+        "Actions"
+      ]
+    },
+    {
+      "id": "mask",
+      "title": "Input Mask",
+      "examples": [
+        {
+          "name": "mask",
+          "config": {}
+        },
+        {
+          "name": "iban-mask",
+          "config": {}
+        },
+        {
+          "name": "mask-separators",
+          "config": {}
+        },
+        {
+          "name": "mask-drop-characters",
+          "config": {}
+        },
+        {
+          "name": "mask-validation",
+          "config": {}
+        },
+        {
+          "name": "mask-case",
+          "config": {}
+        },
+        {
+          "name": "mask-deactivate",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/mask.html",
+      "overviewFile": "lib-viewer/overview/mask.html",
+      "slotsFile": "lib-viewer/slots/mask.html",
+      "description": "Input mask for formatted text entry",
+      "alias": "input mask, masked input",
+      "a1Full": true,
+      "group": "Forms & Inputs"
+    },
+    {
+      "id": "list",
+      "title": "List",
+      "examples": [
+        {
+          "name": "list-unordered",
+          "config": {}
+        },
+        {
+          "name": "list-ordered",
+          "config": {}
+        },
+        {
+          "name": "list-circles",
+          "config": {}
+        },
+        {
+          "name": "list-icons",
+          "config": {}
+        },
+        {
+          "name": "list-sizes",
+          "config": {}
+        },
+        {
+          "name": "list-copytext",
+          "config": {}
+        },
+        {
+          "name": "list-type",
+          "config": {}
+        },
+        {
+          "name": "list-condensed",
+          "config": {}
+        },
+        {
+          "name": "list-inverse",
+          "config": {}
+        },
+        {
+          "name": "list-custom-color",
+          "config": {}
+        },
+        {
+          "name": "list-nesting",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/list.html",
+      "overviewFile": "lib-viewer/overview/list.html",
+      "slotsFile": "lib-viewer/slots/list.html",
+      "description": "Styled ordered and unordered lists",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "message",
+      "title": "Notifications",
+      "examples": [
+        {
+          "name": "message-plain",
+          "config": {}
+        },
+        {
+          "name": "message-contained",
+          "config": {}
+        },
+        {
+          "name": "message-contexts",
+          "config": {}
+        },
+        {
+          "name": "message-show-context-icon",
+          "config": {}
+        },
+        {
+          "name": "message-closable",
+          "config": {}
+        },
+        {
+          "name": "message-toast-opening",
+          "config": {}
+        },
+        {
+          "name": "message-toast-custom-settings",
+          "config": {}
+        },
+        {
+          "name": "message-toast-contexts",
+          "config": {}
+        },
+        {
+          "name": "message-banner",
+          "config": {}
+        },
+        {
+          "name": "message-banner-configuration",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/message.html",
+      "overviewFile": "lib-viewer/overview/message.html",
+      "slotsFile": "lib-viewer/slots/message.html",
+      "description": "Inline message banners (info, success, warning, error)",
+      "alias": "message banner, toast, snackbar, alert, info, error, warning, success, notification, message",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
       "id": "icon",
       "title": "Icons",
       "examples": [
@@ -9352,414 +9945,35 @@
       "group": "Data Display"
     },
     {
-      "id": "info-icon",
-      "title": "Info Icon",
+      "id": "natural-language-form",
+      "title": "Natural Language Form",
       "examples": [
         {
-          "name": "info-icon",
+          "name": "natural-language-form-basic",
           "config": {}
         },
         {
-          "name": "info-icon-inline",
+          "name": "natural-language-form-extended",
           "config": {}
         },
         {
-          "name": "info-icon-inverse",
+          "name": "natural-language-form-negative",
           "config": {}
         },
         {
-          "name": "info-icon-modal",
-          "config": {}
-        },
-        {
-          "name": "info-icon-closeable",
+          "name": "natural-language-form-sizes",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/info-icon.html",
-      "overviewFile": "lib-viewer/overview/info-icon.html",
-      "slotsFile": "lib-viewer/slots/info-icon.html",
-      "description": "Icon button that reveals contextual information via a popover",
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "layout",
-      "title": "Layout",
-      "examples": [
-        {
-          "name": "margin-sizes",
-          "config": {
-            "hideHeader": true
-          }
-        },
-        {
-          "name": "margin-usage",
-          "config": {}
-        },
-        {
-          "name": "hidden-classes",
-          "config": {
-            "hideHeader": true
-          }
-        },
-        {
-          "name": "viewport-change",
-          "config": {}
-        }
-      ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/layout.html",
-      "overviewFile": "lib-viewer/overview/layout.html",
-      "slotsFile": "lib-viewer/slots/layout.html",
-      "noApi": true,
-      "a1Full": true
-    },
-    {
-      "id": "input",
-      "title": "Input Field",
-      "examples": [
-        {
-          "name": "input-without-formfield",
-          "config": {}
-        },
-        {
-          "name": "input",
-          "config": {}
-        },
-        {
-          "name": "formfield-appearance",
-          "config": {}
-        },
-        {
-          "name": "input-mode",
-          "config": {}
-        },
-        {
-          "name": "input-autoresize",
-          "config": {}
-        },
-        {
-          "name": "input-standalone",
-          "config": {}
-        },
-        {
-          "name": "input-template-driven",
-          "config": {}
-        },
-        {
-          "name": "input-reactive",
-          "config": {}
-        },
-        {
-          "name": "formfield-password-visibility",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/input.html",
-      "overviewFile": "lib-viewer/overview/input.html",
-      "slotsFile": "lib-viewer/slots/input.html",
-      "description": "Text input directive (used inside formfield)",
-      "a1Full": true,
+      "apiFile": "lib-viewer/api/natural-language-form.html",
+      "overviewFile": "lib-viewer/overview/natural-language-form.html",
+      "slotsFile": "lib-viewer/slots/natural-language-form.html",
+      "description": "Sentence-style form layout",
+      "alias": "text form, inline field",
+      "a1": false,
+      "a1Light": true,
       "group": "Forms & Inputs"
-    },
-    {
-      "id": "licence-plate",
-      "title": "Licence Plate",
-      "examples": [
-        {
-          "name": "licence-plate-standard",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-seasonal",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-special",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-euro",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-other",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-ngmodel",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-reactive",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-disabled",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-expert",
-          "config": {}
-        },
-        {
-          "name": "licence-plate-expert-states",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/licence-plate.html",
-      "overviewFile": "lib-viewer/overview/licence-plate.html",
-      "slotsFile": "lib-viewer/slots/licence-plate.html",
-      "description": "Vehicle licence plate input",
-      "a1Full": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "link",
-      "title": "Link",
-      "examples": [
-        {
-          "name": "link-default",
-          "config": {}
-        },
-        {
-          "name": "link-size",
-          "config": {}
-        },
-        {
-          "name": "link-type",
-          "config": {}
-        },
-        {
-          "name": "link-prominence",
-          "config": {}
-        },
-        {
-          "name": "link-icons",
-          "config": {}
-        },
-        {
-          "name": "link-black",
-          "config": {}
-        },
-        {
-          "name": "link-negative",
-          "config": {}
-        },
-        {
-          "name": "link-multiple",
-          "config": {}
-        },
-        {
-          "name": "link-within-text",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/link.html",
-      "overviewFile": "lib-viewer/overview/link.html",
-      "slotsFile": "lib-viewer/slots/link.html",
-      "description": "Styled link component",
-      "a1Full": true,
-      "group": [
-        "Navigation",
-        "Actions"
-      ]
-    },
-    {
-      "id": "list",
-      "title": "List",
-      "examples": [
-        {
-          "name": "list-unordered",
-          "config": {}
-        },
-        {
-          "name": "list-ordered",
-          "config": {}
-        },
-        {
-          "name": "list-circles",
-          "config": {}
-        },
-        {
-          "name": "list-icons",
-          "config": {}
-        },
-        {
-          "name": "list-sizes",
-          "config": {}
-        },
-        {
-          "name": "list-copytext",
-          "config": {}
-        },
-        {
-          "name": "list-type",
-          "config": {}
-        },
-        {
-          "name": "list-condensed",
-          "config": {}
-        },
-        {
-          "name": "list-inverse",
-          "config": {}
-        },
-        {
-          "name": "list-custom-color",
-          "config": {}
-        },
-        {
-          "name": "list-nesting",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/list.html",
-      "overviewFile": "lib-viewer/overview/list.html",
-      "slotsFile": "lib-viewer/slots/list.html",
-      "description": "Styled ordered and unordered lists",
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "menu",
-      "title": "Menu",
-      "examples": [
-        {
-          "name": "menu-button",
-          "config": {}
-        },
-        {
-          "name": "menu-link",
-          "config": {}
-        },
-        {
-          "name": "menu-item",
-          "config": {}
-        },
-        {
-          "name": "menu-item-with-icons",
-          "config": {}
-        },
-        {
-          "name": "menu",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/menu.html",
-      "overviewFile": "lib-viewer/overview/menu.html",
-      "slotsFile": "lib-viewer/slots/menu.html",
-      "description": "Navigation menu component",
-      "a1Full": true,
-      "a1Densities": true,
-      "group": "Navigation"
-    },
-    {
-      "id": "indicator",
-      "title": "Indicator",
-      "examples": [
-        {
-          "name": "indicator",
-          "config": {}
-        },
-        {
-          "name": "indicator-sizes",
-          "config": {}
-        },
-        {
-          "name": "indicator-types",
-          "config": {}
-        },
-        {
-          "name": "indicator-positions",
-          "config": {}
-        },
-        {
-          "name": "action-indicator",
-          "config": {}
-        },
-        {
-          "name": "context-menu-indicator",
-          "config": {}
-        },
-        {
-          "name": "context-menu-indicator-a1",
-          "config": {}
-        },
-        {
-          "name": "button-icon-indicator",
-          "config": {}
-        },
-        {
-          "name": "avatar-indicator",
-          "config": {}
-        },
-        {
-          "name": "tabs-with-indicator",
-          "config": {}
-        },
-        {
-          "name": "tabs-nav-bar-with-indicator",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/indicator.html",
-      "overviewFile": "lib-viewer/overview/indicator.html",
-      "slotsFile": "lib-viewer/slots/indicator.html",
-      "description": "Status indicator dots",
-      "alias": "badge",
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "header",
-      "title": "Header",
-      "examples": [
-        {
-          "name": "header",
-          "config": {}
-        },
-        {
-          "name": "header-two-rows",
-          "config": {}
-        },
-        {
-          "name": "header-icons",
-          "config": {}
-        },
-        {
-          "name": "header-cobranding",
-          "config": {}
-        },
-        {
-          "name": "header-icons-responsive",
-          "config": {}
-        },
-        {
-          "name": "header-two-rows-responsive",
-          "config": {}
-        },
-        {
-          "name": "header-with-side-navigation",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/header.html",
-      "overviewFile": "lib-viewer/overview/header.html",
-      "slotsFile": "lib-viewer/slots/header.html",
-      "description": "Application header/navigation bar",
-      "alias": "toolbar, navbar, app bar, navigation bar",
-      "a1Full": true,
-      "group": "Navigation"
     },
     {
       "id": "modal",
@@ -9880,58 +10094,34 @@
       ]
     },
     {
-      "id": "message",
-      "title": "Notifications",
+      "id": "page-search",
+      "title": "Page Search",
       "examples": [
         {
-          "name": "message-plain",
+          "name": "page-search-autocomplete",
           "config": {}
         },
         {
-          "name": "message-contained",
+          "name": "page-search-input",
           "config": {}
         },
         {
-          "name": "message-contexts",
+          "name": "page-search-click",
           "config": {}
         },
         {
-          "name": "message-show-context-icon",
-          "config": {}
-        },
-        {
-          "name": "message-closable",
-          "config": {}
-        },
-        {
-          "name": "message-toast-opening",
-          "config": {}
-        },
-        {
-          "name": "message-toast-custom-settings",
-          "config": {}
-        },
-        {
-          "name": "message-toast-contexts",
-          "config": {}
-        },
-        {
-          "name": "message-banner",
-          "config": {}
-        },
-        {
-          "name": "message-banner-configuration",
+          "name": "page-search-hidden",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/message.html",
-      "overviewFile": "lib-viewer/overview/message.html",
-      "slotsFile": "lib-viewer/slots/message.html",
-      "description": "Inline message banners (info, success, warning, error)",
-      "alias": "message banner, toast, snackbar, alert, info, error, warning, success, notification, message",
-      "a1Full": true,
-      "group": "Data Display"
+      "apiFile": "lib-viewer/api/page-search.html",
+      "overviewFile": "lib-viewer/overview/page-search.html",
+      "slotsFile": "lib-viewer/slots/page-search.html",
+      "description": "In-page search functionality",
+      "alias": "search field, search, search bar",
+      "deprecated": true,
+      "group": "Layout"
     },
     {
       "id": "number-stepper",
@@ -10016,46 +10206,46 @@
       "group": "Forms & Inputs"
     },
     {
-      "id": "mask",
-      "title": "Input Mask",
+      "id": "pagination",
+      "title": "Pagination",
       "examples": [
         {
-          "name": "mask",
+          "name": "pagination-advanced",
           "config": {}
         },
         {
-          "name": "iban-mask",
+          "name": "pagination-advanced-controls",
           "config": {}
         },
         {
-          "name": "mask-separators",
+          "name": "pagination-simple",
           "config": {}
         },
         {
-          "name": "mask-drop-characters",
+          "name": "pagination-slider",
           "config": {}
         },
         {
-          "name": "mask-validation",
+          "name": "pagination-localize",
           "config": {}
         },
         {
-          "name": "mask-case",
+          "name": "pagination-localize-advanced",
           "config": {}
         },
         {
-          "name": "mask-deactivate",
+          "name": "pagination-a11y",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/mask.html",
-      "overviewFile": "lib-viewer/overview/mask.html",
-      "slotsFile": "lib-viewer/slots/mask.html",
-      "description": "Input mask for formatted text entry",
-      "alias": "input mask, masked input",
+      "apiFile": "lib-viewer/api/pagination.html",
+      "overviewFile": "lib-viewer/overview/pagination.html",
+      "slotsFile": "lib-viewer/slots/pagination.html",
+      "description": "Page navigation for paged content",
+      "alias": "pager, paginator",
       "a1Full": true,
-      "group": "Forms & Inputs"
+      "group": "Navigation"
     },
     {
       "id": "overlay",
@@ -10082,36 +10272,6 @@
         "Utilities",
         "Overlays"
       ]
-    },
-    {
-      "id": "page-search",
-      "title": "Page Search",
-      "examples": [
-        {
-          "name": "page-search-autocomplete",
-          "config": {}
-        },
-        {
-          "name": "page-search-input",
-          "config": {}
-        },
-        {
-          "name": "page-search-click",
-          "config": {}
-        },
-        {
-          "name": "page-search-hidden",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/page-search.html",
-      "overviewFile": "lib-viewer/overview/page-search.html",
-      "slotsFile": "lib-viewer/slots/page-search.html",
-      "description": "In-page search functionality",
-      "alias": "search field, search, search bar",
-      "deprecated": true,
-      "group": "Layout"
     },
     {
       "id": "patterns",
@@ -10168,328 +10328,6 @@
       "a1Full": true,
       "private": true,
       "noApi": true
-    },
-    {
-      "id": "natural-language-form",
-      "title": "Natural Language Form",
-      "examples": [
-        {
-          "name": "natural-language-form-basic",
-          "config": {}
-        },
-        {
-          "name": "natural-language-form-extended",
-          "config": {}
-        },
-        {
-          "name": "natural-language-form-negative",
-          "config": {}
-        },
-        {
-          "name": "natural-language-form-sizes",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/natural-language-form.html",
-      "overviewFile": "lib-viewer/overview/natural-language-form.html",
-      "slotsFile": "lib-viewer/slots/natural-language-form.html",
-      "description": "Sentence-style form layout",
-      "alias": "text form, inline field",
-      "a1": false,
-      "a1Light": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "phone-input",
-      "title": "Phone Input",
-      "examples": [
-        {
-          "name": "phone-input-retail",
-          "config": {}
-        },
-        {
-          "name": "phone-input-country-code",
-          "config": {}
-        },
-        {
-          "name": "phone-input-forms",
-          "config": {}
-        },
-        {
-          "name": "phone-input-parsed-value",
-          "config": {}
-        },
-        {
-          "name": "phone-input-disabled",
-          "config": {}
-        },
-        {
-          "name": "phone-input-validation",
-          "config": {}
-        },
-        {
-          "name": "phone-input-formatting",
-          "config": {}
-        },
-        {
-          "name": "phone-input-i18n",
-          "config": {}
-        },
-        {
-          "name": "phone-input-focus-out",
-          "config": {}
-        },
-        {
-          "name": "phone-input-expert",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/phone-input.html",
-      "overviewFile": "lib-viewer/overview/phone-input.html",
-      "slotsFile": "lib-viewer/slots/phone-input.html",
-      "description": "International phone number input",
-      "a1Full": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "price",
-      "title": "Price",
-      "examples": [
-        {
-          "name": "price-basic",
-          "config": {}
-        },
-        {
-          "name": "price-locale",
-          "config": {}
-        },
-        {
-          "name": "price-sizes",
-          "config": {}
-        },
-        {
-          "name": "price-prefix-suffix",
-          "config": {}
-        },
-        {
-          "name": "price-superscript",
-          "config": {}
-        },
-        {
-          "name": "price-vertical",
-          "config": {}
-        },
-        {
-          "name": "price-info-icon",
-          "config": {}
-        },
-        {
-          "name": "price-inverse",
-          "config": {}
-        },
-        {
-          "name": "price-accent-attention",
-          "config": {}
-        },
-        {
-          "name": "price-context",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/price.html",
-      "overviewFile": "lib-viewer/overview/price.html",
-      "slotsFile": "lib-viewer/slots/price.html",
-      "description": "Formatted price display with locale-aware currency formatting",
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "progressbar",
-      "title": "Progress Bar",
-      "examples": [
-        {
-          "name": "progressbar",
-          "config": {}
-        },
-        {
-          "name": "progressbar-basic",
-          "config": {}
-        },
-        {
-          "name": "progressbar-custom-range",
-          "config": {}
-        },
-        {
-          "name": "progressbar-positive",
-          "config": {}
-        },
-        {
-          "name": "progressbar-transparent",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/progressbar.html",
-      "overviewFile": "lib-viewer/overview/progressbar.html",
-      "slotsFile": "lib-viewer/slots/progressbar.html",
-      "description": "Progress bar indicator",
-      "alias": "progress, loading bar",
-      "a1Light": true,
-      "a1Densities": true,
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "radio-toggle",
-      "title": "Segmented Toggle Button",
-      "examples": [
-        {
-          "name": "radio-toggle",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-negative",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-custom",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-form",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-reactive",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-validation",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-size",
-          "config": {}
-        },
-        {
-          "name": "radio-toggle-readonly",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/radio-toggle.html",
-      "overviewFile": "lib-viewer/overview/radio-toggle.html",
-      "slotsFile": "lib-viewer/slots/radio-toggle.html",
-      "description": "Toggle-style radio button group",
-      "alias": "radio toggle, segmented control, button group, toggle group, Toggle Button",
-      "a1Full": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "product-tile",
-      "title": "Product Tile",
-      "examples": [
-        {
-          "name": "product-tile-carousel",
-          "config": {}
-        },
-        {
-          "name": "product-tile-basic",
-          "config": {}
-        },
-        {
-          "name": "product-tile-header-content",
-          "config": {}
-        },
-        {
-          "name": "product-tile-body-content",
-          "config": {}
-        },
-        {
-          "name": "product-tile-color-schemes",
-          "config": {}
-        },
-        {
-          "name": "product-tile-select-button",
-          "config": {}
-        },
-        {
-          "name": "product-tile-promotion",
-          "config": {}
-        },
-        {
-          "name": "product-tile-price-size",
-          "config": {}
-        },
-        {
-          "name": "product-tile-selection",
-          "config": {}
-        },
-        {
-          "name": "product-tile-labelled-by",
-          "config": {}
-        },
-        {
-          "name": "product-tile-feature-status",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/product-tile.html",
-      "overviewFile": "lib-viewer/overview/product-tile.html",
-      "slotsFile": "lib-viewer/slots/product-tile.html",
-      "description": "Product offering with a headline, price, feature list and a call to action",
-      "a1Full": true,
-      "alias": "product tile, offer tile, plan tile, pricing tile",
-      "components": null,
-      "group": [
-        "Data Display"
-      ]
-    },
-    {
-      "id": "pagination",
-      "title": "Pagination",
-      "examples": [
-        {
-          "name": "pagination-advanced",
-          "config": {}
-        },
-        {
-          "name": "pagination-advanced-controls",
-          "config": {}
-        },
-        {
-          "name": "pagination-simple",
-          "config": {}
-        },
-        {
-          "name": "pagination-slider",
-          "config": {}
-        },
-        {
-          "name": "pagination-localize",
-          "config": {}
-        },
-        {
-          "name": "pagination-localize-advanced",
-          "config": {}
-        },
-        {
-          "name": "pagination-a11y",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/pagination.html",
-      "overviewFile": "lib-viewer/overview/pagination.html",
-      "slotsFile": "lib-viewer/slots/pagination.html",
-      "description": "Page navigation for paged content",
-      "alias": "pager, paginator",
-      "a1Full": true,
-      "group": "Navigation"
     },
     {
       "id": "popover",
@@ -10573,6 +10411,202 @@
       "description": "Popover tooltip with rich content",
       "a1Full": true,
       "group": "Overlays"
+    },
+    {
+      "id": "progressbar",
+      "title": "Progress Bar",
+      "examples": [
+        {
+          "name": "progressbar",
+          "config": {}
+        },
+        {
+          "name": "progressbar-basic",
+          "config": {}
+        },
+        {
+          "name": "progressbar-custom-range",
+          "config": {}
+        },
+        {
+          "name": "progressbar-positive",
+          "config": {}
+        },
+        {
+          "name": "progressbar-transparent",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/progressbar.html",
+      "overviewFile": "lib-viewer/overview/progressbar.html",
+      "slotsFile": "lib-viewer/slots/progressbar.html",
+      "description": "Progress bar indicator",
+      "alias": "progress, loading bar",
+      "a1Light": true,
+      "a1Densities": true,
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "product-tile",
+      "title": "Product Tile",
+      "examples": [
+        {
+          "name": "product-tile-carousel",
+          "config": {}
+        },
+        {
+          "name": "product-tile-basic",
+          "config": {}
+        },
+        {
+          "name": "product-tile-header-content",
+          "config": {}
+        },
+        {
+          "name": "product-tile-body-content",
+          "config": {}
+        },
+        {
+          "name": "product-tile-color-schemes",
+          "config": {}
+        },
+        {
+          "name": "product-tile-select-button",
+          "config": {}
+        },
+        {
+          "name": "product-tile-promotion",
+          "config": {}
+        },
+        {
+          "name": "product-tile-price-size",
+          "config": {}
+        },
+        {
+          "name": "product-tile-selection",
+          "config": {}
+        },
+        {
+          "name": "product-tile-labelled-by",
+          "config": {}
+        },
+        {
+          "name": "product-tile-feature-status",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/product-tile.html",
+      "overviewFile": "lib-viewer/overview/product-tile.html",
+      "slotsFile": "lib-viewer/slots/product-tile.html",
+      "description": "Product offering with a headline, price, feature list and a call to action",
+      "a1Full": true,
+      "alias": "product tile, offer tile, plan tile, pricing tile",
+      "components": null,
+      "group": [
+        "Data Display"
+      ]
+    },
+    {
+      "id": "price",
+      "title": "Price",
+      "examples": [
+        {
+          "name": "price-basic",
+          "config": {}
+        },
+        {
+          "name": "price-locale",
+          "config": {}
+        },
+        {
+          "name": "price-sizes",
+          "config": {}
+        },
+        {
+          "name": "price-prefix-suffix",
+          "config": {}
+        },
+        {
+          "name": "price-superscript",
+          "config": {}
+        },
+        {
+          "name": "price-vertical",
+          "config": {}
+        },
+        {
+          "name": "price-info-icon",
+          "config": {}
+        },
+        {
+          "name": "price-inverse",
+          "config": {}
+        },
+        {
+          "name": "price-accent-attention",
+          "config": {}
+        },
+        {
+          "name": "price-context",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/price.html",
+      "overviewFile": "lib-viewer/overview/price.html",
+      "slotsFile": "lib-viewer/slots/price.html",
+      "description": "Formatted price display with locale-aware currency formatting",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "radio-toggle",
+      "title": "Segmented Toggle Button",
+      "examples": [
+        {
+          "name": "radio-toggle",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-negative",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-custom",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-form",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-reactive",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-validation",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-size",
+          "config": {}
+        },
+        {
+          "name": "radio-toggle-readonly",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/radio-toggle.html",
+      "overviewFile": "lib-viewer/overview/radio-toggle.html",
+      "slotsFile": "lib-viewer/slots/radio-toggle.html",
+      "description": "Toggle-style radio button group",
+      "alias": "radio toggle, segmented control, button group, toggle group, Toggle Button",
+      "a1Full": true,
+      "group": "Forms & Inputs"
     },
     {
       "id": "progress-indicator",
@@ -10713,6 +10747,75 @@
       "group": "Data Display"
     },
     {
+      "id": "radio-button",
+      "title": "Radio Button",
+      "examples": [
+        {
+          "name": "radio-button",
+          "config": {}
+        },
+        {
+          "name": "radio-button-sample",
+          "config": {}
+        },
+        {
+          "name": "radio-button-group",
+          "config": {}
+        },
+        {
+          "name": "radio-button-form",
+          "config": {}
+        },
+        {
+          "name": "radio-button-reactive",
+          "config": {}
+        },
+        {
+          "name": "radio-button-group-horizontal",
+          "config": {}
+        },
+        {
+          "name": "radio-button-sizes",
+          "config": {}
+        },
+        {
+          "name": "radio-button-negative",
+          "config": {}
+        },
+        {
+          "name": "radio-button-disabled",
+          "config": {}
+        },
+        {
+          "name": "radio-button-event",
+          "config": {}
+        },
+        {
+          "name": "radio-button-error-retail",
+          "config": {}
+        },
+        {
+          "name": "radio-button-group-label-size",
+          "config": {}
+        },
+        {
+          "name": "radio-button-group-validation",
+          "config": {}
+        },
+        {
+          "name": "radio-button-readonly",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/radio-button.html",
+      "overviewFile": "lib-viewer/overview/radio-button.html",
+      "slotsFile": "lib-viewer/slots/radio-button.html",
+      "description": "Radio button form control",
+      "a1Full": true,
+      "group": "Forms & Inputs"
+    },
+    {
       "id": "rating",
       "title": "Rating",
       "examples": [
@@ -10769,56 +10872,77 @@
       ]
     },
     {
-      "id": "sidebar",
-      "title": "Side Navigation",
+      "id": "phone-input",
+      "title": "Phone Input",
       "examples": [
         {
-          "name": "sidebar",
+          "name": "phone-input-retail",
           "config": {}
         },
         {
-          "name": "sidebar-group",
+          "name": "phone-input-country-code",
           "config": {}
         },
         {
-          "name": "sidebar-resizeable",
+          "name": "phone-input-forms",
           "config": {}
         },
         {
-          "name": "sidebar-a1-resizeable",
+          "name": "phone-input-parsed-value",
           "config": {}
         },
         {
-          "name": "sidebar-methods",
+          "name": "phone-input-disabled",
           "config": {}
         },
         {
-          "name": "sidebar-color-scheme",
+          "name": "phone-input-validation",
           "config": {}
         },
         {
-          "name": "sidebar-footer",
+          "name": "phone-input-formatting",
           "config": {}
         },
         {
-          "name": "sidebar-outputs",
+          "name": "phone-input-i18n",
           "config": {}
         },
         {
-          "name": "sidebar-a1-outputs",
+          "name": "phone-input-focus-out",
+          "config": {}
+        },
+        {
+          "name": "phone-input-expert",
           "config": {}
         }
       ],
       "category": "components",
-      "apiFile": "lib-viewer/api/sidebar.html",
-      "overviewFile": "lib-viewer/overview/sidebar.html",
-      "slotsFile": "lib-viewer/slots/sidebar.html",
-      "description": "Collapsible sidebar navigation",
+      "apiFile": "lib-viewer/api/phone-input.html",
+      "overviewFile": "lib-viewer/overview/phone-input.html",
+      "slotsFile": "lib-viewer/slots/phone-input.html",
+      "description": "International phone number input",
       "a1Full": true,
-      "alias": "sidenav, side navigation, side menu",
-      "a1Light": true,
-      "a1Densities": true,
-      "group": "Navigation"
+      "group": "Forms & Inputs"
+    },
+    {
+      "id": "rtl",
+      "title": "Right-to-left support",
+      "examples": [
+        {
+          "name": "rtl-basic",
+          "config": {}
+        },
+        {
+          "name": "rtl-dynamic",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/rtl.html",
+      "overviewFile": "lib-viewer/overview/rtl.html",
+      "slotsFile": "lib-viewer/slots/rtl.html",
+      "noApi": true,
+      "a1Full": true
     },
     {
       "id": "selection",
@@ -10873,6 +10997,219 @@
       "description": "Loading spinner",
       "a1Full": true,
       "alias": "progress spinner, loading, loader",
+      "a1Densities": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "menu",
+      "title": "Menu",
+      "examples": [
+        {
+          "name": "menu-button",
+          "config": {}
+        },
+        {
+          "name": "menu-link",
+          "config": {}
+        },
+        {
+          "name": "menu-item",
+          "config": {}
+        },
+        {
+          "name": "menu-item-with-icons",
+          "config": {}
+        },
+        {
+          "name": "menu",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/menu.html",
+      "overviewFile": "lib-viewer/overview/menu.html",
+      "slotsFile": "lib-viewer/slots/menu.html",
+      "description": "Navigation menu component",
+      "a1Full": true,
+      "a1Densities": true,
+      "group": "Navigation"
+    },
+    {
+      "id": "sidebar",
+      "title": "Side Navigation",
+      "examples": [
+        {
+          "name": "sidebar",
+          "config": {}
+        },
+        {
+          "name": "sidebar-group",
+          "config": {}
+        },
+        {
+          "name": "sidebar-resizeable",
+          "config": {}
+        },
+        {
+          "name": "sidebar-a1-resizeable",
+          "config": {}
+        },
+        {
+          "name": "sidebar-methods",
+          "config": {}
+        },
+        {
+          "name": "sidebar-color-scheme",
+          "config": {}
+        },
+        {
+          "name": "sidebar-footer",
+          "config": {}
+        },
+        {
+          "name": "sidebar-outputs",
+          "config": {}
+        },
+        {
+          "name": "sidebar-a1-outputs",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/sidebar.html",
+      "overviewFile": "lib-viewer/overview/sidebar.html",
+      "slotsFile": "lib-viewer/slots/sidebar.html",
+      "description": "Collapsible sidebar navigation",
+      "a1Full": true,
+      "alias": "sidenav, side navigation, side menu",
+      "a1Light": true,
+      "a1Densities": true,
+      "group": "Navigation"
+    },
+    {
+      "id": "sidepanel",
+      "title": "Sidepanel",
+      "examples": [
+        {
+          "name": "sidepanel-dark",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-light",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-floating",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-static",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-with-tabs",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-focus",
+          "config": {}
+        },
+        {
+          "name": "sidepanel-with-color-scheme",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/sidepanel.html",
+      "overviewFile": "lib-viewer/overview/sidepanel.html",
+      "slotsFile": "lib-viewer/slots/sidepanel.html",
+      "description": "Slide-in side panel",
+      "a1Full": true,
+      "alias": "sidebar, drawer, sheet, side sheet",
+      "a1Densities": true,
+      "group": "Overlays"
+    },
+    {
+      "id": "signal-button",
+      "title": "Signal Button",
+      "examples": [
+        {
+          "name": "signal-button-context",
+          "config": {}
+        },
+        {
+          "name": "signal-button-size",
+          "config": {}
+        },
+        {
+          "name": "signal-button-disabled",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/signal-button.html",
+      "overviewFile": "lib-viewer/overview/signal-button.html",
+      "slotsFile": "lib-viewer/slots/signal-button.html",
+      "description": "Button with integrated status signal",
+      "a1Full": true,
+      "group": "Data Display"
+    },
+    {
+      "id": "small-stage",
+      "title": "Small stage",
+      "examples": [
+        {
+          "name": "small-stage",
+          "config": {}
+        },
+        {
+          "name": "small-stage-header",
+          "config": {}
+        },
+        {
+          "name": "small-stage-image",
+          "config": {}
+        },
+        {
+          "name": "small-stage-max-width",
+          "config": {}
+        },
+        {
+          "name": "small-stage-style",
+          "config": {}
+        },
+        {
+          "name": "small-stage-color-scheme",
+          "config": {}
+        },
+        {
+          "name": "small-stage-default",
+          "config": {}
+        },
+        {
+          "name": "small-stage-content-variation",
+          "config": {}
+        },
+        {
+          "name": "small-stage-w-bg",
+          "config": {}
+        },
+        {
+          "name": "small-stage-expert-default",
+          "config": {}
+        },
+        {
+          "name": "small-stage-expert-content-narrow",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/small-stage.html",
+      "overviewFile": "lib-viewer/overview/small-stage.html",
+      "slotsFile": "lib-viewer/slots/small-stage.html",
+      "description": "Hero/stage banner area",
+      "a1Full": true,
+      "alias": "page banner, hero, banner",
       "a1Densities": true,
       "group": "Data Display"
     },
@@ -10952,163 +11289,6 @@
       "group": "Forms & Inputs"
     },
     {
-      "id": "signal-button",
-      "title": "Signal Button",
-      "examples": [
-        {
-          "name": "signal-button-context",
-          "config": {}
-        },
-        {
-          "name": "signal-button-size",
-          "config": {}
-        },
-        {
-          "name": "signal-button-disabled",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/signal-button.html",
-      "overviewFile": "lib-viewer/overview/signal-button.html",
-      "slotsFile": "lib-viewer/slots/signal-button.html",
-      "description": "Button with integrated status signal",
-      "a1Full": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "rtl",
-      "title": "Right-to-left support",
-      "examples": [
-        {
-          "name": "rtl-basic",
-          "config": {}
-        },
-        {
-          "name": "rtl-dynamic",
-          "config": {}
-        }
-      ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/rtl.html",
-      "overviewFile": "lib-viewer/overview/rtl.html",
-      "slotsFile": "lib-viewer/slots/rtl.html",
-      "noApi": true,
-      "a1Full": true
-    },
-    {
-      "id": "radio-button",
-      "title": "Radio Button",
-      "examples": [
-        {
-          "name": "radio-button",
-          "config": {}
-        },
-        {
-          "name": "radio-button-sample",
-          "config": {}
-        },
-        {
-          "name": "radio-button-group",
-          "config": {}
-        },
-        {
-          "name": "radio-button-form",
-          "config": {}
-        },
-        {
-          "name": "radio-button-reactive",
-          "config": {}
-        },
-        {
-          "name": "radio-button-group-horizontal",
-          "config": {}
-        },
-        {
-          "name": "radio-button-sizes",
-          "config": {}
-        },
-        {
-          "name": "radio-button-negative",
-          "config": {}
-        },
-        {
-          "name": "radio-button-disabled",
-          "config": {}
-        },
-        {
-          "name": "radio-button-event",
-          "config": {}
-        },
-        {
-          "name": "radio-button-error-retail",
-          "config": {}
-        },
-        {
-          "name": "radio-button-group-label-size",
-          "config": {}
-        },
-        {
-          "name": "radio-button-group-validation",
-          "config": {}
-        },
-        {
-          "name": "radio-button-readonly",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/radio-button.html",
-      "overviewFile": "lib-viewer/overview/radio-button.html",
-      "slotsFile": "lib-viewer/slots/radio-button.html",
-      "description": "Radio button form control",
-      "a1Full": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "sidepanel",
-      "title": "Sidepanel",
-      "examples": [
-        {
-          "name": "sidepanel-dark",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-light",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-floating",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-static",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-with-tabs",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-focus",
-          "config": {}
-        },
-        {
-          "name": "sidepanel-with-color-scheme",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/sidepanel.html",
-      "overviewFile": "lib-viewer/overview/sidepanel.html",
-      "slotsFile": "lib-viewer/slots/sidepanel.html",
-      "description": "Slide-in side panel",
-      "a1Full": true,
-      "alias": "sidebar, drawer, sheet, side sheet",
-      "a1Densities": true,
-      "group": "Overlays"
-    },
-    {
       "id": "surface",
       "title": "Surface",
       "examples": [
@@ -11134,6 +11314,84 @@
       "overviewFile": "lib-viewer/overview/surface.html",
       "slotsFile": "lib-viewer/slots/surface.html",
       "a1Full": true
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "examples": [
+        {
+          "name": "table-native-sticky",
+          "config": {}
+        },
+        {
+          "name": "table",
+          "config": {}
+        },
+        {
+          "name": "table-condensed",
+          "config": {}
+        },
+        {
+          "name": "table-zebra",
+          "config": {}
+        },
+        {
+          "name": "table-sticky-column",
+          "config": {}
+        },
+        {
+          "name": "table-sticky-header",
+          "config": {}
+        },
+        {
+          "name": "table-column-hiding",
+          "config": {}
+        },
+        {
+          "name": "table-column-reorder",
+          "config": {}
+        },
+        {
+          "name": "table-sorting",
+          "config": {}
+        },
+        {
+          "name": "table-filter-sort-paginate",
+          "config": {}
+        },
+        {
+          "name": "table-single-select",
+          "config": {}
+        },
+        {
+          "name": "table-selecting",
+          "config": {}
+        },
+        {
+          "name": "table-expandable",
+          "config": {}
+        },
+        {
+          "name": "table-expandable-indent",
+          "config": {}
+        },
+        {
+          "name": "table-form-elements",
+          "config": {}
+        },
+        {
+          "name": "table-column-resize",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/table.html",
+      "overviewFile": "lib-viewer/overview/table.html",
+      "slotsFile": "lib-viewer/slots/table.html",
+      "description": "Data table with sorting and filtering",
+      "a1Full": true,
+      "a1Densities": true,
+      "group": "Data Display"
     },
     {
       "id": "taglist",
@@ -11231,159 +11489,6 @@
       "group": "Data Display"
     },
     {
-      "id": "tabs",
-      "title": "Tabs",
-      "examples": [
-        {
-          "name": "tabs-basic",
-          "config": {}
-        },
-        {
-          "name": "tabs-styling",
-          "config": {}
-        },
-        {
-          "name": "tabs-template",
-          "config": {}
-        },
-        {
-          "name": "tabs-lazy",
-          "config": {}
-        },
-        {
-          "name": "tabs-dynamic",
-          "config": {}
-        },
-        {
-          "name": "tabs-closable",
-          "config": {}
-        },
-        {
-          "name": "tabs-closable-confirm",
-          "config": {}
-        },
-        {
-          "name": "tabs-nav-bar",
-          "config": {}
-        },
-        {
-          "name": "tabs-negative",
-          "config": {}
-        },
-        {
-          "name": "tabs-disabled",
-          "config": {}
-        },
-        {
-          "name": "tabs-output-events",
-          "config": {}
-        },
-        {
-          "name": "tabs-responsive",
-          "config": {}
-        },
-        {
-          "name": "tabs-appearance",
-          "config": {}
-        },
-        {
-          "name": "tabs-nav-bar-appearance",
-          "config": {}
-        },
-        {
-          "name": "tabs-with-indicator",
-          "config": {}
-        },
-        {
-          "name": "tabs-nav-bar-with-indicator",
-          "config": {}
-        },
-        {
-          "name": "tabs-auto-manual-select",
-          "config": {}
-        },
-        {
-          "name": "tabs-localize",
-          "config": {}
-        },
-        {
-          "name": "tabs-injection-token",
-          "config": {}
-        },
-        {
-          "name": "tabs-nav-bar-injection-token",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/tabs.html",
-      "overviewFile": "lib-viewer/overview/tabs.html",
-      "slotsFile": "lib-viewer/slots/tabs.html",
-      "description": "Tabbed content navigation",
-      "alias": "navigation tabs",
-      "a1Full": true,
-      "group": "Navigation"
-    },
-    {
-      "id": "small-stage",
-      "title": "Small stage",
-      "examples": [
-        {
-          "name": "small-stage",
-          "config": {}
-        },
-        {
-          "name": "small-stage-header",
-          "config": {}
-        },
-        {
-          "name": "small-stage-image",
-          "config": {}
-        },
-        {
-          "name": "small-stage-max-width",
-          "config": {}
-        },
-        {
-          "name": "small-stage-style",
-          "config": {}
-        },
-        {
-          "name": "small-stage-color-scheme",
-          "config": {}
-        },
-        {
-          "name": "small-stage-default",
-          "config": {}
-        },
-        {
-          "name": "small-stage-content-variation",
-          "config": {}
-        },
-        {
-          "name": "small-stage-w-bg",
-          "config": {}
-        },
-        {
-          "name": "small-stage-expert-default",
-          "config": {}
-        },
-        {
-          "name": "small-stage-expert-content-narrow",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/small-stage.html",
-      "overviewFile": "lib-viewer/overview/small-stage.html",
-      "slotsFile": "lib-viewer/slots/small-stage.html",
-      "description": "Hero/stage banner area",
-      "a1Full": true,
-      "alias": "page banner, hero, banner",
-      "a1Densities": true,
-      "group": "Data Display"
-    },
-    {
       "id": "text",
       "title": "Text",
       "examples": [
@@ -11431,149 +11536,6 @@
       "description": "Body text, utility text and inline text styling utilities",
       "a1Full": true,
       "group": "Data Display"
-    },
-    {
-      "id": "table",
-      "title": "Table",
-      "examples": [
-        {
-          "name": "table-native-sticky",
-          "config": {}
-        },
-        {
-          "name": "table",
-          "config": {}
-        },
-        {
-          "name": "table-condensed",
-          "config": {}
-        },
-        {
-          "name": "table-zebra",
-          "config": {}
-        },
-        {
-          "name": "table-sticky-column",
-          "config": {}
-        },
-        {
-          "name": "table-sticky-header",
-          "config": {}
-        },
-        {
-          "name": "table-column-hiding",
-          "config": {}
-        },
-        {
-          "name": "table-column-reorder",
-          "config": {}
-        },
-        {
-          "name": "table-sorting",
-          "config": {}
-        },
-        {
-          "name": "table-filter-sort-paginate",
-          "config": {}
-        },
-        {
-          "name": "table-single-select",
-          "config": {}
-        },
-        {
-          "name": "table-selecting",
-          "config": {}
-        },
-        {
-          "name": "table-expandable",
-          "config": {}
-        },
-        {
-          "name": "table-expandable-indent",
-          "config": {}
-        },
-        {
-          "name": "table-form-elements",
-          "config": {}
-        },
-        {
-          "name": "table-column-resize",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/table.html",
-      "overviewFile": "lib-viewer/overview/table.html",
-      "slotsFile": "lib-viewer/slots/table.html",
-      "description": "Data table with sorting and filtering",
-      "a1Full": true,
-      "a1Densities": true,
-      "group": "Data Display"
-    },
-    {
-      "id": "switcher",
-      "title": "Switcher",
-      "examples": [
-        {
-          "name": "switcher-default",
-          "config": {}
-        },
-        {
-          "name": "switcher-large",
-          "config": {}
-        },
-        {
-          "name": "switcher-label-small",
-          "config": {}
-        },
-        {
-          "name": "switcher-hint",
-          "config": {}
-        },
-        {
-          "name": "switcher-inverse",
-          "config": {}
-        },
-        {
-          "name": "switcher-label-left",
-          "config": {}
-        },
-        {
-          "name": "switcher-template-driven",
-          "config": {}
-        },
-        {
-          "name": "switcher-reactive-form",
-          "config": {}
-        },
-        {
-          "name": "switcher-disabled",
-          "config": {}
-        },
-        {
-          "name": "switcher-readonly",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/switcher.html",
-      "overviewFile": "lib-viewer/overview/switcher.html",
-      "slotsFile": "lib-viewer/slots/switcher.html",
-      "description": "Toggle switch control",
-      "alias": "slide toggle, checkbox, switch, toggle",
-      "a1Full": true,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "theming",
-      "title": "Theming",
-      "examples": [],
-      "category": "general",
-      "apiFile": "lib-viewer/api/theming.html",
-      "overviewFile": "lib-viewer/overview/theming.html",
-      "slotsFile": "lib-viewer/slots/theming.html",
-      "noApi": true,
-      "a1Densities": true
     },
     {
       "id": "tile",
@@ -11673,6 +11635,111 @@
       "description": "Action toolbar",
       "a1Densities": true,
       "group": "Navigation"
+    },
+    {
+      "id": "toggle-button",
+      "title": "Toggle Button (A1)",
+      "examples": [
+        {
+          "name": "toggle-button-basic",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-layout",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-readonly-disabled",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-negative",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-signal-forms",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-template-driven",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-reactive-forms",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-error-state",
+          "config": {}
+        },
+        {
+          "name": "toggle-button-validation-error-state",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/toggle-button.html",
+      "overviewFile": "lib-viewer/overview/toggle-button.html",
+      "slotsFile": "lib-viewer/slots/toggle-button.html",
+      "description": "Radio-style group of buttons for a single choice out of many options",
+      "a1Full": true,
+      "alias": "toggle button group, choice button",
+      "components": null,
+      "group": "Forms & Inputs"
+    },
+    {
+      "id": "switcher",
+      "title": "Switcher",
+      "examples": [
+        {
+          "name": "switcher-default",
+          "config": {}
+        },
+        {
+          "name": "switcher-large",
+          "config": {}
+        },
+        {
+          "name": "switcher-label-small",
+          "config": {}
+        },
+        {
+          "name": "switcher-hint",
+          "config": {}
+        },
+        {
+          "name": "switcher-inverse",
+          "config": {}
+        },
+        {
+          "name": "switcher-label-left",
+          "config": {}
+        },
+        {
+          "name": "switcher-template-driven",
+          "config": {}
+        },
+        {
+          "name": "switcher-reactive-form",
+          "config": {}
+        },
+        {
+          "name": "switcher-disabled",
+          "config": {}
+        },
+        {
+          "name": "switcher-readonly",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/switcher.html",
+      "overviewFile": "lib-viewer/overview/switcher.html",
+      "slotsFile": "lib-viewer/slots/switcher.html",
+      "description": "Toggle switch control",
+      "alias": "slide toggle, checkbox, switch, toggle",
+      "a1Full": true,
+      "group": "Forms & Inputs"
     },
     {
       "id": "timefield",
@@ -11779,6 +11846,33 @@
       "group": "Navigation"
     },
     {
+      "id": "theming",
+      "title": "Theming",
+      "examples": [],
+      "category": "general",
+      "apiFile": "lib-viewer/api/theming.html",
+      "overviewFile": "lib-viewer/overview/theming.html",
+      "slotsFile": "lib-viewer/slots/theming.html",
+      "noApi": true,
+      "a1Densities": true
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "examples": [
+        {
+          "name": "headline-font-weights",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/typography.html",
+      "overviewFile": "lib-viewer/overview/typography.html",
+      "slotsFile": "lib-viewer/slots/typography.html",
+      "noApi": true,
+      "a1Full": true
+    },
+    {
       "id": "utils",
       "title": "Type Guards",
       "examples": [
@@ -11793,51 +11887,6 @@
       "slotsFile": "lib-viewer/slots/utils.html",
       "noApi": true,
       "a1Full": true
-    },
-    {
-      "id": "web-components",
-      "title": "Web Components & ShadowDOM",
-      "examples": [
-        {
-          "name": "web-components-modal-shadow-dom",
-          "config": {}
-        }
-      ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/web-components.html",
-      "overviewFile": "lib-viewer/overview/web-components.html",
-      "slotsFile": "lib-viewer/slots/web-components.html",
-      "noApi": true,
-      "a1Full": true
-    },
-    {
-      "id": "virtual-scroll",
-      "title": "Virtual Scroll",
-      "examples": [
-        {
-          "name": "virtual-scroll-basic",
-          "config": {}
-        },
-        {
-          "name": "virtual-scroll-template",
-          "config": {}
-        },
-        {
-          "name": "virtual-scroll-events",
-          "config": {}
-        },
-        {
-          "name": "virtual-scroll-navigation",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/virtual-scroll.html",
-      "overviewFile": "lib-viewer/overview/virtual-scroll.html",
-      "slotsFile": "lib-viewer/slots/virtual-scroll.html",
-      "description": "Efficient rendering of large lists by virtualizing viewport items",
-      "a1Full": true,
-      "group": "Utilities"
     },
     {
       "id": "video",
@@ -11863,73 +11912,6 @@
       "description": "Video player component",
       "a1": false,
       "group": "Data Display"
-    },
-    {
-      "id": "toggle-button",
-      "title": "Toggle Button (A1)",
-      "examples": [
-        {
-          "name": "toggle-button-basic",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-layout",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-readonly-disabled",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-negative",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-signal-forms",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-template-driven",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-reactive-forms",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-error-state",
-          "config": {}
-        },
-        {
-          "name": "toggle-button-validation-error-state",
-          "config": {}
-        }
-      ],
-      "category": "components",
-      "apiFile": "lib-viewer/api/toggle-button.html",
-      "overviewFile": "lib-viewer/overview/toggle-button.html",
-      "slotsFile": "lib-viewer/slots/toggle-button.html",
-      "description": "Radio-style group of buttons for a single choice out of many options",
-      "a1Full": true,
-      "alias": "toggle button group, choice button",
-      "components": null,
-      "group": "Forms & Inputs"
-    },
-    {
-      "id": "typography",
-      "title": "Typography",
-      "examples": [
-        {
-          "name": "headline-font-weights",
-          "config": {}
-        }
-      ],
-      "category": "general",
-      "apiFile": "lib-viewer/api/typography.html",
-      "overviewFile": "lib-viewer/overview/typography.html",
-      "slotsFile": "lib-viewer/slots/typography.html",
-      "noApi": true,
-      "a1Full": true
     },
     {
       "id": "tooltip",
@@ -11985,6 +11967,145 @@
       "description": "Simple text tooltip on hover",
       "a1Full": true,
       "group": "Overlays"
+    },
+    {
+      "id": "virtual-scroll",
+      "title": "Virtual Scroll",
+      "examples": [
+        {
+          "name": "virtual-scroll-basic",
+          "config": {}
+        },
+        {
+          "name": "virtual-scroll-template",
+          "config": {}
+        },
+        {
+          "name": "virtual-scroll-events",
+          "config": {}
+        },
+        {
+          "name": "virtual-scroll-navigation",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/virtual-scroll.html",
+      "overviewFile": "lib-viewer/overview/virtual-scroll.html",
+      "slotsFile": "lib-viewer/slots/virtual-scroll.html",
+      "description": "Efficient rendering of large lists by virtualizing viewport items",
+      "a1Full": true,
+      "group": "Utilities"
+    },
+    {
+      "id": "tabs",
+      "title": "Tabs",
+      "examples": [
+        {
+          "name": "tabs-basic",
+          "config": {}
+        },
+        {
+          "name": "tabs-styling",
+          "config": {}
+        },
+        {
+          "name": "tabs-template",
+          "config": {}
+        },
+        {
+          "name": "tabs-lazy",
+          "config": {}
+        },
+        {
+          "name": "tabs-dynamic",
+          "config": {}
+        },
+        {
+          "name": "tabs-closable",
+          "config": {}
+        },
+        {
+          "name": "tabs-closable-confirm",
+          "config": {}
+        },
+        {
+          "name": "tabs-nav-bar",
+          "config": {}
+        },
+        {
+          "name": "tabs-negative",
+          "config": {}
+        },
+        {
+          "name": "tabs-disabled",
+          "config": {}
+        },
+        {
+          "name": "tabs-output-events",
+          "config": {}
+        },
+        {
+          "name": "tabs-responsive",
+          "config": {}
+        },
+        {
+          "name": "tabs-appearance",
+          "config": {}
+        },
+        {
+          "name": "tabs-nav-bar-appearance",
+          "config": {}
+        },
+        {
+          "name": "tabs-with-indicator",
+          "config": {}
+        },
+        {
+          "name": "tabs-nav-bar-with-indicator",
+          "config": {}
+        },
+        {
+          "name": "tabs-auto-manual-select",
+          "config": {}
+        },
+        {
+          "name": "tabs-localize",
+          "config": {}
+        },
+        {
+          "name": "tabs-injection-token",
+          "config": {}
+        },
+        {
+          "name": "tabs-nav-bar-injection-token",
+          "config": {}
+        }
+      ],
+      "category": "components",
+      "apiFile": "lib-viewer/api/tabs.html",
+      "overviewFile": "lib-viewer/overview/tabs.html",
+      "slotsFile": "lib-viewer/slots/tabs.html",
+      "description": "Tabbed content navigation",
+      "alias": "navigation tabs",
+      "a1Full": true,
+      "group": "Navigation"
+    },
+    {
+      "id": "web-components",
+      "title": "Web Components & ShadowDOM",
+      "examples": [
+        {
+          "name": "web-components-modal-shadow-dom",
+          "config": {}
+        }
+      ],
+      "category": "general",
+      "apiFile": "lib-viewer/api/web-components.html",
+      "overviewFile": "lib-viewer/overview/web-components.html",
+      "slotsFile": "lib-viewer/slots/web-components.html",
+      "noApi": true,
+      "a1Full": true
     }
   ],
   "examples": [
@@ -13771,6 +13892,50 @@
       "url": "lib-viewer/examples/copytext-sizes-###TYPE###.html"
     },
     {
+      "id": "currency-input-basic",
+      "title": "Currency input basic example",
+      "module": "currency-input",
+      "types": [
+        "ts",
+        "html",
+        "css"
+      ],
+      "url": "lib-viewer/examples/currency-input-basic-###TYPE###.html"
+    },
+    {
+      "id": "currency-input-decimals",
+      "title": "Currency input decimals",
+      "module": "currency-input",
+      "types": [
+        "ts",
+        "html",
+        "css"
+      ],
+      "url": "lib-viewer/examples/currency-input-decimals-###TYPE###.html"
+    },
+    {
+      "id": "currency-input-default-options",
+      "title": "Currency input default currency with runtime locale and currency",
+      "module": "currency-input",
+      "types": [
+        "ts",
+        "html",
+        "css"
+      ],
+      "url": "lib-viewer/examples/currency-input-default-options-###TYPE###.html"
+    },
+    {
+      "id": "currency-input-locale",
+      "title": "Currency input with different locales",
+      "module": "currency-input",
+      "types": [
+        "ts",
+        "html",
+        "css"
+      ],
+      "url": "lib-viewer/examples/currency-input-locale-###TYPE###.html"
+    },
+    {
       "id": "data-display-condensed",
       "title": "Condensed data display example",
       "module": "data-display",
@@ -14902,6 +15067,17 @@
         "css"
       ],
       "url": "lib-viewer/examples/file-uploader-with-request-ndbx-###TYPE###.html"
+    },
+    {
+      "id": "focus-always-visible",
+      "title": "Focus always visible",
+      "module": "focus",
+      "types": [
+        "ts",
+        "html",
+        "css"
+      ],
+      "url": "lib-viewer/examples/focus-always-visible-###TYPE###.html"
     },
     {
       "id": "footer-basic",
@@ -17787,7 +17963,7 @@
     },
     {
       "id": "product-tile-promotion",
-      "title": "Product Tile Promotion And Button Position Example",
+      "title": "Product Tile Promotion Example",
       "module": "product-tile",
       "types": [
         "ts",
@@ -20760,32 +20936,44 @@
     {
       "id": "getting-started",
       "title": "Getting started",
-      "file": "lib-viewer/guides/getting-started.html"
+      "file": "lib-viewer/guides/getting-started.html",
+      "category": "get-started",
+      "order": 1
     },
     {
       "id": "develop-with-ai",
       "title": "Develop with AI",
-      "file": "lib-viewer/guides/develop-with-ai.html"
-    },
-    {
-      "id": "schematics",
-      "title": "Schematics",
-      "file": "lib-viewer/guides/schematics.html"
+      "file": "lib-viewer/guides/develop-with-ai.html",
+      "category": "get-started",
+      "order": 4
     },
     {
       "id": "releases",
       "title": "Releases and updating",
-      "file": "lib-viewer/guides/releases.html"
+      "file": "lib-viewer/guides/releases.html",
+      "category": "get-started",
+      "order": 3
+    },
+    {
+      "id": "schematics",
+      "title": "Schematics",
+      "file": "lib-viewer/guides/schematics.html",
+      "category": "get-started",
+      "order": 5
     },
     {
       "id": "trusted-types",
       "title": "Trusted Types",
-      "file": "lib-viewer/guides/trusted-types.html"
+      "file": "lib-viewer/guides/trusted-types.html",
+      "category": "resources",
+      "order": 1
     },
     {
       "id": "CHANGELOG",
-      "title": "CHANGELOG",
-      "file": "lib-viewer/guides/CHANGELOG.html"
+      "title": "Changelog",
+      "file": "lib-viewer/guides/CHANGELOG.html",
+      "category": "resources",
+      "order": 100
     }
   ]
 }

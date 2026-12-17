@@ -1,0 +1,47 @@
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxErrorComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/base&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-variable constant_">NX_CURRENCY_INPUT_PARSE_ERROR</span>,
+  <span class="hljs-title class_">NxCurrencyInputComponent</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/currency-input&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">NxFormfieldComponent</span>,
+  <span class="hljs-title class_">NxFormfieldErrorDirective</span>,
+  <span class="hljs-title class_">NxFormfieldHintDirective</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/formfield&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">JsonPipe</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/common&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Component</span>, signal } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/core&#x27;</span>;
+<span class="hljs-keyword">import</span> { form, <span class="hljs-title class_">FormField</span>, min, required } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/forms/signals&#x27;</span>;
+
+<span class="hljs-comment">/**
+ * <span class="hljs-doctag">@title</span> Currency input basic example
+ */</span>
+<span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;currency-input-basic-example&#x27;</span>,
+  <span class="hljs-attr">templateUrl</span>: <span class="hljs-string">&#x27;./currency-input-basic-example.html&#x27;</span>,
+  <span class="hljs-attr">styleUrls</span>: [<span class="hljs-string">&#x27;./currency-input-basic-example.css&#x27;</span>],
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">FormField</span>,
+    <span class="hljs-title class_">NxCurrencyInputComponent</span>,
+    <span class="hljs-title class_">NxFormfieldComponent</span>,
+    <span class="hljs-title class_">NxFormfieldErrorDirective</span>,
+    <span class="hljs-title class_">NxFormfieldHintDirective</span>,
+    <span class="hljs-title class_">NxErrorComponent</span>,
+    <span class="hljs-title class_">JsonPipe</span>,
+  ],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">CurrencyInputBasicExampleComponent</span> {
+  <span class="hljs-keyword">readonly</span> model = signal&lt;{ <span class="hljs-attr">amount</span>: <span class="hljs-built_in">number</span> | <span class="hljs-literal">null</span> }&gt;({ <span class="hljs-attr">amount</span>: <span class="hljs-literal">null</span> });
+  <span class="hljs-keyword">readonly</span> amountForm = <span class="hljs-title function_">form</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">model</span>, <span class="hljs-function">(<span class="hljs-params">path</span>) =&gt;</span> {
+    <span class="hljs-title function_">required</span>(path.<span class="hljs-property">amount</span>);
+    <span class="hljs-title function_">min</span>(path.<span class="hljs-property">amount</span>, <span class="hljs-number">100</span>);
+  });
+
+  <span class="hljs-title function_">hasError</span>(<span class="hljs-attr">kind</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">boolean</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">amountForm</span>
+      .<span class="hljs-title function_">amount</span>()
+      .<span class="hljs-title function_">errors</span>()
+      .<span class="hljs-title function_">some</span>(<span class="hljs-function">(<span class="hljs-params">error</span>) =&gt;</span> error.<span class="hljs-property">kind</span> === kind);
+  }
+
+  <span class="hljs-keyword">protected</span> <span class="hljs-keyword">readonly</span> parseError = <span class="hljs-variable constant_">NX_CURRENCY_INPUT_PARSE_ERROR</span>;
+}

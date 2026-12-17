@@ -1,0 +1,61 @@
+<p class="docs-markdown--p">By default, components only show their focus ring when they are focused with the keyboard. A mouse click or a tap focuses them as well, but without a visible ring.</p>
+<p class="docs-markdown--p">Some applications want the focus ring to be visible no matter how an element was focused, for example to make the current position obvious in data-heavy forms. This can be configured once for the whole application.</p>
+<h3 id="always-show-the-focus-ring" tabindex="-1" class="docs-markdown--h3">Always show the focus ring</h3>
+<p class="docs-markdown--p">Add <code>provideNxFocusOptions()</code> to the providers of your application:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { provideNxFocusOptions } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/config/focus&#x27;</span>;
+
+<span class="hljs-title function_">bootstrapApplication</span>(<span class="hljs-title class_">AppComponent</span>, {
+  <span class="hljs-attr">providers</span>: [<span class="hljs-title function_">provideNxFocusOptions</span>({ <span class="hljs-attr">alwaysVisible</span>: <span class="hljs-literal">true</span> })],
+});
+</code></pre>
+<p class="docs-markdown--p">With <code>alwaysVisible: true</code> the focus ring is shown for every focus origin:</p>
+<table class="docs-markdown--table">
+<thead>
+<tr>
+<th>Focus origin</th>
+<th>Default</th>
+<th><code>alwaysVisible: true</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>–</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Touch</td>
+<td>–</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Programmatic</td>
+<td>–</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p class="docs-markdown--p">Programmatic focus includes focus that components move themselves, for example the first element inside a modal or a context menu when it opens.</p>
+<h3 id="toggle-it-at-runtime" tabindex="-1" class="docs-markdown--h3">Toggle it at runtime</h3>
+<p class="docs-markdown--p"><code>alwaysVisible</code> also accepts a <code>Signal&lt;boolean&gt;</code>. Use it when the setting should follow a user preference:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { provideNxFocusOptions } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/config/focus&#x27;</span>;
+<span class="hljs-keyword">import</span> { signal } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/core&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> showFocusAlways = <span class="hljs-title function_">signal</span>(<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&#x27;show-focus&#x27;</span>) === <span class="hljs-string">&#x27;true&#x27;</span>);
+
+<span class="hljs-title function_">bootstrapApplication</span>(<span class="hljs-title class_">AppComponent</span>, {
+  <span class="hljs-attr">providers</span>: [<span class="hljs-title function_">provideNxFocusOptions</span>({ <span class="hljs-attr">alwaysVisible</span>: showFocusAlways })],
+});
+</code></pre>
+<p class="docs-markdown--p">Components update as soon as the signal changes. To try it on every page of this documentation, open the theme switcher in the header and select <strong>Always show focus</strong>.</p>
+<h3 id="example" tabindex="-1" class="docs-markdown--h3">Example</h3>
+<p class="docs-markdown--p">The example scopes the setting to itself, so you can switch it on and off and click the components with the mouse.</p>
+<div nx-docs-example="focus-always-visible" config="{}">exampleID: focus-always-visible</div>
+<h3 id="what-it-does-not-change" tabindex="-1" class="docs-markdown--h3">What it does not change</h3>
+<p class="docs-markdown--p">The setting only changes how focus is displayed. Behaviour that depends on how an element was focused stays as it is: a tooltip or a popover with a hover trigger still only opens on keyboard focus, not when its trigger is clicked.</p>
+<p class="docs-markdown--p">The setting covers the components of this library. Your own components keep their own focus styles.</p>

@@ -4,7 +4,7 @@ import { NX_PRODUCT_TILE_IMPORTS } from '@allianz/ng-aquila/product-tile';
 import { Component } from '@angular/core';
 
 /**
- * @title Product Tile Promotion And Button Position Example
+ * @title Product Tile Promotion Example
  */
 @Component({
   selector: 'product-tile-promotion-example',

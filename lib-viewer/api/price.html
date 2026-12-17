@@ -45,10 +45,10 @@ it follows the surface the price is placed on (see <code>nxSurface</code>).</p>
   
 <tr class="docs-api-properties-row" id="NxPriceComponent.currency">
     <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
-                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>currency</strong> }</span></div><p class="docs-api-property">
             <code>
                 <span class="docs-api-property__name">
-                currency: 
+                currencyInput: 
                 </span>
                  
                 <span class="docs-api-property__type">InputSignal&lt;string&gt;</span>
@@ -56,7 +56,8 @@ it follows the surface the price is placed on (see <code>nxSurface</code>).</p>
         </p>
     </td>
     <td class="docs-api-property-description">
-        <p>The ISO 4217 currency code (e.g., 'USD', 'EUR').</p>
+        <p>The ISO 4217 currency code (e.g., 'USD', 'EUR'). If not provided, uses the currency of
+<code>NX_CURRENCY_DEFAULT_OPTIONS</code>, which is 'USD' by default.</p>
 </td>
 </tr>
   
@@ -215,6 +216,22 @@ size and overrides this input, so that its prices stay consistent.</p>
 </td>
 </tr>
   
+<tr class="docs-api-properties-row" id="NxPriceComponent.currency">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                currency: 
+                </span>
+                 
+                <span class="docs-api-property__type">Signal&lt;any&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Resolved currency: the <code>currency</code> input, otherwise the default currency.</p>
+</td>
+</tr>
+  
 <tr class="docs-api-properties-row" id="NxPriceComponent.formattedPrice">
     <td class="docs-api-properties-name-cell"><p class="docs-api-property">
             <code>
@@ -222,7 +239,7 @@ size and overrides this input, so that its prices stay consistent.</p>
                 formattedPrice: 
                 </span>
                  
-                <span class="docs-api-property__type">Signal&lt;FormattedPrice&gt;</span>
+                <span class="docs-api-property__type">Signal&lt;NxCurrencyParts&gt;</span>
             </code>
         </p>
     </td>

@@ -1,8 +1,6 @@
-import { NxIconComponent } from '@allianz/ng-aquila/icon';
 import { NxListComponent, NxListIconComponent } from '@allianz/ng-aquila/list';
 import { NxPriceComponent } from '@allianz/ng-aquila/price';
 import { NX_PRODUCT_TILE_IMPORTS } from '@allianz/ng-aquila/product-tile';
-import { NxBodyTextComponent } from '@allianz/ng-aquila/text';
 import { Component } from '@angular/core';
 
 /**
@@ -14,8 +12,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./product-tile-feature-status-example.css'],
   standalone: true,
   imports: [
-    NxBodyTextComponent,
-    NxIconComponent,
     NxListComponent,
     NxListIconComponent,
     NxPriceComponent,

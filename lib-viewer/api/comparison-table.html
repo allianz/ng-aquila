@@ -259,10 +259,10 @@ projected <code>nxHeadline</code>'s own <code>size</code>. A pinned header steps
   
 <tr class="docs-api-properties-row" id="NxComparisonTableComponent.responsiveMode">
     <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
-                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>responsiveMode</strong> }</span></div><p class="docs-api-property">
             <code>
                 <span class="docs-api-property__name">
-                responsiveMode: 
+                responsiveModeInput: 
                 </span>
                  
                 <span class="docs-api-property__type">InputSignal&lt;&quot;viewport&quot; | &quot;container&quot;&gt;</span>
@@ -271,6 +271,7 @@ projected <code>nxHeadline</code>'s own <code>size</code>. A pinned header steps
     </td>
     <td class="docs-api-property-description">
         <p>Switches viewType detection between viewport-based and container-based.</p>
+<p>Default: <code>'container'</code> for A1, <code>'viewport'</code> for NDBX.</p>
 </td>
 </tr>
   
@@ -343,6 +344,22 @@ projected <code>nxHeadline</code>'s own <code>size</code>. A pinned header steps
     </td>
     <td class="docs-api-property-description">
         <p>An event that is dispatched each time the view type of the table has changed.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxComparisonTableComponent.responsiveMode">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                responsiveMode: 
+                </span>
+                 
+                <span class="docs-api-property__type">Signal&lt;&quot;viewport&quot; | &quot;container&quot;&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The viewType detection mode in use.</p>
 </td>
 </tr>
  

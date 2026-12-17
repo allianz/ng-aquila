@@ -34,6 +34,7 @@ export class LazyLoadingService implements BaseLazyLoadingService {
             case 'comparison-table': return import('../examples/comparison-table/comparison-table-examples.module').then(m => m.ComparisonExamplesModule);
             case 'context-menu': return import('../examples/context-menu/context-menu-examples.module').then(m => m.ContextExamplesModule);
             case 'copytext': return import('../examples/copytext/copytext-examples.module').then(m => m.CopytextExamplesModule);
+            case 'currency-input': return import('../examples/currency-input/currency-input-examples.module').then(m => m.CurrencyInputExamplesModule);
             case 'data-display': return import('../examples/data-display/data-display-examples.module').then(m => m.DataDisplayExamplesModule);
             case 'datefield': return import('../examples/datefield/datefield-examples.module').then(m => m.DatefieldExamplesModule);
             case 'divider': return import('../examples/divider/divider-examples.module').then(m => m.DividerExamplesModule);
@@ -42,6 +43,7 @@ export class LazyLoadingService implements BaseLazyLoadingService {
             case 'error': return import('../examples/error/error-examples.module').then(m => m.ErrorExamplesModule);
             case 'eyebrow': return import('../examples/eyebrow/eyebrow-examples.module').then(m => m.EyebrowExamplesModule);
             case 'file-uploader': return import('../examples/file-uploader/file-uploader-examples.module').then(m => m.FileExamplesModule);
+            case 'focus': return import('../examples/focus/focus-examples.module').then(m => m.FocusExamplesModule);
             case 'footer': return import('../examples/footer/footer-examples.module').then(m => m.FooterExamplesModule);
             case 'formfield': return import('../examples/formfield/formfield-examples.module').then(m => m.FormfieldExamplesModule);
             case 'grid': return import('../examples/grid/grid-examples.module').then(m => m.GridExamplesModule);

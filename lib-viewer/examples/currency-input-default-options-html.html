@@ -1,0 +1,26 @@
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;toggles&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle</span> [<span class="hljs-attr">ngModel</span>]=<span class="hljs-string">&quot;locale()&quot;</span> (<span class="hljs-attr">ngModelChange</span>)=<span class="hljs-string">&quot;locale.set($event)&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;de-DE&quot;</span>&gt;</span>de-DE<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;en-GB&quot;</span>&gt;</span>en-GB<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;fr-FR&quot;</span>&gt;</span>fr-FR<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle</span>
+    [<span class="hljs-attr">ngModel</span>]=<span class="hljs-string">&quot;currency()&quot;</span>
+    (<span class="hljs-attr">ngModelChange</span>)=<span class="hljs-string">&quot;currency.set($event)&quot;</span>
+  &gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;&quot;</span>&gt;</span>Default (EUR)<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;GBP&quot;</span>&gt;</span>GBP<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;CHF&quot;</span>&gt;</span>CHF<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle-button</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-toggle</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">nx-formfield</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;Monthly contribution&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-currency-input</span>
+    [(<span class="hljs-attr">ngModel</span>)]=<span class="hljs-string">&quot;value&quot;</span>
+    [<span class="hljs-attr">locale</span>]=<span class="hljs-string">&quot;locale()&quot;</span>
+    [<span class="hljs-attr">currency</span>]=<span class="hljs-string">&quot;currency()&quot;</span>
+  /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nx-formfield</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">nx-price</span> [<span class="hljs-attr">value</span>]=<span class="hljs-string">&quot;value ?? 0&quot;</span> [<span class="hljs-attr">locale</span>]=<span class="hljs-string">&quot;locale()&quot;</span> [<span class="hljs-attr">currency</span>]=<span class="hljs-string">&quot;currency()&quot;</span> /&gt;</span>

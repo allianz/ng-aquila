@@ -1,0 +1,57 @@
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxLabelComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/base&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">NxButtonComponent</span>,
+  <span class="hljs-title class_">NxIconButtonComponent</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/button&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxCheckboxComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/checkbox&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-variable constant_">NX_FOCUS_OPTIONS</span>,
+  <span class="hljs-title class_">NxFocusOptions</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/config/focus&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxIconComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/icon&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxLinkComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/link&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">NxRadioComponent</span>,
+  <span class="hljs-title class_">NxRadioGroupComponent</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/radio-button&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NxSwitcherComponent</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/switcher&#x27;</span>;
+<span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">NxToggleButtonComponent</span>,
+  <span class="hljs-title class_">NxToggleButtonGroupComponent</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@allianz/ng-aquila/toggle-button&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Component</span>, inject, signal } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@angular/core&#x27;</span>;
+
+<span class="hljs-comment">/**
+ * <span class="hljs-doctag">@title</span> Focus always visible
+ */</span>
+<span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;focus-always-visible-example&#x27;</span>,
+  <span class="hljs-attr">templateUrl</span>: <span class="hljs-string">&#x27;./focus-always-visible-example.html&#x27;</span>,
+  <span class="hljs-attr">styleUrls</span>: [<span class="hljs-string">&#x27;./focus-always-visible-example.css&#x27;</span>],
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">NxButtonComponent</span>,
+    <span class="hljs-title class_">NxCheckboxComponent</span>,
+    <span class="hljs-title class_">NxIconButtonComponent</span>,
+    <span class="hljs-title class_">NxIconComponent</span>,
+    <span class="hljs-title class_">NxLabelComponent</span>,
+    <span class="hljs-title class_">NxLinkComponent</span>,
+    <span class="hljs-title class_">NxRadioComponent</span>,
+    <span class="hljs-title class_">NxRadioGroupComponent</span>,
+    <span class="hljs-title class_">NxSwitcherComponent</span>,
+    <span class="hljs-title class_">NxToggleButtonComponent</span>,
+    <span class="hljs-title class_">NxToggleButtonGroupComponent</span>,
+  ],
+  <span class="hljs-comment">// Scoped to this example so it can be toggled here; apps use provideNxFocusOptions() instead.</span>
+  <span class="hljs-attr">providers</span>: [
+    {
+      <span class="hljs-attr">provide</span>: <span class="hljs-variable constant_">NX_FOCUS_OPTIONS</span>,
+      <span class="hljs-attr">useFactory</span>: (): <span class="hljs-function"><span class="hljs-params">NxFocusOptions</span> =&gt;</span> ({
+        <span class="hljs-attr">alwaysVisible</span>: <span class="hljs-title function_">inject</span>(<span class="hljs-title class_">FocusAlwaysVisibleExampleComponent</span>).<span class="hljs-property">alwaysVisible</span>,
+      }),
+    },
+  ],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">FocusAlwaysVisibleExampleComponent</span> {
+  <span class="hljs-keyword">readonly</span> alwaysVisible = <span class="hljs-title function_">signal</span>(<span class="hljs-literal">true</span>);
+  <span class="hljs-keyword">readonly</span> interval = <span class="hljs-title function_">signal</span>(<span class="hljs-string">&#x27;monthly&#x27;</span>);
+}

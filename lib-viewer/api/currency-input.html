@@ -1,0 +1,518 @@
+<div class="docs-api"><p class="docs-api-module-import">
+                <code>
+                    <span class="docs-api-module-import__import-span">import </span>
+                    { NxCurrencyInputComponent }
+                    <span class="docs-api-module-import__from-span">from</span>
+                    <span class="docs-api-module-import__path-span">'@allianz/ng-aquila/currency-input'</span>;
+                </code>
+            </p><h3 id="components" class="docs-header-link docs-api-h3">
+        <span header-link="components"></span>
+        Components
+    </h3>
+     <h4 id="NxCurrencyInputComponent" class="docs-header-link docs-api-h4 docs-api-class-name">
+    <span header-link="NxCurrencyInputComponent"></span>
+    <code>NxCurrencyInputComponent</code></h4><p class="docs-api-directive-selectors">
+    <span class="docs-api-class-selector-label ">Selector:</span>
+    
+        <code class="docs-api__selector-container nx-margin-left-2xs">
+            <span class="docs-api-class-selector-name">nx-currency-input</span>
+        </code>
+    
+</p><h5 class="docs-api-method-header">Properties</h5>
+<table class="docs-api-properties-table">
+    <tr class="docs-api-properties-header-row">
+        <th class="docs-api-properties-th">Name</th>
+        <th class="docs-api-properties-th">Description</th>
+    </tr>
+     
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.currency">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>currency</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                currencyInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The ISO 4217 currency code, e.g. 'EUR'. If not provided, uses the currency of
+<code>NX_CURRENCY_DEFAULT_OPTIONS</code>, which is 'USD' by default.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.decimals">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                decimals: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;number, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The number of decimals, an integer from 0 to 100. If not provided, uses the number of
+decimals of the currency, e.g. 2 for EUR and 0 for JPY.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.disabled">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>disabled</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                disabledInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;boolean, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Whether the input is disabled.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.id">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>id</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                idInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;any&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The id of the input element.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.locale">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                locale: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The locale used for formatting, e.g. 'de-DE'. If not provided, uses the application's
+<code>LOCALE_ID</code>.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.placeholder">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>placeholder</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                placeholderInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignal&lt;string&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The placeholder of the input element.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.readonly">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>readonly</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                readonlyInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;boolean, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Whether the input is readonly.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.required">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>required</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                requiredInput: 
+                </span>
+                 
+                <span class="docs-api-property__type">InputSignalWithTransform&lt;boolean, unknown&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Whether an amount is required. Only sets the aria attribute, validation stays with the form.
+If not set, uses whether the form control has <code>Validators.required</code>.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.value">
+    <td class="docs-api-properties-name-cell"><div class="docs-api-input-marker">
+                <span class="docs-api-input__badge">Input{ alias:  <strong>value</strong> }</span></div><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                valueModel: 
+                </span>
+                 
+                <span class="docs-api-property__type">ModelSignal&lt;number&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>The amount. <code>null</code> while the input is empty or the text cannot be read as an amount.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.controlType">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                controlType: 
+                </span>
+                 
+                <span class="docs-api-property__type">&quot;nx-currency-input&quot;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.currency">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                currency: 
+                </span>
+                 
+                <span class="docs-api-property__type">Signal&lt;any&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        <p>Resolved currency: the <code>currency</code> input, otherwise the default currency.</p>
+</td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.disabled">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                disabled: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.elementRef">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                elementRef: 
+                </span>
+                 
+                <span class="docs-api-property__type">ElementRef&lt;HTMLInputElement&gt;</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.empty">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                empty: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.errorState">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                errorState: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.focused">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                focused: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.id">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                id: 
+                </span>
+                 
+                <span class="docs-api-property__type">string</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.ngControl">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                ngControl: 
+                </span>
+                 
+                <span class="docs-api-property__type">NgControl</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.placeholder">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                placeholder: 
+                </span>
+                 
+                <span class="docs-api-property__type">string</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.readonly">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                readonly: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.required">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                required: 
+                </span>
+                 
+                <span class="docs-api-property__type">boolean</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.shouldLabelFloat">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                shouldLabelFloat: 
+                </span>
+                 
+                <span class="docs-api-property__type">true</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.stateChanges">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                stateChanges: 
+                </span>
+                 
+                <span class="docs-api-property__type">any</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+  
+<tr class="docs-api-properties-row" id="NxCurrencyInputComponent.value">
+    <td class="docs-api-properties-name-cell"><p class="docs-api-property">
+            <code>
+                <span class="docs-api-property__name">
+                value: 
+                </span>
+                 
+                <span class="docs-api-property__type">number</span>
+            </code>
+        </p>
+    </td>
+    <td class="docs-api-property-description">
+        </td>
+</tr>
+ 
+</table>
+
+<h5 class="docs-api-method-header">Methods</h5>
+ <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">focus(
+                            options?:  
+                                <span class="docs-api-property__type">
+                                    FocusOptions
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"><p>Focuses the input element.</p>
+</div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                options<span class="docs-api-method-parameter-optional-marker">?</span>:
+                <span class="docs-api-method-parameter-type">FocusOptions</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">onContainerClick()</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">setAriaLabel(
+                            value:  
+                                <span class="docs-api-property__type">
+                                    string
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                value:
+                <span class="docs-api-method-parameter-type">string</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">setDescribedByIds(
+                            ids:  
+                                <span class="docs-api-property__type">
+                                    string[]
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                ids:
+                <span class="docs-api-method-parameter-type">string[]</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">setReadonly(
+                            value:  
+                                <span class="docs-api-property__type">
+                                    boolean
+                                </span>
+                        )</span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div><div class="docs-api-method-params">
+        <p class="docs-api-method-param-title">Parameters:</p>
+        
+        <div class="docs-api-parameter-container">
+            <code class="docs-api-parameter-name">
+                value:
+                <span class="docs-api-method-parameter-type">boolean</span>
+            </code>
+        </div>
+        
+    </div></div>
+  <div class="docs-api-method-card">
+    <div class="docs-api-method-card-header">
+        <code>
+            <span class="docs-api-method-name">validate(): <span class="docs-api-method-returns-type">ValidationErrors | null</span></span>
+        </code>
+    </div>
+    <div class="docs-api-method-description"></div></div>
+ 
+ </div>

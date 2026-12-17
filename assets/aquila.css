@@ -894,6 +894,12 @@ body,
   --clickable-card-active-background-color: var(--ui-03);
   --clickable-card-active-border-color: var(--card-border-hover-color);
   --clickable-card-disabled-border-color: var(--negative-01);
+  --card-disabled-background-color: var(--card-background-color);
+  --card-elevated-background-color: var(--card-background-color);
+  --card-elevated-hover-background-color: var(--clickable-card-hover-background-color);
+  --card-elevated-active-background-color: var(--clickable-card-active-background-color);
+  --card-elevated-disabled-background-color: var(--card-disabled-background-color);
+  --card-elevated-disabled-border-color: var(--clickable-card-disabled-border-color);
   --card-highlight-text-color: var(--text-01);
   --card-highlight-background-color: var(--ui-03);
   --card-highlight-padding: 0 23px;
@@ -3322,6 +3328,7 @@ body,
   --licence-plate-prefix-font-weight: var(--paragraph-03-font-weight);
   --licence-plate-prefix-letter-spacing: var(--paragraph-03-letter-spacing);
   --licence-plate-season-divider-size: 1px;
+  --licence-plate-season-gap: 0;
   --licence-plate-season-font-size: var(--paragraph-05-font-size);
   --licence-plate-season-line-height: 0.875rem;
   --licence-plate-season-font-weight: var(--paragraph-05-font-weight);

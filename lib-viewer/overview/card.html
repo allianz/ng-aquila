@@ -32,6 +32,10 @@ you can use <code>nx-selectable-card-group</code> to group the cards, and they w
 <div nx-docs-example="selectable-card-reactive" config="{}">exampleID: selectable-card-reactive</div>
 <h4 id="dynamically-adding-and-removing-cards" tabindex="-1" class="docs-markdown--h4">Dynamically adding and removing cards</h4>
 <div nx-docs-example="selectable-card-dynamic" config="{}">exampleID: selectable-card-dynamic</div>
+<h4 id="accessibility" tabindex="-1" class="docs-markdown--h4">Accessibility</h4>
+<p class="docs-markdown--p">By default, screen readers read the whole card content as the name of the selectable card.
+If the card contains a title and a description, use <code>ariaLabelledBy</code> to point to the title and <code>ariaDescribedBy</code> to point to the description.
+If the card has no label text, use <code>ariaLabel</code> instead.</p>
 <h3 id="clickable-card" tabindex="-1" class="docs-markdown--h3">Clickable Card</h3>
 <p class="docs-markdown--p">With <code>clickable=&quot;true&quot;</code> and <code>nxCardMainLink</code> you can make the whole card clickable.
 Use <code>nxCardMainLink</code> on an <code>&lt;a&gt;</code> element as the main clickable action of the card.

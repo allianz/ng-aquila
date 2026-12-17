@@ -1,0 +1,19 @@
+<nx-formfield label="Insured amount">
+  <nx-currency-input
+    [formField]="amountForm.amount"
+    currency="EUR"
+    locale="de-DE"
+  />
+  <span nxFormfieldHint>At least 100,00 €</span>
+  <nx-error nxFormfieldError>
+    @if (hasError(parseError)) {
+      Please enter an amount, e.g. 1.234,56.
+    } @else if (hasError('required')) {
+      Please enter the insured amount.
+    } @else if (hasError('min')) {
+      The insured amount must be at least 100,00 €.
+    }
+  </nx-error>
+</nx-formfield>
+
+<p>Model value: {{ model().amount | json }}</p>

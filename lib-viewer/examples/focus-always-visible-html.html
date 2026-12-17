@@ -1,0 +1,37 @@
+<span class="hljs-tag">&lt;<span class="hljs-name">nx-switcher</span>
+  <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;nx-margin-bottom-m&quot;</span>
+  [<span class="hljs-attr">checked</span>]=<span class="hljs-string">&quot;alwaysVisible()&quot;</span>
+  (<span class="hljs-attr">checkedChange</span>)=<span class="hljs-string">&quot;alwaysVisible.set($event)&quot;</span>
+&gt;</span>
+  Always show focus
+<span class="hljs-tag">&lt;/<span class="hljs-name">nx-switcher</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;nx-margin-bottom-m&quot;</span>&gt;</span>Click the components below with the mouse.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;focus-example__row&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">nxButton</span>=<span class="hljs-string">&quot;primary small&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Primary<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">nxButton</span>=<span class="hljs-string">&quot;secondary small&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Secondary<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">nxIconButton</span>=<span class="hljs-string">&quot;tertiary small&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Send mail&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-icon</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;mail-o&quot;</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">nx-icon</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-link</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> (<span class="hljs-attr">click</span>)=<span class="hljs-string">&quot;$event.preventDefault()&quot;</span>&gt;</span>Link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">nx-link</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;focus-example__row&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-checkbox</span>&gt;</span>Checkbox<span class="hljs-tag">&lt;/<span class="hljs-name">nx-checkbox</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-switcher</span>&gt;</span>Switcher<span class="hljs-tag">&lt;/<span class="hljs-name">nx-switcher</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">nx-radio-group</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;nx-margin-bottom-m&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-label</span>&gt;</span>Radio buttons<span class="hljs-tag">&lt;/<span class="hljs-name">nx-label</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;focus-example__row&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;a&quot;</span>&gt;</span>Option A<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nx-radio</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;b&quot;</span>&gt;</span>Option B<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nx-radio-group</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">nx-toggle-button-group</span> [(<span class="hljs-attr">value</span>)]=<span class="hljs-string">&quot;interval&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-label</span>&gt;</span>Toggle buttons<span class="hljs-tag">&lt;/<span class="hljs-name">nx-label</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;monthly&quot;</span>&gt;</span>Monthly<span class="hljs-tag">&lt;/<span class="hljs-name">nx-toggle-button</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">nx-toggle-button</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;yearly&quot;</span>&gt;</span>Yearly<span class="hljs-tag">&lt;/<span class="hljs-name">nx-toggle-button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nx-toggle-button-group</span>&gt;</span>

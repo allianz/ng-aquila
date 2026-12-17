@@ -28,6 +28,7 @@ Each topic's documentation is at: https://allianz.github.io/ng-aquila/documentat
 - accessibility
 - config
 - error-handling
+- focus
 - layout
 - patterns
 - rtl
@@ -54,6 +55,7 @@ Each component's documentation is at: https://allianz.github.io/ng-aquila/docume
 - comparison-table: Product/feature comparison tables
 - context-menu: Right-click or trigger-based context menus
 - copytext: Body text with consistent typography
+- currency-input: Input for amounts of money with locale-aware formatting
 - data-display: Key-value data display pairs
 - datefield: Date input with datepicker
 - divider: Horizontal divider line

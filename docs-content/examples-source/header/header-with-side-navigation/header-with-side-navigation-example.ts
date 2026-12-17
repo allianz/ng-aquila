@@ -13,7 +13,6 @@ import {
   NxHeaderRowDirective,
 } from '@allianz/ng-aquila/header';
 import { NxIconComponent } from '@allianz/ng-aquila/icon';
-import { NxLinkComponent } from '@allianz/ng-aquila/link';
 import { NxSidebarComponent } from '@allianz/ng-aquila/sidebar';
 import { NxBreakpoints, NxViewportService } from '@allianz/ng-aquila/utils';
 import { NgClass } from '@angular/common';
@@ -48,7 +47,6 @@ interface ActionItem {
     NxHeaderComponent,
     NxHeaderBrandDirective,
     NxHeaderRowDirective,
-    NxLinkComponent,
     NxHeaderNavigationComponent,
     NxHeaderNavigationItemDirective,
     NxHeaderLinkComponent,

@@ -2,7 +2,11 @@
 <p class="docs-markdown--p">The Price component displays formatted prices with proper localization and currency formatting. It automatically handles different currency symbols, decimal separators, and thousand separators based on the provided locale using the <code>Intl.NumberFormat</code> API.</p>
 <div nx-docs-example="price-basic" config="{}">exampleID: price-basic</div>
 <h3 id="localization" tabindex="-1" class="docs-markdown--h3">Localization</h3>
-<p class="docs-markdown--p">The component automatically formats prices according to the specified locale (defaults to the application's <code>LOCALE_ID</code>) and currency (defaults to <code>USD</code>).</p>
+<p class="docs-markdown--p">The component automatically formats prices according to the specified locale and currency. Without a <code>locale</code> input it uses the application's <code>LOCALE_ID</code>. Without a <code>currency</code> input it uses the currency of <code>NX_CURRENCY_DEFAULT_OPTIONS</code>, which is <code>USD</code> by default.</p>
+<p class="docs-markdown--p">Provide <code>NX_CURRENCY_DEFAULT_OPTIONS</code> from <code>@allianz/ng-aquila/utils</code> to set the currency for the whole application:</p>
+<pre><code class="language-ts"><span class="hljs-attr">providers</span>: [{ <span class="hljs-attr">provide</span>: <span class="hljs-variable constant_">NX_CURRENCY_DEFAULT_OPTIONS</span>, <span class="hljs-attr">useValue</span>: { <span class="hljs-attr">currency</span>: <span class="hljs-string">&#x27;EUR&#x27;</span> } }];
+</code></pre>
+<p class="docs-markdown--p">To read the default currency in your own code, use <code>inject(NX_CURRENCY_DEFAULT_OPTIONS).currency</code>. The options are shared with the <a href="./documentation/currency-input/overview">currency input</a>.</p>
 <p class="docs-markdown--p"><strong>Examples:</strong></p>
 <ul class="docs-markdown--ul">
 <li class="docs-markdown--li"><code>en-US</code> with <code>USD</code>: $99.99</li>
@@ -36,13 +40,8 @@
 <p class="docs-markdown--p">Use the <code>inverse</code> input to apply inverse styling, suitable for dark backgrounds.</p>
 <div nx-docs-example="price-inverse" config="{}">exampleID: price-inverse</div>
 <h3 id="color-scheme" tabindex="-1" class="docs-markdown--h3">Color scheme</h3>
-<p class="docs-markdown--p">The price supports the <code>colorScheme</code> input, which takes <code>default</code> or
-<code>on-accent-attention</code> for use on an accent-colored surface. When not set, it follows
-the surface the price is placed on (see <code>nxSurface</code>).</p>
+<p class="docs-markdown--p">The price supports the <code>colorScheme</code> input, which takes <code>default</code> or <code>on-accent-attention</code> for use on an accent-colored surface. When not set, it follows the surface the price is placed on (see <code>nxSurface</code>).</p>
 <div nx-docs-example="price-accent-attention" config="{}">exampleID: price-accent-attention</div>
 <h3 id="imposing-size-from-a-wrapper" tabindex="-1" class="docs-markdown--h3">Imposing size from a wrapper</h3>
-<p class="docs-markdown--p">A wrapping component (e.g. a card grid or a comparison table header) can provide
-<code>NX_PRICE_CONTEXT</code> to own the size of every <code>nx-price</code> rendered beneath it, overriding
-the consumer's <code>size</code> input. This keeps prices visually consistent across all usages of
-that wrapper, even if each usage sets a different <code>size</code>.</p>
+<p class="docs-markdown--p">A wrapping component (e.g. a card grid or a comparison table header) can provide <code>NX_PRICE_CONTEXT</code> to own the size of every <code>nx-price</code> rendered beneath it, overriding the consumer's <code>size</code> input. This keeps prices visually consistent across all usages of that wrapper, even if each usage sets a different <code>size</code>.</p>
 <div nx-docs-example="price-context" config="{}">exampleID: price-context</div>
