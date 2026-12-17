@@ -1320,6 +1320,25 @@ describe('NxMultiSelectComponent', () => {
       expect(multiSelectInstance.value).toEqual(['Cherry']);
     }));
 
+    it('does not warn when the options and the model are replaced together', fakeAsync(() => {
+      complexInstance.selectValue = 'id';
+      complexInstance.model = [1];
+      fixture.detectChanges();
+      tick();
+      const warn = vi.spyOn(console, 'warn');
+
+      complexInstance.options = [
+        { label: 'Banana', otherLabel: 'B', id: 4 },
+        { label: 'Kiwi', otherLabel: 'K', id: 5 },
+      ];
+      complexInstance.model = [5];
+      fixture.detectChanges();
+      tick();
+
+      expect(multiSelectInstance.value).toEqual([5]);
+      expect(warn).not.toHaveBeenCalled();
+    }));
+
     it('warns about a value without an option and selects the others', fakeAsync(() => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
       complexInstance.selectValue = 'id';

@@ -425,7 +425,8 @@ export class NxMultiSelectComponent<S, T>
    */
   @Input() set options(value: S[]) {
     this._rawOptions.set(value);
-    this.writeValue(this.ngControl?.value);
+    // Read the control when the write runs: `ngModel` sets it a microtask after its own input changes.
+    this._writeValueDeferred(() => this.ngControl?.value);
     if (this._isOpen) {
       const highlight = this._getHighlight();
       this._updateListItems(this._filterValue);
@@ -1071,7 +1072,12 @@ export class NxMultiSelectComponent<S, T>
   }
 
   writeValue(value: T[]): void {
+    this._writeValueDeferred(() => value);
+  }
+
+  private _writeValueDeferred(readValue: () => T[] | null | undefined): void {
     setTimeout(() => {
+      const value = readValue();
       this.selectedItems.clear();
 
       if (Array.isArray(value)) {
