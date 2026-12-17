@@ -8,6 +8,7 @@
         class="nxv-nav__item"
         [routerLink]="node.link"
         routerLinkActive="is-selected"
+        [routerLinkActiveOptions]="node.exact ? _exactMatch : { exact: false }"
         ariaCurrentWhenActive="page"
         queryParamsHandling="preserve"
         >{{ node.label }}</a

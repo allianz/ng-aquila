@@ -16,7 +16,7 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { NxvDocsNavigationService } from '../../../service/docs-navigation.service';
 
@@ -26,6 +26,8 @@ interface NavNode extends NxTreeNode {
   sectionId?: string;
   /** Page link, only set on pages. */
   link?: string;
+  /** Only active on its exact path, see `NxvNavSection.overview`. */
+  exact?: boolean;
   count?: number;
   children?: NavNode[];
 }
@@ -34,6 +36,7 @@ interface FlatNavNode extends NxFlatTreeNode {
   label: string;
   sectionId?: string;
   link?: string;
+  exact?: boolean;
   count?: number;
 }
 
@@ -59,6 +62,13 @@ export class NavigationComponent {
   // The flattener creates new nodes on every data change, so expansion is kept by section id.
   private readonly _expandedSections = new Set<string>();
 
+  protected readonly _exactMatch: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored',
+  };
+
   protected readonly _isSection = (_: number, node: FlatNavNode) => node.expandable;
   protected readonly _trackBy = (_: number, node: FlatNavNode) => node.sectionId ?? node.link;
 
@@ -76,7 +86,10 @@ export class NavigationComponent {
           label: section.label,
           sectionId: section.id,
           count: section.items.length,
-          children: section.items.map((item) => ({ label: item.label, link: item.link })),
+          children: [
+            ...(section.overview ? [{ ...section.overview, exact: true }] : []),
+            ...section.items.map((item) => ({ label: item.label, link: item.link })),
+          ],
         }));
         const expanded = this._treeControl.dataNodes.filter(
           (node) => node.sectionId && this._expandedSections.has(node.sectionId),

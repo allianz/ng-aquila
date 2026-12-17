@@ -14,12 +14,15 @@ export interface NxvNavItem {
 export interface NxvNavSection {
   id: string;
   label: string;
+  /** Shown before `items` and not counted with them; only active on its exact path. */
+  overview?: NxvNavItem;
   items: NxvNavItem[];
 }
 
 interface SectionDefinition {
   id: string;
   label: string;
+  overview?: NxvNavItem;
   guideCategory?: string;
   componentCategories?: string[];
 }
@@ -27,7 +30,12 @@ interface SectionDefinition {
 const SECTIONS: SectionDefinition[] = [
   { id: 'get-started', label: 'Get started', guideCategory: 'get-started' },
   { id: 'concepts', label: 'Concepts', componentCategories: ['general'] },
-  { id: 'components', label: 'Components', componentCategories: ['components'] },
+  {
+    id: 'components',
+    label: 'Components',
+    overview: { label: 'Overview', link: '/documentation' },
+    componentCategories: ['components'],
+  },
   { id: 'utilities', label: 'Utilities', componentCategories: ['utilities', 'third-party'] },
   { id: 'resources', label: 'Resources', guideCategory: 'resources' },
 ];
@@ -65,7 +73,7 @@ export class NxvDocsNavigationService {
     const { components, guides } = this._manifest();
     const knownCategories = new Set(SECTIONS.flatMap((s) => s.componentCategories ?? []));
 
-    const sections = SECTIONS.map((definition) => {
+    const sections = SECTIONS.map((definition): NxvNavSection => {
       const items: NxvNavItem[] = definition.guideCategory
         ? guides
             .filter((g) => (g.category ?? DEFAULT_GUIDE_CATEGORY) === definition.guideCategory)
@@ -75,7 +83,7 @@ export class NxvDocsNavigationService {
             .filter((c) => definition.componentCategories!.includes(c.category.toLowerCase()))
             .map((c) => ({ label: c.title, link: `/documentation/${c.id}` }))
             .sort(byLabel);
-      return { id: definition.id, label: definition.label, items };
+      return { id: definition.id, label: definition.label, overview: definition.overview, items };
     });
 
     // Categories without a section of their own still have to be reachable.
@@ -99,6 +107,9 @@ export class NxvDocsNavigationService {
   readonly active = computed<{ section: NxvNavSection; item: NxvNavItem } | null>(() => {
     const path = this._path();
     for (const section of this.sections()) {
+      if (section.overview?.link === path) {
+        return { section, item: section.overview };
+      }
       const item = section.items.find((i) => isActiveLink(path, i.link));
       if (item) {
         return { section, item };
