@@ -9,8 +9,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
+  effect,
   ElementRef,
   Inject,
+  provideZonelessChangeDetection,
+  signal,
   Type,
   ViewChild,
   ViewEncapsulation,
@@ -443,6 +446,42 @@ describe('NxAutocompleteComponent:', () => {
   });
 });
 
+describe('NxAutocompleteComponent without zone.js', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+  });
+
+  it('floats the formfield label after a value is written during change detection', async () => {
+    const fixture = TestBed.createComponent(ZonelessFormfieldAutocompleteComponent);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const formfield = fixture.nativeElement.querySelector('nx-formfield');
+    expect(formfield).not.toHaveClass('is-floating');
+
+    // Effects run inside a change detection pass, so the trigger's deferred write lands after it.
+    fixture.componentInstance.address.set('Main Street 1');
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('input').value).toBe('Main Street 1');
+    expect(formfield).toHaveClass('is-floating');
+    expect(formfield).toHaveClass('is-filled');
+  });
+
+  it('marks a bare input as filled after a value is written during change detection', async () => {
+    const fixture = TestBed.createComponent(ZonelessBareInputAutocompleteComponent);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const input = fixture.nativeElement.querySelector('input');
+    expect(input).not.toHaveClass('is-filled');
+
+    fixture.componentInstance.address.set('Main Street 1');
+    await fixture.whenStable();
+
+    expect(input.value).toBe('Main Street 1');
+    expect(input).toHaveClass('is-filled');
+  });
+});
+
 const DATA = ['A', 'AA', 'B', 'C'];
 
 const COMPLEX_DATA = [
@@ -744,3 +783,34 @@ function isVisible(el: any) {
   }
   return el.offsetWidth > 0 || el.offsetHeight > 0;
 }
+
+@Component({
+  selector: 'test-zoneless-formfield-autocomplete',
+  template: `
+    <nx-formfield label="Location">
+      <input nxInput [formControl]="control" [nxAutocomplete]="auto" />
+    </nx-formfield>
+    <nx-autocomplete #auto></nx-autocomplete>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NxAutocompleteModule, NxInputModule, ReactiveFormsModule],
+})
+class ZonelessFormfieldAutocompleteComponent {
+  readonly control = new FormControl('');
+  readonly address = signal('');
+
+  constructor() {
+    effect(() => this.control.setValue(this.address()));
+  }
+}
+
+@Component({
+  selector: 'test-zoneless-bare-input-autocomplete',
+  template: `
+    <input nxInput [formControl]="control" [nxAutocomplete]="auto" />
+    <nx-autocomplete #auto></nx-autocomplete>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NxAutocompleteModule, NxInputModule, ReactiveFormsModule],
+})
+class ZonelessBareInputAutocompleteComponent extends ZonelessFormfieldAutocompleteComponent {}

@@ -236,6 +236,20 @@ describe('NxInputDirective', () => {
       tick();
       expect(fixture.componentInstance.inputInstance.stateChanges.next).toHaveBeenCalled();
     }));
+
+    it('emits stateChanges once when the value is set programmatically', () => {
+      createTestComponent(BasicInputWithFormControl);
+      const spy = vi.fn();
+      const subscription = inputInstance.stateChanges.subscribe(spy);
+
+      inputInstance.value = 'value';
+      expect(spy).toHaveBeenCalledTimes(1);
+      fixture.detectChanges();
+
+      expect(nativeElement.value).toBe('value');
+      expect(spy).toHaveBeenCalledTimes(1);
+      subscription.unsubscribe();
+    });
   });
 
   describe('placeholder', () => {

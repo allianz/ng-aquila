@@ -687,6 +687,7 @@ export class NxAutocompleteTriggerDirective
     } else {
       this._element.nativeElement.value = inputValue;
     }
+    this._cdr.markForCheck();
   }
 
   /**

@@ -123,6 +123,8 @@ export class NxInputDirective
   @Input() set value(value: any) {
     if (value !== this.value) {
       this._inputValueAccessor.value = value;
+      // Records the value as well as emitting, so the next `ngDoCheck` does not report it a second time.
+      this._dirtyCheckNativeValue();
     }
   }
   get value(): any {
