@@ -1,4 +1,7 @@
 @use '../../shared-styles/index' as *;
+@use '../dropdown-panel-mixins' as panel;
+
+@include panel.panel-keyframes;
 
 :host {
   display: block;

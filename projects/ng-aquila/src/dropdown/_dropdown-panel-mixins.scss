@@ -1,0 +1,26 @@
+// A mixin rather than top-level rules: a partial's top-level CSS is emitted into every stylesheet that loads it.
+@mixin panel-keyframes {
+  @keyframes nx-dropdown-fly-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes nx-dropdown-fly-out {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
