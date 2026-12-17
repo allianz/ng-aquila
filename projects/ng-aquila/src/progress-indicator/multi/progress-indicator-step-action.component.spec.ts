@@ -19,7 +19,18 @@ describe('NxProgressIndicatorStepActionComponent', () => {
   let stepElement: DebugElement;
 
   function createTestComponent(template: string) {
-    TestBed.overrideComponent(TestComponent, { set: { template } });
+    TestBed.overrideComponent(TestComponent, {
+      set: {
+        template,
+        imports: [
+          CommonModule,
+          NxMultiProgressStepComponent,
+          NxMultiProgressIndicatorComponent,
+          NxProgressIndicatorStepActionComponent,
+          RouterLink,
+        ],
+      },
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
     stepElement = fixture.debugElement.query(By.css('nx-multi-progress-step'));
@@ -266,13 +277,6 @@ describe('NxProgressIndicatorStepActionComponent', () => {
 @Component({
   selector: 'test-progress-indicator-step-action',
   template: '',
-  imports: [
-    CommonModule,
-    NxMultiProgressStepComponent,
-    NxMultiProgressIndicatorComponent,
-    NxProgressIndicatorStepActionComponent,
-    RouterLink,
-  ],
 })
 class TestComponent {
   isCurrent = true;

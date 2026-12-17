@@ -170,6 +170,7 @@ describe('NxIconComponent', () => {
       }));
 
       it('should throw an error when using untrusted HTML', () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {});
         expect(() => {
           iconRegistry.addSvgIconLiteral(
             'custom-icon-name',

@@ -140,12 +140,16 @@ describe('NxPlainButtonComponent', () => {
 
   describe('danger', () => {
     it('displays a danger button', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
       createTestComponent(ButtonTest);
       fixture.componentInstance.classNames = 'danger';
       testInstance.critical = true;
 
       fixture.detectChanges();
       expect(buttonElement).toHaveClass('nx-plain-button--danger');
+      expect(warn).toHaveBeenCalledWith(
+        'The danger property has been removed from the plain button component, Use critical instead',
+      );
 
       testInstance.critical = false;
       fixture.detectChanges();

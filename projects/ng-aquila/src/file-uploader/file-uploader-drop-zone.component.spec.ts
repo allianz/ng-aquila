@@ -34,7 +34,6 @@ abstract class FileUploaderTest {
   queueList!: null | FileItem[];
   required = false;
   multiple = false;
-  disabled = false;
   maxFileSize!: number;
 }
 
@@ -109,7 +108,7 @@ describe('NxFileUploaderComponent', () => {
 
     it('should not emit the dropped files when disabled', () => {
       createTestComponent(DropZoneFileUpload);
-      testInstance.disabled = true;
+      testInstance.form.controls['documents'].disable();
       fixture.detectChanges();
       vi.spyOn(dropZone.fileDropped, 'emit').mockReturnValue(undefined);
       const file = new File([''], 'fake-file.jpg');
@@ -129,12 +128,7 @@ describe('NxFileUploaderComponent', () => {
   selector: 'test-drop-zone-file-upload',
   template: `
     <form [formGroup]="form">
-      <nx-file-uploader
-        formControlName="documents"
-        [required]="required"
-        [disabled]="disabled"
-        multiple
-      >
+      <nx-file-uploader formControlName="documents" [required]="required" multiple>
         <nx-label size="small">Required file to upload</nx-label>
         <span nxFileUploadHint>maximum Filesize 2MB</span>
         <nx-file-uploader-drop-zone class="nx-margin-bottom-m">
@@ -174,7 +168,6 @@ class DropZoneFileUpload extends FileUploaderTest {
   fb;
   required: any;
   queueList: any;
-  disabled: any;
 
   constructor() {
     super();

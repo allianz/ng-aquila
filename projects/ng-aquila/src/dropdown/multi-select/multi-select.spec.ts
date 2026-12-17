@@ -36,6 +36,7 @@ import {
   createEnvironmentInjector,
   Directive,
   EnvironmentInjector,
+  Injectable,
   NgZone,
   signal,
   Type,
@@ -57,6 +58,7 @@ import { NxDropdownModule } from '../dropdown.module';
 import { NxMultiSelectComponent, NxMultiSelectFilterFn } from './multi-select.component';
 import { MultiSelectOptionHarness } from './multi-select-option.test-utils';
 
+@Injectable()
 class CustomIntl extends NxDropdownIntl {
   selectAll = 'Test select all';
   clearAll = 'Test clear all';

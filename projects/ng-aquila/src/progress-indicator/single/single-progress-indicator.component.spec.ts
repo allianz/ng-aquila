@@ -10,7 +10,9 @@ describe('NxSingleProgressIndicatorComponent', () => {
   let indicatorElement: DebugElement;
 
   function createTestComponent(template: string) {
-    TestBed.overrideComponent(TestComponent, { set: { template } });
+    TestBed.overrideComponent(TestComponent, {
+      set: { template, imports: [NxSingleProgressIndicatorComponent] },
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
     indicatorElement = fixture.debugElement.query(By.css('nx-single-progress-indicator'));
@@ -224,7 +226,6 @@ describe('NxSingleProgressIndicatorComponent', () => {
 @Component({
   selector: 'test-single-progress-indicator',
   template: '',
-  imports: [NxSingleProgressIndicatorComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestComponent {

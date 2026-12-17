@@ -1537,6 +1537,8 @@ describe('NxVirtualFor', () => {
     });
 
     it('measures the rendered content of items rendered by scrolling without zone.js', async () => {
+      // NG0914: the rest of the suite needs zone.js, so it stays loaded.
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
       TestBed.configureTestingModule({
         imports: [ControlFlowRootTestComponent],
         providers: [provideZonelessChangeDetection()],

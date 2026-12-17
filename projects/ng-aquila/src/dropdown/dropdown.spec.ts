@@ -1816,7 +1816,8 @@ describe('NxDropdownComponent', () => {
     it('should not pass the null reset value to compareWith when the items are replaced', fakeAsync(() => {
       createTestComponent(DynamicDropdownComponent);
       const dynamicInstance = testInstance as DynamicDropdownComponent;
-      dynamicInstance.compareWith = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+      dynamicInstance.compareWith = (a: string, b: string | null) =>
+        a.toLowerCase() === b?.toLowerCase();
       dynamicInstance.items = [{ value: 'BMW' }, { value: null, label: 'None' }];
       dynamicInstance.selected = '';
       fixture.detectChanges();
@@ -3629,7 +3630,7 @@ class CustomClosedLabelComponent extends DropdownTest {
     [panelMinWidth]="panelMinWidth"
     [compareWith]="compareWith"
   >
-    @for (item of items; track item) {
+    @for (item of items; track trackItem(item)) {
       <nx-dropdown-item [value]="item.value">{{ item.label }}</nx-dropdown-item>
     }
   </nx-dropdown>`,
@@ -3638,6 +3639,8 @@ class CustomClosedLabelComponent extends DropdownTest {
 })
 class DynamicDropdownComponent extends DropdownTest {
   compareWith?: NxDropdownCompareWithFn;
+  // Replacing `items` has to re-create the options; `track item` would do the same but logs NG0956.
+  trackItem = (item: DropdownTestItem) => item;
 }
 
 @Component({

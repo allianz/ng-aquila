@@ -22,6 +22,17 @@ describe('NxPageSearchComponent', () => {
     testInstance = fixture.componentInstance;
   }
 
+  beforeEach(() => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  it('warns that it is deprecated', () => {
+    createTestComponent(PageSearchSimpleComponent);
+    expect(console.warn).toHaveBeenCalledWith(
+      'The page search component is deprecated and will be deleted in v23. Please use nxInput or nxAutocomplete inside an nx-formfield instead.',
+    );
+  });
+
   it('should project the content', fakeAsync(() => {
     createTestComponent(PageSearchSimpleComponent);
     const input = fixture.nativeElement.querySelector('input');

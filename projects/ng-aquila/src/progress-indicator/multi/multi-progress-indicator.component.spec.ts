@@ -11,7 +11,9 @@ describe('NxMultiProgressIndicatorComponent', () => {
   let stepElements: DebugElement[];
 
   function createTestComponent(template: string) {
-    TestBed.overrideComponent(TestComponent, { set: { template } });
+    TestBed.overrideComponent(TestComponent, {
+      set: { template, imports: [NxMultiProgressIndicatorComponent, NxMultiProgressStepComponent] },
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
     listElement = fixture.debugElement.query(By.css('nx-multi-progress-indicator'));
@@ -424,7 +426,6 @@ describe('NxMultiProgressIndicatorComponent', () => {
 @Component({
   selector: 'test-multi-progress-indicator',
   template: '',
-  imports: [NxMultiProgressIndicatorComponent, NxMultiProgressStepComponent],
 })
 class TestComponent {
   showExtraStep = false;

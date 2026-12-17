@@ -1,6 +1,6 @@
 import { NxErrorComponent } from '@allianz/ng-aquila/base';
 import { ErrorStateMatcher } from '@allianz/ng-aquila/utils';
-import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injectable, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { AbstractControl, FormGroupDirective, NgControl, NgForm } from '@angular/forms';
 import { disabled, form, FormField, readonly, required, submit } from '@angular/forms/signals';
@@ -80,6 +80,7 @@ class ShowOnDirtyErrorStateMatcher implements ErrorStateMatcher {
   }
 }
 
+@Injectable()
 class RecordingErrorStateMatcher extends ErrorStateMatcher {
   control: AbstractControl | NgControl | null = null;
 

@@ -403,7 +403,7 @@ describe('NxDropdownComponent with options', () => {
 
     it('uses compareWith to find the re-created option', fakeAsync(() => {
       const testInstance = create(WholeObjectDropdown);
-      testInstance.compareWith = (a: Car, b: Car) => a.id === b.id;
+      testInstance.compareWith = (a: Car, b: Car | undefined) => a.id === b?.id;
       fixture.detectChanges();
       open();
       dispatchKeyboardEvent(query('.nx-dropdown__panel')[0], 'keydown', DOWN_ARROW);

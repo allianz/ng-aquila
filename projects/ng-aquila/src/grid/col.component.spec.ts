@@ -236,9 +236,13 @@ describe('NxColDirective', () => {
   });
 
   it('should not fail when no nxLayout is present', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(() => {
       createTestComponent(ColWithoutLayout);
     }).not.toThrow();
+    expect(warn).toHaveBeenCalledWith(
+      'NxRowComponent: missing NxLayoutComponent in the parent component hierarchy. Please add a <div nxLayout> element around the rows. This might become an error in the future.',
+    );
   });
 
   describe('dynamic inputs', () => {

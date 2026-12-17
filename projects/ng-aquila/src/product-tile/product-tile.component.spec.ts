@@ -18,16 +18,6 @@ import {
 import { NxProductTileGroupComponent } from './product-tile-group.component';
 import { NxProductTileSelectButton } from './product-tile-select-button.component';
 
-const CONTENT_DIRECTIVES = [
-  NxProductTileSelectButton,
-  NxProductTileEyebrowDirective,
-  NxProductTileHeaderContentDirective,
-  NxProductTilePriceDirective,
-  NxProductTileSecondaryActionDirective,
-  NxProductTileSublineDirective,
-  NxProductTileTitleDirective,
-];
-
 @Component({
   selector: 'test-single-product-tile',
   template: `<nx-product-tile-group>
@@ -59,7 +49,12 @@ const CONTENT_DIRECTIVES = [
     NxProductTileComponent,
     NxProductTileGroupComponent,
     NxPriceComponent,
-    ...CONTENT_DIRECTIVES,
+    NxProductTileEyebrowDirective,
+    NxProductTileTitleDirective,
+    NxProductTileSublineDirective,
+    NxProductTilePriceDirective,
+    NxProductTileSelectButton,
+    NxProductTileSecondaryActionDirective,
   ],
 })
 class SingleProductTileComponent {
@@ -96,7 +91,9 @@ class SingleProductTileComponent {
     NxProductTileComponent,
     NxProductTileGroupComponent,
     NxPriceComponent,
-    ...CONTENT_DIRECTIVES,
+    NxProductTileHeaderContentDirective,
+    NxProductTileTitleDirective,
+    NxProductTilePriceDirective,
   ],
 })
 class CustomHeaderProductTileComponent {
@@ -115,7 +112,12 @@ class CustomHeaderProductTileComponent {
     }
   </nx-product-tile-group>`,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NxProductTileComponent, NxProductTileGroupComponent, ...CONTENT_DIRECTIVES],
+  imports: [
+    NxProductTileComponent,
+    NxProductTileGroupComponent,
+    NxProductTileTitleDirective,
+    NxProductTileSelectButton,
+  ],
 })
 class ProductTileGroupTestComponent {
   group = viewChild.required(NxProductTileGroupComponent);
@@ -140,7 +142,7 @@ class ProductTileGroupTestComponent {
     NxProductTileGroupComponent,
     NxErrorComponent,
     ReactiveFormsModule,
-    ...CONTENT_DIRECTIVES,
+    NxProductTileTitleDirective,
   ],
 })
 class ProductTileReactiveFormsComponent {
@@ -156,7 +158,7 @@ class ProductTileReactiveFormsComponent {
     <nx-product-tile><span nxProductTileTitle>Comfort</span></nx-product-tile>
   </nx-product-tile-group>`,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NxProductTileComponent, NxProductTileGroupComponent, ...CONTENT_DIRECTIVES],
+  imports: [NxProductTileComponent, NxProductTileGroupComponent, NxProductTileTitleDirective],
 })
 class ProductTileGroupWithoutValuesComponent {}
 
@@ -169,7 +171,7 @@ class ProductTileGroupWithoutValuesComponent {}
       </nx-product-tile>
     </nx-product-tile-group>`,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NxProductTileComponent, NxProductTileGroupComponent, ...CONTENT_DIRECTIVES],
+  imports: [NxProductTileComponent, NxProductTileGroupComponent, NxProductTileTitleDirective],
 })
 class ProductTileGroupLabelledByComponent {
   group = viewChild.required(NxProductTileGroupComponent);

@@ -15,7 +15,16 @@ describe('NxCompactProgressIndicatorComponent', () => {
   let indicatorElement: DebugElement;
 
   function createTestComponent(template: string) {
-    TestBed.overrideComponent(TestComponent, { set: { template } });
+    TestBed.overrideComponent(TestComponent, {
+      set: {
+        template,
+        imports: [
+          NxCompactProgressIndicatorComponent,
+          NxMultiProgressStepComponent,
+          NxProgressIndicatorStepActionComponent,
+        ],
+      },
+    });
     fixture = TestBed.createComponent(TestComponent);
     fixture.detectChanges();
     indicatorElement = fixture.debugElement.query(By.css('nx-compact-progress-indicator'));
@@ -547,11 +556,6 @@ describe('NxCompactProgressIndicatorComponent', () => {
 @Component({
   selector: 'test-compact-progress-indicator',
   template: '',
-  imports: [
-    NxCompactProgressIndicatorComponent,
-    NxMultiProgressStepComponent,
-    NxProgressIndicatorStepActionComponent,
-  ],
 })
 class TestComponent {
   currentStep: number | undefined = 2;

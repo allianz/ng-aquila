@@ -71,10 +71,12 @@ describe('NxSidepanelCloseButtonComponent', () => {
 @Component({
   selector: 'test-sidepanel-close-button-basic-sidepanel',
   template: `
-    <nx-sidepanel>
-      Hello Sidepanel
-      <button nxSidepanelCloseButton aria-label="Close Sidepanel"></button>
-    </nx-sidepanel>
+    <nx-sidepanel-outer-container>
+      <nx-sidepanel>
+        Hello Sidepanel
+        <button nxSidepanelCloseButton aria-label="Close Sidepanel"></button>
+      </nx-sidepanel>
+    </nx-sidepanel-outer-container>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NxSidepanelModule],

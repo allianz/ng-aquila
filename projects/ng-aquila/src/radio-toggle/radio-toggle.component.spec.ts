@@ -265,7 +265,7 @@ describe('NxRadioToggleComponent', () => {
       }));
 
       it(`should select respective button for value "${resetValue}" if present`, fakeAsync(() => {
-        createTestComponent(LoopedRadioToggle);
+        fixture = TestBed.createComponent(LoopedRadioToggle);
         const testInstance = fixture.componentInstance as LoopedRadioToggle;
         testInstance.data = RESET_VALUES;
         testInstance.value = 'some_value'; // HINT: it you let value empty, 'undefined' button is pre-selected.
